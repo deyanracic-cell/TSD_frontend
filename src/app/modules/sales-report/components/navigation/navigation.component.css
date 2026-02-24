@@ -1,0 +1,26 @@
+.btn-primary{
+  background-color: #00bc8c;
+  border-color:#00bc8c;
+}
+.iconsSale {
+  background-color:transparent;
+}
+.button:focus{
+  background-color: #689F38 ;
+}
+.btn:hover{
+  background-color: #00a379
+}
+
+.left-floating {
+  float: left;
+}
+.right-floating {
+  float: right;
+}
+button {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  width: 90px;
+  height: 40px;
+}

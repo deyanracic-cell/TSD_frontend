@@ -1,0 +1,123 @@
+$border-thin: 1px solid #9E9E9E;
+$warning-color: #f39c12;
+$danger-color: #e74c3c;
+$success-color: #00bc8c;
+$border-success: 1px solid $success-color;
+
+.fixed-button {
+  display: block;
+  position: fixed;
+  bottom: 5%;
+}
+.pallets-list {
+  .name {
+    //padding: 10px 16px;
+    text-align: center;
+  }
+  .task {
+    text-align: center;
+    margin-top: 15px;
+    padding: 16px;
+    font-size: 18px;
+    font-family: 'Roboto', 'Helvetica', 'Helvetica New';
+  }
+  .goods-block {
+    padding: 10px 16px;
+    .good-card {
+      width: 100%;
+    }
+    .bar {
+      padding: 5px;
+      border-radius: 5px;
+      margin-top: 10px;
+      border: $border-thin;
+      height: 35px;
+    }
+    .info {
+      border: $border-thin;
+      border-radius: 5px;
+      padding: 5px 10px;
+      margin-top: 10px;
+      position: relative;
+    }
+    .info::before {
+      content: '';
+      border: 12px solid transparent;
+      border-bottom: 12px solid #9E9E9E;
+      position: absolute;
+      left: 10%;
+      width: 0;
+      top: -24px;
+      display: block;
+      z-index: 8;
+    }
+    .info::after{
+      content: "";
+      display: block;
+      position: absolute;
+      border: 12px solid transparent;
+      border-bottom: 13px solid #222222;
+      top: -23px;
+      left: 10%;
+      z-index: 9;
+    }
+    .good {
+      padding: 5px 0;
+      border-bottom: $border-thin;
+    }
+    .good:last-child {
+      border-bottom: none;
+    }
+    .name {
+      display: inline-block;
+      text-align: left;
+      width: 85%;
+    }
+    .count {
+      display: inline-block;
+      text-align: right;
+      font-weight: 600;
+      width: 10%;
+      font-size: 16px;
+    }
+    .pallet-barcode {
+      //width: %;
+      display: flex;
+      float: left;
+
+    }
+    .pallet-count {
+      //width: 10%;
+      display: flex;
+      float: right;
+      div {
+        padding: 0 5px;
+      }
+    }
+  }
+  //.border-success {
+  //  border: $border-success
+  //}
+  //.border-thin {
+  //  border: $border-thin;
+  //}
+  .confirm {
+    @extend .fixed-button;
+    right: 5%;
+  }
+  .return {
+    @extend .fixed-button;
+    left: 5%;
+  }
+  .material-icons {
+    color: white;
+  }
+  .success {
+      color: $success-color;
+  }
+}
+.pallet-count {
+  div {
+    padding: 0 5px;
+  }
+}

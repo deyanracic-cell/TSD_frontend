@@ -1,0 +1,112 @@
+/* font-family: "RobotoRegular"; */
+@font-face {
+    font-family: "RobotoRegular";
+    src: url("/src/app/fonts/RobotoRegular/RobotoRegular.eot");
+    src: url("/src/app/fonts/RobotoRegular/RobotoRegular.eot?#iefix")format("embedded-opentype"),
+    url("/src/app/fonts/RobotoRegular/RobotoRegular.woff") format("woff"),
+    url("/src/app/fonts/RobotoRegular/RobotoRegular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+/* font-family: "RobotoLight"; */
+@font-face {
+    font-family: "RobotoLight";
+    src: url("/src/app/fonts/RobotoLight/RobotoLight.eot");
+    src: url("/src/app/fonts/RobotoLight/RobotoLight.eot?#iefix")format("embedded-opentype"),
+    url("/src/app/fonts/RobotoLight/RobotoLight.woff") format("woff"),
+    url("/src/app/fonts/RobotoLight/RobotoLight.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+/* font-family: "RobotoMedium"; */
+@font-face {
+    font-family: "RobotoMedium";
+    src: url("/src/app/fonts/RobotoMedium/RobotoMedium.eot");
+    src: url("/src/app/fonts/RobotoMedium/RobotoMedium.eot?#iefix")format("embedded-opentype"),
+    url("/src/app/fonts/RobotoMedium/RobotoMedium.woff") format("woff"),
+    url("/src/app/fonts/RobotoMedium/RobotoMedium.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+/* font-family: "RobotoBold"; */
+@font-face {
+    font-family: "RobotoBold";
+    src: url("/src/app/fonts/RobotoBold/RobotoBold.eot");
+    src: url("/src/app/fonts/RobotoBold/RobotoBold.eot?#iefix")format("embedded-opentype"),
+    url("/src/app/fonts/RobotoBold/RobotoBold.woff") format("woff"),
+    url("/src/app/fonts/RobotoBold/RobotoBold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+
+.buyer-info-container {
+    margin-right: auto;
+    margin-left: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+    width: 96%;
+}
+
+.buyer-info-value {
+  position: relative;
+  border-bottom: 1px solid #999999;
+  color: #FFFFFF;
+  font-size: calc( (100vw - 400px)/(1280 - 400) * (40 - 12) + 16px);
+  padding: 0.4em;
+  box-sizing: border-box;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.buyer-info-line {
+  border-bottom: 0;
+  border-top: 1px solid #999999;
+}
+
+.buyer-info-noline {
+  border-bottom: 0;
+}
+
+.colomn-buyer-info {
+  margin-top: 5px;
+  margin-right: 10px;
+  margin-left: 10px;
+  margin-bottom: 0px;
+}
+
+
+.buyer-no-padding{
+  margin-top: 20px;
+  box-sizing: border-box;
+}
+.buyer-info-margin{
+  margin-bottom: 8px;
+
+}
+
+.buyer-info-margin-top {
+  margin-top: 10px;
+}
+
+.buyer-info-barcode-text-right{
+  text-align: right;
+}
+
+.buyer-info-barcode-value-size {
+  width: 10em;
+  margin-left: auto;
+  margin-right: 0;
+  font-size: calc( (100vw - 480px)/(1280 - 480) * (16 - 8) + 16px);
+}
+
+.buyer-barcode-padding{
+  margin: 30px 0 0 0;
+}
+.buyer-info-barcode-width{
+  width: 5.5em;
+}
+
+.buyer-info-price-font {
+  font-weight: bold;
+  font-size: 1.8em;
+  color: #689F38;
+}

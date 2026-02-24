@@ -1,0 +1,85 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container main-block">
+  <div class="button-block">
+    <button class="btn btn-block btn-success start-button" *ngIf="this.store.userTask" (click)="changeWay()">
+      Продолжить прием
+    </button>
+    <button class="btn btn-block btn-success start-button" *ngIf="!this.store.userTask" (click)="changeWay()">
+      Проверить ПЗ
+    </button>
+    <mat-slide-toggle *ngIf="this.store.confirmationsOfProvider[0].name === 'ДВ НЕВАДА ООО' && this.store.selectedConfirmationType === 'BARCODE'" class="ms-auto" [checked]="crossdock" (change)="crossdockChanged($event)">
+      КроссДок
+    </mat-slide-toggle>
+  </div>
+  <find
+    [onScan]="onScan.bind(this)" (changeOn)="scan($event)" [_placeholder]="searchForConfirmationType()"></find>
+  <form [formGroup]="formGroup">
+    <hr>
+    <div formGroupName="type">
+      <div formArrayName="routs">
+        <div *ngFor="let child of formGroup.get('type.routs')['controls']; let i = index">
+          <div [formGroupName]="i" class="route-anomaly-form">
+
+
+            <mat-form-field>
+              <mat-label>МЛ</mat-label>
+              <input matInput readonly formControlName="routeFormControl">
+            </mat-form-field>
+
+
+            <mat-form-field>
+              <mat-label [ngStyle]="child.hasError('sealFormControl') && {'color': 'red'}">Номер пломбы</mat-label>
+              <!-- <mat-label [ngStyle]="child.hasError('sealFormControl') && (child.touched || child.dirty) && {'color': 'red'}">Номер пломбы</mat-label> -->
+              <input matInput formControlName="sealFormControl">
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Аномалия</mat-label>
+              <mat-select formControlName="anomalyFormControl">
+                <!-- ангуляр не воспринимает значение null приходится -->
+                <mat-option [value]="0">Без аномалий</mat-option>
+                <mat-option *ngFor="let option of store.routesAnomalies" [value]="option.code">
+                  {{option.name}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+  <div *ngFor="let confirmationsOfProvider of store.confirmationsOfProvider">
+    <h4>{{confirmationsOfProvider.name}}</h4>
+    <table class="cells table-dark table-bordered table-condensed text-center table-warehouse-demand ">
+      <thead class="table-head">
+      <th class="text-center">
+        <input type="checkbox" [indeterminate]="isSomeButtonSelected(confirmationsOfProvider)"
+               [checked]="isAllButtonSelected(confirmationsOfProvider)"
+               (change)="selectEverything(confirmationsOfProvider)">
+      </th>
+      <th class="text-center">№ ПЗ</th>
+      <th class="text-center">Дата</th>
+      <th class="text-center" *ngIf="selectReceipt == 'alcohol'">№ TTH</th>
+      <th class="text-center" *ngIf="selectReceipt == 'alcohol'">Дата TTH</th>
+      <th class="text-center">Сумма</th>
+      </thead>
+      <tbody>
+      <tr class="row-background" *ngFor="let item of confirmationsOfProvider.rows; let i = index"
+          [class.row-background]="item.selected">
+        <td>
+          <input type="checkbox" [checked]="item.selected || item.check" [disabled]="item.selected"
+                 (change)="selectOrederConfirmation(item.guid, confirmationsOfProvider)">
+        </td>
+        <td [ngClass]="{'text-purple': item.warehouse === 'Производство', 'text-yellow': item.warehouse === 'Спецодежда'}">{{item.name}}</td>
+        <td>{{(item.dateReceipt | date:'dd-MM-yy') || '-'}}</td>
+        <td *ngIf="selectReceipt == 'alcohol'">{{item.ttnNumber}}</td>
+        <td *ngIf="selectReceipt == 'alcohol'">{{(item.ttnDate | date:'dd.MM.yy') || '-'}}</td>
+        <td>{{item.totalSum}}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <i class="fas fa-arrow-alt-left text-primary" style="font-size: 34px" (click)="redirectBack()"></i>
+
+</div>

@@ -1,0 +1,57 @@
+<div class="container" style="padding-bottom: 50px">
+
+  <div class="text-center margin-top-10">
+    <h4><small>Сканируйте PD паллеты из списка для активации – товар направления будет перемещён</small></h4>
+  </div>
+
+  <div class="margin-top-10">
+    <find (changeOn)="changeOn($event)" [onScan]="onScan.bind(this)"></find>
+  </div>
+
+  <div class="text-center margin-top-10" *ngIf="waresChangeAfterSplit$|async">
+    <span style="color: red">ВНИМАНИЕ!</span><br/>
+    <span>Состав паллета-источника был изменён.</span><br/>
+    <span>Список товара на пакинг-листах может быть не актуальным</span><br/>
+  </div>
+
+  <ng-container *ngIf="pallet$|async as pallet">
+    <div class="margin-top-10 text-center">
+      <h2><small>{{pallet.palletBarcode|pfree}} ({{pallet.placeName}})</small></h2>
+    </div>
+
+    <div class="grid mix-pallet-split-table">
+      <ng-container *ngFor="let direction of pallet.directions">
+        <div (click)="expandWares(direction)" [ngClass]="{'mix-pallet-split-active': direction.activation}">{{direction.directionPallet}}</div>
+        <div (click)="expandWares(direction)" [ngClass]="{'mix-pallet-split-active': direction.activation}">{{direction.name|direction}}</div>
+        <div [ngClass]="{'mix-pallet-split-active': direction.activation}">{{direction.waresCount}}</div>
+        <div class="mix-pallet-no-border"><mat-checkbox [ngModel]="checkedDirections[direction.code]" (ngModelChange)="checkDirection($event, direction)"></mat-checkbox></div>
+        <ng-container *ngIf="directionsWares[direction.code]">
+          <ng-container *ngFor="let ware of direction.wares">
+            <div class="mix-pallet-no-border" style="margin-left: 1em; grid-column: span 2">
+              <span style="color: yellow">{{ware.code}}</span> - {{ware.name}}
+            </div>
+            <div class="mix-pallet-no-border">{{ware.count}}</div>
+            <div class="mix-pallet-no-border"></div>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+    </div>
+  </ng-container>
+
+  <div style="position: fixed; bottom: 5px; width: 100%" class="flex justify-between container">
+    <button mat-raised-button routerLink="../../mix">Назад</button>
+    <button mat-raised-button [disabled]="checkedDirectionsNum ? null : true" (click)="reprint()">Повторная печать</button>
+  </div>
+
+</div>
+
+<ng-template #reprintTemplate let-data>
+  <h2 mat-dialog-title style="color: red">ВНИМАНИЕ!</h2>
+  <mat-dialog-content>
+    <div>Пакинг-листы для паллет {{data}} уже распечатаны</div>
+    <div style="color: red" class="margin-top-10">Для повторной печати пакинг-листов отсканируйте QR-код принтера</div>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-raised-button mat-dialog-close>Закрыть</button>
+  </mat-dialog-actions>
+</ng-template>

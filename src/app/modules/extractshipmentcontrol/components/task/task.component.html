@@ -1,0 +1,39 @@
+<div class="container">
+  <div class="row" style="margin: 10px 0">
+    <find #findComponent [onScan]="onScan" (changeOn)="changeOn($event)"></find>
+  </div>
+  <p style="font-size: 12px;margin: 0; text-align: right;">{{ task?.doc.numTTN }}</p>
+  <div class="row scroll-block-wrapper">
+    <mat-list class="scroll-block">
+      <mat-nav-list style="justify-content: space-between;">
+        <ng-container  *ngFor="let ware of task.wares">
+          <mat-list-item
+            [ngStyle]="{'background': boxInfo.isRemoved ? '#43a047' : null}"
+            style="font-size: 14px;"
+            *ngFor="let boxInfo of ware.rows"
+          >
+            <span class="text-ellipsis">
+              <span>{{ boxInfo.boxBarcode || "на паллете" }}</span><br>
+              <span>[{{ ware.waresCode }}]  {{ ware.waresName }}</span>
+            </span>
+
+            <span style="white-space:nowrap">
+              <span>Всего: {{ boxInfo.count }} {{ ware.unitName }}</span><br>
+              <span>Удаленно: {{ boxInfo.removedCount }} {{ ware.unitName }}</span>
+            </span>
+            <mat-divider></mat-divider>
+          </mat-list-item>
+        </ng-container>
+
+      </mat-nav-list>
+    </mat-list>
+  </div>
+
+  <div class="button-control">
+    <div class="btm-block-left">
+      <button [disabled]="!task?.complete" (click)="closeTask()" class="btn btn-success">
+        <span class="glyphicon glyphicon-check"></span>
+      </button>
+    </div>
+  </div>
+</div>

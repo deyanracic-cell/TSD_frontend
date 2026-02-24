@@ -1,0 +1,40 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container">
+
+  <app-back route="/menu"></app-back>
+
+  <div class="text-center d-flex align-items-center mt-2">
+    <div class="input-group mr-2">
+      <input placeholder="№ заказа или чека" class="form-control">
+    </div>
+    <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+  </div>
+
+  <h4 class="text-center">Доступные заказы</h4>
+
+  <table *ngIf="orders.length > 0" class="tableinventoryble-dark table-bordered w-100 mb-2 small">
+    <tr>
+      <th class="text-center p-2" rowspan="2">Дата заказа</th>
+      <th class="text-center p-2">Заказ</th>
+      <th class="text-center p-2">Сумма</th>
+      <th class="text-center p-2" rowspan="2">Статус</th>
+    </tr>
+    <tr>
+      <th class="text-center p-2">Чек</th>
+      <th class="text-center p-2">Товары</th>
+    </tr>
+    <ng-container *ngFor="let order of orders">
+      <tr (click)="selectOrder(order)" [ngClass]="getRowColorClass(order)">
+        <td class="text-center p-2" rowspan="2">{{ order.timeSlot.start | date :'yyyy-MM-dd HH:mm:ss': getTimeZone() }}</td>
+        <td class="text-center p-2">{{ order.number }}</td>
+        <td class="text-center p-2">{{ order.total }}</td>
+        <td class="text-center p-2" rowspan="2">{{ getStatusTitle(order.returnStatus) }}</td>
+      </tr>
+      <tr (click)="selectOrder(order)" [ngClass]="getRowColorClass(order)">
+        <td class="text-center p-2">{{ order.cashboxDoc?.id }}</td>
+        <td class="text-center p-2">{{ order.waresCount }}</td>
+      </tr>
+    </ng-container>
+  </table>
+
+</div>

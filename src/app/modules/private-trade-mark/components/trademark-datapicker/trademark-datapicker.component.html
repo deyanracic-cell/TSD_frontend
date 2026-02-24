@@ -1,0 +1,7 @@
+<div class="datapicker">
+  <ng-container *ngFor="let but of trademarkDataService.datePickerVal">
+    <button mat-raised-button [ngClass]="{'active-btn': trademarkDataService.dateMode === but['mode'], 'default-btn': trademarkDataService.dateMode !== but['mode']}" (click)="changeDateFormat(but['mode'])">
+      <span>{{but['mode']}}</span>
+    </button>
+  </ng-container>
+</div>

@@ -1,0 +1,138 @@
+<div class="container text-center">
+  <div class="row">
+    <div class="text-left col-12" *ngIf="_waresPlan">
+      <h1>Отражение выпуска: {{ _waresPlan.name }}<br /></h1>
+      <i class="fas fa-arrow-alt-left text-primary" style="font-size: 34px" (click)="navigateService.goBack()"></i>
+    </div>
+  </div>
+  <div class="row">
+    <div *ngIf="base64Image" class="col-md-4" style="border: 1px">
+      <img [src]="base64Image" alt="Нет изображения" class="ware-image" />
+    </div>
+    <div class="col-md-8">
+      <p class="text-left" style="font-size: large" *ngIf="_waresPlan">
+        План:{{ _waresPlan.plan }} кг
+      </p>
+      <div *ngIf="this.workshopWeight && this.workshopWeight.outWorkshop.length > 0">
+        <p *ngFor="let outWorkshop of this.workshopWeight.outWorkshop" class="text-left" style="font-size: large">
+          {{ outWorkshop.name }}:{{ outWorkshop.plan }} кг
+        </p>
+      </div>
+      <div *ngIf="inWorkshop && inWorkshop.length > 0">
+        <p *ngFor="let workshop of inWorkshop" class="text-left" style="font-size: large">
+          {{ workshop.name }}:{{ workshop.plan }} кг
+        </p>
+      </div>
+      <h3>Выберите тару<br /></h3>
+      <button class="btn btn-block btn-success"
+              *ngIf="this.tareCount && this.isTareCjousing"
+              (click)="minusTareWeigth()">
+        Удалить тару
+      </button>
+      <div class="container-row">
+        <button
+          class="scroll-button left"
+          (click)="scrollLeft()"
+          [disabled]="!canScrollLeft"
+          [class.disabled]="!canScrollLeft">
+          ‹
+        </button>
+        <h4 class="col warningText" *ngIf="this._containersList && this._containersList.length == 0">
+          Нет информации по тарам<br /></h4>
+        <div class="scroll-container" #scrollContainer>
+          <div *ngIf="this.isTareCjousing">
+            {{this.tareCount}}
+          </div>
+          <div class="tara-image-wrapper" *ngFor="let container of _containersList">
+            <img [class.selectedImage]="container === _selectedContainer"
+                 [src]="container.photo"
+                 alt="Нет изображения"
+                 class="tara-fixed-image"
+                 (click)="setWeightContainer(container)" />
+          </div>
+        </div>
+        <button
+          class="scroll-button right"
+          (click)="scrollRight()"
+          [disabled]="!canScrollRight"
+          [class.disabled]="!canScrollRight">
+          ›
+        </button>
+      </div>
+    </div>
+  </div>
+  <br />
+  <div class="row">
+    <div class="col-md-4">
+      <button [disabled]="this._containersList && this._containersList.length == 0" class="btn btn-block btn-success" (click)="getGrossWeight()">
+        Взвесить
+      </button>
+    </div>
+    <div class="col-md-4 mg-2">
+      <table class="table table-bordered table-condensed table-dark">
+        <thead>
+          <th>БРУТО</th>
+          <th>ВЕС ТАРЫ</th>
+          <th>НЕТТО</th>
+        </thead>
+        <tbody>
+          <tr>
+            <th>{{ _grossWeight }}</th>
+            <th>{{ _containerWeight }}</th>
+            <th>{{ roundTo(_netWeight, 3) }}</th>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col-md-4">
+      <h4 class="warningText" *ngIf="!checkGrossWeight">Сначала взвесьте товар<br /></h4>
+      <h4 class="warningText" *ngIf="checkGrossWeight && _netWeight < 0">Значение НЕТТО отрицательное<br /></h4>
+      <h4 class="warningText" *ngIf="checkGrossWeight && _netWeight == 0">Значение НЕТТО равно нулю<br /></h4>
+      <button [disabled]="checkDisabledButton(checkGrossWeight, _netWeight)" class="btn btn-block btn-success" (click)="produceProduct(this._shop)">
+        Произвести
+      </button>
+      <button [disabled]="checkDisabledButton(checkGrossWeight, _netWeight)" class="btn btn-block btn-success text-wrap" (click)="produceReleaseProduct()">
+        Произвести и переместить
+      </button>
+    </div>
+  </div>
+  <br />
+  <div *ngIf="_releaseReflecionList.length > 0">
+    <div style="height: 160px; overflow-y: auto">
+      <table class="table table-bordered table-condensed table-dark">
+        <thead>
+          <th>Наименование</th>
+          <th>Брутто</th>
+          <th>Тара</th>
+          <th>Нетто</th>
+          <th>Получатель</th>
+          <th></th>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of _releaseReflecionList; let idx = index">
+            <th>{{ item.wareName}}</th>
+            <th>{{ calBrutto(item.container.weight, item.amount) }}</th>
+            <th>{{ item.container.weight }}</th>
+            <th>{{ item.amount }}</th>
+            <th>{{ item.inWorkshop.name }}</th>
+            <th>
+              <button class="btn btn-success btn-success" (click)="deleteReleaseReflection(item.id)">
+                <span class="glyphicon glyphicon-trash"></span>
+              </button>
+            </th>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div style="margin-top: 10px;">
+    <div class="button-control">
+      <button class="btn btn-block btn-success" (click)="navigateService.goBack()">Назад</button>
+    </div>
+    <br />
+    <div class="button-control">
+      <button class="btn btn-block btn-success" (click)="navigateService.goBackToSelectDoc()">Вернуться в меню выбора документа</button>
+    </div>
+  </div>
+</div>
+<app-shopaccountingOutworkshop (clickWorkshop)="produceProductRemove($event)"></app-shopaccountingOutworkshop>

@@ -1,0 +1,56 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container mt-2">
+
+  <i class="fas fa-arrow-alt-left text-primary" style="font-size: 34px" (click)="back()"></i>
+
+  <div class="mt-5 text-center" *ngIf="!this.store.task">
+    <button type="button" class="btn btn-success" (click)="createTask()">Начать задание</button>
+  </div>
+
+  <div *ngIf="this.store.task">
+    <h4 class="text-info mt-2 text-center">
+      Задание №{{ store.task.num }}
+    </h4>
+
+    <h4 class="text-info mt-2 text-center">
+      Отсканируйте марку
+    </h4>
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+    <table class="table table-dark table-bordered table-condensed text-center small">
+      <thead>
+        <tr>
+          <th class="text-center">#</th>
+          <th class="text-center">Код</th>
+          <th class="text-center">Номенклатура</th>
+          <th class="text-center">Кол-во</th>
+          <th class="text-center"></th>
+          <th class="text-center"></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <ng-container *ngFor="let ware of store.wares; index as i">
+          <tr class="row-background">
+            <td class="align-middle">{{i+1}}</td>
+            <td class="align-middle text-left">{{ware.code}}</td>
+            <td class="align-middle text-left">{{ware.name}}</td>
+            <td class="align-middle">{{ware.quantity}}</td>
+            <td class="align-middle" style="min-width: 20px;"><h4><i class="fa fa-minus-circle" aria-hidden="true" (click)="delMark(ware)"></i></h4></td>
+            <td class="align-middle" style="min-width: 20px;"><h4><i class="fa fa-trash" aria-hidden="true" (click)="delWare(ware)"></i></h4></td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+
+    <div class="mt-2 text-center">
+      <button type="button" class="btn btn-success" (click)="completeTask()">Завершить задание</button>
+    </div>
+
+  </div>
+
+</div>
+
+

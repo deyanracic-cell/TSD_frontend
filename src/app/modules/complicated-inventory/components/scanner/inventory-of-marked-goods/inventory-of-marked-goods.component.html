@@ -1,0 +1,50 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container inventory">
+
+  <div class="text-center scanner-header">
+    <span>{{markedWares['code'] ?
+      'Отсканируйте маркировку' : 'Отсканируйте позицию'}}</span>
+  </div>
+  <br>
+
+  <find [onScan]="onScan.bind(this)"
+    [_placeholder]="markedWares['code']  ? 'Маркировка' : ''"
+    (changeOn)="handleFind($event)"></find>
+
+
+  <div class="marked-inventory">
+    <!--Блок информации по маркированному товару-->
+    <div class="good-information-block" *ngIf="markedWares['name']">
+      <div class="label">
+        <span>Номенклатура:</span>
+      </div>
+      <div class="value">{{markedWares['name']}}</div>
+    </div>
+
+    <!--Счетчик-->
+    <!-- <div  class="counter"> -->
+    <div *ngIf="markedWares['counter']" class="counter">
+      <div class="big-button">
+        <button class="btn btn-success"><span>Марки: <br/> {{markedWares['quantityControlMarks']}}</span>
+        </button>
+        <button class="btn btn-primary"><span>Кол-во: <br/> {{markedWares['amount']}}</span></button>
+      </div>
+    </div>
+
+    <br>
+
+    <!--Ввод веса-->
+    <div *ngIf="markedWares['saleWithoutMark']" class="text-center">
+      <button (click)="openWeightDialog()" class="btn btn-primary"><span>Ввести вес</span></button>
+    </div>
+
+  </div>
+
+
+</div>
+
+<button class="btn btn-primary push-right button__fixed button__fixed_round" (click)="moveToListView()">
+  <span class="glyphicon glyphicon-arrow-left"></span>
+  <span class="glyphicon glyphicon-list-alt"></span>
+</button>

@@ -1,0 +1,99 @@
+<app-calc-common></app-calc-common>
+
+<div class="container text-center">
+  <h1>
+    <small style="font-size: 14px;">Отсканируйте товар или нажмите на него в таблице</small>
+    <div>
+      <small *ngIf="task.object">{{task.object.palletBarcode || task.object.position || task.object.positionBarcode}}</small>
+    </div>
+  </h1>
+
+  <div class="btn-group" style="width: 100%">
+    <button type="button" class="btn btn-warning" style="width: 50%" (click)="completeTask()">
+      Завершить
+    </button>
+
+    <button type="button" style="width: 50%"  class="btn btn-danger" (click)="completeTask({status: taskStatus.cancel, data: 'отменить задание'})">
+      Отменить
+    </button>
+  </div>
+
+  <hr>
+
+  <div>
+    <button type="button" class="btn" [ngClass]="{'btn-success': flowMode, 'btn-default': !flowMode}" (click)="flowMode = !flowMode" id="btn">
+      <div>{{flowMode ? 'Поточный режим' : 'Не поточный режим'}}</div>
+    </button>
+  </div>
+
+  <hr>
+
+  <find (changeOn)="handleFind($event)" [onScan]="onScan.bind(this)"></find>
+
+  <table class="cells table-bordered">
+    <thead>
+    <tr>
+      <th colspan="3">Код - Наименование</th>
+    </tr>
+    <tr>
+      <th><mat-icon>date_range</mat-icon></th>
+      <th>План</th>
+      <th>Факт</th>
+    </tr>
+    </thead>
+    <tbody *ngIf="task.wares">
+    <ng-container *ngFor="let ware of task.wares">
+      <tr [ngClass]="{
+        'success': ware.quantity && ware.quantity === ware.checked,
+        'warning': ware.checked && ware.quantity && ware.quantity !== ware.checked,
+        'info': !ware.quantity
+      }" (click)="deleteWare(ware)">
+        <td colspan="3" style="text-align: left" class="border-top">
+          {{ware.waresCode}} - {{ware.waresName}}
+          <!--<div class="flex">
+            <span>{{ware.waresCode}}</span>
+            <div class="flex justify-center max-width">
+              <span>{{ware.waresName}}</span>
+            </div>
+          </div>-->
+        </td>
+      </tr>
+      <tr [ngClass]="{
+        'success': ware.quantity && ware.quantity === ware.checked,
+        'warning': ware.checked && ware.quantity && ware.quantity !== ware.checked,
+        'info': !ware.quantity
+      }" (click)="deleteWare(ware)">
+        <td (click)="$event.stopPropagation()" class="border-bottom">
+          <ng-container *ngIf="ware.dates.length === 1; else elseBlock">
+            {{ware.dates[0].date | date:'dd.MM.yyyy'}}
+          </ng-container>
+          <ng-template #elseBlock>
+            <button mat-icon-button [matMenuTriggerFor]="menu">
+              <mat-icon color="accent">add</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+              <mat-list>
+                <mat-list-item *ngFor="let element of ware.dates">
+                  {{ element.date | date:'dd.MM.yyyy' }} / {{ element.quantity }}
+                </mat-list-item>
+              </mat-list>
+            </mat-menu>
+          </ng-template>
+        </td>
+        <td class="border-bottom">{{ware.quantity}}</td>
+        <td class="border-bottom">{{ware.checked}}</td>
+      </tr>
+    </ng-container>
+    </tbody>
+  </table>
+
+</div>
+
+<ng-template let-data #closeConfirm>
+  <h2 matDialogTitle>Вы уверены, что хотите {{data}}</h2>
+
+  <mat-dialog-actions class="justify-around">
+    <button type="button" mat-raised-button [mat-dialog-close]="false">Нет</button>
+    <button type="button" mat-raised-button color="accent" [mat-dialog-close]="true">Да</button>
+  </mat-dialog-actions>
+</ng-template>

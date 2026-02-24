@@ -1,0 +1,22 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container">
+  <h4 class="text-center">Выберете документ требование в кладовую, по которому будете формировать перемещение</h4>
+  <table  class="cells table table-bordered table-condensed text-center table-warehouse-demand ">
+
+    <thead class="table-head">
+      <th class="text-center">№ Документа</th>
+      <th class="text-center">Смена</th>
+    </thead>
+    <tbody>
+      <tr class="row-background" *ngFor="let warehouseRequirement of this.store.warehouseRequirements; let i = index"
+      (click)="redirectToWorkshops(warehouseRequirement)" [class.row-background]="isDataTomorrow(warehouseRequirement.date)">
+        <td>{{warehouseRequirement.number}}</td>
+        <td>{{warehouseRequirement.date.split("T")[0].split("-")[2] + "/" 
+          + warehouseRequirement.date.split("T")[0].split("-")[1] + "/" + 
+          warehouseRequirement.date.split("T")[0].split("-")[0]
+        }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>  
+

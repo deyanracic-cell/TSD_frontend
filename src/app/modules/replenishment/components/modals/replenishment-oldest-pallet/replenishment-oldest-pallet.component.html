@@ -1,0 +1,7 @@
+<h2 mat-dialog-title>Данный товар есть на {{data['pallets'].length > 0 ? 'паллетах' : 'паллете'}} {{pallets}} с датой производства {{date | date:'dd.MM.yyyy'}}?</h2>
+<!--<mat-dialog-content>Вы уверены?</mat-dialog-content>-->
+<mat-nav-list>
+  <a mat-list-item (click)="dialogClose('replenish')" class="custom-mat-background-primary">Пополнить с этого паллета</a>
+  <a mat-list-item (click)="dialogClose('task')" class="custom-mat-background-accent">Создать задание на пополнение</a>
+  <a mat-list-item (click)="dialogClose(false)">Отмена</a>
+</mat-nav-list>

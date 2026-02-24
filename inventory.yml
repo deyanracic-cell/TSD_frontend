@@ -1,0 +1,17 @@
+dev:
+  vars:
+    app_user: dev
+    app_name: 'hms-mobile-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+
+  hosts:
+    # test:
+    #   app_port: '80'
+    #   app_conf: dev.conf
+    #   settings_app_name: "nevada"
+    #   ansible_host: rn-hms-mobile-test.samberi.com
+    eshop:
+      app_port: '8091'
+      app_conf: dev_eshop.conf
+      settings_app_name: "nevada"
+      ansible_host: rn-hms-mobile-test.samberi.com

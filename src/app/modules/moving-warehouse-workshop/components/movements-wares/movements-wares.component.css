@@ -1,0 +1,14 @@
+.mode-button{
+    margin-bottom: 10px;
+}
+.head-box{
+    display: flex;
+    justify-content: space-between;
+}
+
+.table-head{
+    background-color:#31373e;
+}
+.row-background{
+    margin: 5px;
+}

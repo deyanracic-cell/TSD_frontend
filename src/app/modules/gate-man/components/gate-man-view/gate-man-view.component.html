@@ -1,0 +1,16 @@
+<div class="container">
+  <div class="alert alert-danger" *ngIf="errorMsg">{{ errorMsg }}</div>
+<div class="gatesManMenu">
+  <ul class="nav nav-tabs">
+    <li role="presentation" [ngClass]="active1"><a (click)="toggle(1)">График</a></li>
+    <li role="presentation" [ngClass]="active2"><a (click)="toggle(2)">Очередь</a></li>
+    <!--<li role="presentation" style="float: right; margin-top: 10px; width: 30%">-->
+      <!--<input style="width: 100%" placeholder="search" #searchBox id="search-box"/>-->
+    <!--</li>-->
+  </ul>
+</div>
+  <div class="gatesManValue" >
+    <app-gate-man-active-1 *ngIf="active1" (event)="handleEvent($event)"></app-gate-man-active-1>
+    <app-gate-man-active-2 *ngIf="active2" (event)="handleEvent($event)"></app-gate-man-active-2>
+  </div>
+</div>

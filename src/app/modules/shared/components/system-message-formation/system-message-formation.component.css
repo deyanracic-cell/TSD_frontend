@@ -1,0 +1,10 @@
+
+.custom-snackbar-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.custom-snackbar-layout > button {
+  /* Стили для кнопки */
+}

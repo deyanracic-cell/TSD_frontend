@@ -1,0 +1,23 @@
+.active-tasks .task-name {
+  padding: 16px;
+  text-align: center;
+  margin-top: 5%;
+  font-family: "Roboto", "Helvevtica New", "Helvetica"; }
+.active-tasks .tasks-list {
+  padding: 10px 16px; }
+  .active-tasks .tasks-list .task-card {
+    width: 100%;
+    margin-bottom: 5px;
+    text-align: left; }
+.active-tasks .material-icons {
+  color: white;
+  display: table-cell;
+  vertical-align: middle;
+  text-align: center; }
+.active-tasks .skip-button {
+  display: block;
+  position: fixed;
+  bottom: 10%;
+  right: 5%; }
+
+/*# sourceMappingURL=active-tasks.component.css.map */

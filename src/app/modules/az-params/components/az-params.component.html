@@ -1,0 +1,133 @@
+<capacity-modal (changeOn)="changeOnCapacity($event)"></capacity-modal>
+<depth-modal (changeOn)="changeOnCapacity($event)"></depth-modal>
+<face-modal (changeOn)="changeOnCapacity($event)"></face-modal>
+<are-you-sure (event)="handleAys($event)"></are-you-sure>
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container text-center">
+  <h1 *ngIf="_showTable === false">
+    <small style="text-align: center">Отсканируйте ШК товара{{scannedData || scannedWare ? ' или МП' : ''}}</small>
+  </h1>
+  <div class="page-header text-center" style="margin-top: 0 !important; margin-bottom: 0 !important;">
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+    <div *ngIf="scannedWare" class="text-center">
+
+      <!--<h3 tooltip="{{wares.tooltip}}"
+    tooltipPlacement="bottom"
+    tooltipTrigger="mouseenter">-->
+      <h4>
+        {{ scannedWare['data']['name'] }} ({{ scannedWare['data']['code'] }})
+      </h4>
+    </div>
+  </div>
+
+  <div *ngIf="scannedWare" style="font-size: 13px">
+    <div *ngIf="viewAorder" >
+      <h5>Параметры Автозаказа:</h5>
+      <table class="cells table-custom table-bordered">
+        <thead>
+        <tr>
+          <th rowspan="2" class="col-xs-4 text-center">МП</th>
+          <th colspan="2" class="col-xs-8 text-center">ВП</th>
+        </tr>
+        <tr>
+          <th class="text-center">Глубина ВП</th>
+          <th class="text-center">Фейс</th>
+        </tr>
+        </thead>
+        <tbody *ngIf="this._primarySite && this.wares">
+        <tr>
+          <td rowspan="2" style="background-color: grey">{{wares['UNITNAME']}}</td>
+          <td colspan="2" style="background-color: grey">{{wares['VISUAL_AMOUNT']}}</td>
+        </tr>
+        <tr>
+          <td style="background-color: grey">{{wares['DEPTH']}}</td>
+          <td style="background-color: grey">{{wares['FACE']}}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h5>Планограмма HMS</h5>
+    <table class="cells table-custom table-bordered">
+      <thead >
+      <tr>
+        <th rowspan="2" class="col-xs-2  text-center"></th>
+        <th rowspan="2" class="col-xs-2  text-center">МП</th>
+        <!--<th colspan="2">Осн.</th>-->
+        <th colspan="2" class="col-xs-6  text-center">ВП</th>
+        <th rowspan="2" class="col-xs-2  text-center">ВМП</th>
+      </tr>
+      <tr>
+        <th class="text-center">Глубина ВП</th>
+        <th class="text-center">Фейс</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <ng-container *ngIf="scannedData">
+        <ng-container *ngFor="let data of scannedData | sort: 'basic'">
+          <tr class="text-center align-center" [ngClass]="{'success': data['basic']}">
+            <td rowspan="2">
+              <div>
+                <button mat-mini-fab color="warn" (click)="deleteSite(data)" [disabled]="data.blocked"><mat-icon style="color: white">delete_forever</mat-icon></button>
+                <button mat-mini-fab (click)="setBasicSite(data)" [disabled]="data.blocked"><mat-icon style="color: white">check_circle</mat-icon></button>
+              </div>
+            </td>
+            <td rowspan="2">{{data['site']}}</td>
+            <!--<td colspan="2"><mat-icon *ngIf="data['basic']" color="accent">check_circle</mat-icon></td>-->
+            <td colspan="2">{{data['depth'] * data['face']}}</td>
+            <td *ngIf="!data.blocked" (click)="openCapacityWindow(data)" style="background-color: #375a7f;" class="btn-default" rowspan="2">{{data['capacity']}}</td>
+            <td *ngIf="data.blocked" class="btn-default" rowspan="2">{{data['capacity']}}</td>
+          </tr>
+          <tr [ngClass]="{'success': data['basic']}">
+            <td>{{data['depth']}}</td>
+            <td *ngIf="!data.blocked" (click)="openFaceWindow(data)" style="background-color: #375a7f;" class="btn-default">{{data['face']}}</td>
+            <td *ngIf="data.blocked" class="btn-default">{{data['face']}}</td>
+          </tr>
+        </ng-container>
+      </ng-container>
+      <tr>
+        <td class="text-center" colspan="5"><h1><small>Отсканируйте МП, чтобы добавить его</small></h1></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!--<div *ngIf="_showTable">
+    <h1>
+      <small> Нажмите на количество для редактирования</small>
+    </h1>
+    <table class="cells table-bordered table-condensed wares ">
+      <tr>
+        <td>Фейсы</td>
+        <td (click)="openFaceWindow(x)" style="text-align: center; background-color: #375a7f;" class="btn-default">
+          {{ wares.VISUAL_FACE }}
+        </td>
+      </tr>
+      <tr>
+        <td>Глубина</td>
+        <td style="text-align: center; background-color: #375a7f;" class="btn-default">
+          {{ wares.VISUAL_DEPTH }}
+        </td>
+      </tr>
+      <tr>
+        <td>Вместимость мест продажи</td>
+        <td (click)="openCapacityWindow(x)" style="text-align: center; background-color: #375a7f;" class="btn-default">
+          {{ wares.CAPACITY }}
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div *ngIf="_showTable">
+    Зависимый параметр
+    <table class="cells table-bordered table-condensed wares ">
+      <tr>
+        <td>Визуальная представленность</td>
+        <td style="text-align: center"> {{ wares.VP }}</td>
+      </tr>
+    </table>
+  </div>-->
+</div>

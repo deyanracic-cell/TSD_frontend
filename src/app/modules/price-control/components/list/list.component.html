@@ -1,0 +1,49 @@
+<app-request-block-screen></app-request-block-screen>
+<app-query-progress-bar></app-query-progress-bar>
+
+<are-you-sure (event)="changeOn($event)"></are-you-sure>
+
+<div class="container text-center">
+    <br>
+
+    <div class="alert alert-danger" role="alert" *ngIf="_errorMsg">
+        {{ _errorMsg }}
+    </div>
+
+    <button class="btn btn-block btn-warning"
+            (click)="tryToCompliteInventory()">
+        <span class="glyphicon glyphicon-ok"></span>
+        Завершить контроль цен
+    </button>
+    <br/>
+    <button class="btn btn-block btn-primary"
+            (click)="moveToScanComponent()">
+        <span class="glyphicon glyphicon-arrow-left"></span>
+        {{ _textBtn }}
+    </button>
+
+    <br>
+
+    <table class="cells table-bordered table-condensed">
+       <thead>
+         <tr>
+             <td>#</td>
+             <td>Код</td>
+             <td>Название</td>
+             <td>НТ</td>
+             <td>НЦ</td>
+             <td>Ц</td>
+         </tr>
+       </thead>
+        <tbody>
+        <tr *ngFor="let item of _waresSet; let idx = index" [ngClass]="item.errorPrice ? 'bg-danger': ''">
+            <td>{{ idx + 1 }}</td>
+            <td>{{ item.waresid }}</td>
+            <td>{{ item.waresname }}</td>
+            <td>{{ item.noWares ? '+' : '' }}</td>
+            <td>{{ item.noPrice ? '+' : '' }}</td>
+            <td>{{ item.errorPrice ? '+' : '' }}</td>
+        </tr>
+        </tbody>
+    </table>
+</div>

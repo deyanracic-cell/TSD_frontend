@@ -1,0 +1,54 @@
+<div class="date-selector">
+    <ul id="tabs" class="nav nav-pills">
+          <li class="left-floating">
+            <div *ngIf="_shopReportDataService._dateSelector === 'today'" >
+              <!--<button  class="btn btn-block text_main btn-success" (click)="setDateToday()">{{_shopReportDataServ_curTimeeVal}}</button>-->
+              <button  class="btn btn-block text_main btn-success" (click)="setDateToday()" >{{_shopReportDataService._curTime}}</button>
+            </div>
+             <div *ngIf="_shopReportDataService._dateSelector !== 'today'">
+               <!--<button class="btn btn-block text_main btn-default" (click)="setDateToday()">Сегодня</button>-->
+               <button class="btn btn-block text_main btn-default material-but" (click)="setDateToday()"><span class="material-icons">today</span></button>
+             </div>
+          </li>
+          <li *ngIf="_shopReportDataService._dateSelector === 'day'"  class="input-menu left-floating day-input">
+            <div>
+              <input id="dateInput" type="date" (change)="changeDateFormat('day')" [(ngModel)]="_shopReportDataService._dateChosen"
+                     data-date=""/>
+            </div>
+          <li class="left-floating day-input" *ngIf="_shopReportDataService._dateSelector !== 'day'">
+             <div >
+              <button class="btn btn-block text_main btn-default margin-button" (click)="setDateYesterday()">День</button>
+            </div>
+          </li>
+          <li *ngIf="_shopReportDataService._dateSelector === 'month'" class="input-menu left-floating month-input">
+            <div class="month-button">
+              <input id="monthInput" type="month" (change)="changeDateFormat('month')" [(ngModel)]="_shopReportDataService._monthChosen"
+                     data-date=""/>
+            </div>
+          </li>
+          <li class="left-floating month-input" *ngIf="_shopReportDataService._dateSelector !== 'month'">
+            <div>
+              <button class="btn btn-block text_main btn-default margin-month" (click)="setDateMonth()">Месяц</button>
+            </div>
+          </li>
+          <li class="right-floating" *ngIf="_shopReportDataService._shopMode!== 'План'">
+            <div>
+              <button (click)="selectSegment()" class="btn btn-block text_main material-but" [ngClass]="{'btn-default': _shopReportDataService._optSelect === 'all',
+               'btn-success no-padding': _shopReportDataService._optSelect === 'segment' || _shopReportDataService._optSelect === 'shop'}">
+                <i *ngIf="_shopReportDataService._optSelect === 'all'" class="material-icons">menu</i>
+                <span *ngIf="_shopReportDataService._optSelect === 'segment'">{{_shopReportDataService._segmentChosen['segmentName'] | numFormat: 'parseInt'}}</span>
+                <span *ngIf="_shopReportDataService._optSelect === 'shop'">С-{{_shopReportDataService._shopChosen['shopNumb']}}</span>
+              </button>
+            </div>
+          </li>
+          <li class="right-floating" *ngIf="_shopReportDataService._shopMode === 'План'">
+            <div *ngIf="_shopReportDataService._planChartToTime" (click)="changePlanChart()">
+              <button class="btn btn-block text_main btn-success material-but"><span class="material-icons shadow-icon">schedule</span></button>
+            </div>
+            <div *ngIf="!_shopReportDataService._planChartToTime" (click)="changePlanChart()">
+              <button class="btn btn-block text_main btn-success material-but"><span class="material-icons shadow-icon">date_range</span></button>
+            </div>
+          </li>
+    </ul>
+</div>
+

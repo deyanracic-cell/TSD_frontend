@@ -1,0 +1,22 @@
+<div class="container text-center">
+  <div class="alert alert-danger" *ngIf="errorMsg">{{ errorMsg }}</div>
+  <div class="alert alert-success" *ngIf="successMsg">{{ successMsg }}</div>
+
+  <br>
+
+  <div class="btn-group text-center">
+    <button class="btn btn-default" (click)="download(-1)">
+      Поставить <br> слева <br>
+      <span class="glyphicon glyphicon-download-alt"></span>
+    </button>
+    <button class="btn btn-warning" (click)="goToNewPallet()">
+      <br>
+      {{ neibourPallet.barcode }}
+      <br><br>
+    </button>
+    <button class="btn btn-default" (click)="download(1)">
+      Поставить <br> справа <br>
+      <span class="glyphicon glyphicon-download-alt"></span>
+    </button>
+  </div>
+</div>

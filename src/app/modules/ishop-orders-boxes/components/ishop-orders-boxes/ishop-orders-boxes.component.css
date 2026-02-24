@@ -1,0 +1,31 @@
+::ng-deep .mat-paginator {
+
+  /* Пагинатор по центру */
+  .mat-paginator-container {
+    display: flex;
+    justify-content: center;
+    font-size: 2rem;
+  }
+
+  /* Порядок элементов */
+  .mat-paginator-navigation-first {
+    order: 1;
+  }
+
+  .mat-paginator-navigation-previous {
+    order: 2;
+  }
+
+  .mat-paginator-range-label {
+      order: 3;
+  }
+
+  .mat-paginator-navigation-next {
+      order: 4;
+  }
+
+  .mat-paginator-navigation-last {
+    order: 5;
+  }
+
+}

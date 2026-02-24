@@ -1,0 +1,52 @@
+<app-request-block-screen></app-request-block-screen>
+<app-calc-common (changeOn)="changeOnCalc($event)"></app-calc-common>
+
+<div class="container text-center">
+    <div class="page-header">
+        <h1>
+            <small>Задание №{{ taskService.tasknumber }}</small>
+            <br>
+            <small *ngIf="taskService.site">МП: {{ taskService.site.name }}</small>
+            <br>
+            <small>Отсканируйте ШК товара/ценника</small>
+        </h1>
+    </div>
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+    <div class="d-flex flex-row justify-content-between mb-2">
+        <mat-slide-toggle [checked]="store.flowMode"
+                          (change)="store.changeScanModeState()"
+                          labelPosition="before"
+                          color="primary">
+            {{store.flowModeState}}
+        </mat-slide-toggle>
+        <mat-slide-toggle [checked]="store.datepicker"
+                          (change)="store.changeDatepickerState()"
+                          labelPosition="before"
+                          color="primary">
+            {{store.datepickerState}}
+        </mat-slide-toggle>
+    </div>
+
+    <div class="d-flex flex-column"
+         *ngIf="scannedWare">
+        <h2>
+            {{ scannedWare.waresname }}
+        </h2>
+        <h3>
+            Количество: {{ scannedWare.quantity }}
+        </h3>
+        <h4 *ngIf="store.shelfLife">
+            Дата: {{store.shelfLife | date:'dd-MM-yy'}}
+        </h4>
+    </div>
+
+    <div class="navbar-fixed-bottom d-flex m-2">
+        <button class="btn btn-dark d-flex p-4"
+                style="font-size: 34px"
+                (click)="goToList()">
+            <span class="glyphicon glyphicon-list-alt"></span>
+        </button>
+    </div>
+</div>

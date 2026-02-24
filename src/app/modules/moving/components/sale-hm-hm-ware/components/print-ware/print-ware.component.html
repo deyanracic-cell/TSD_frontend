@@ -1,0 +1,62 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container py-2">
+  <h4 class="text-primary mt-2">Паллет перемещения {{store.internalMoveWares.palletBarCode}}</h4>
+
+  <!-- Выбор формата печати. -->
+  <h4 class="text-center text-primary mt-3">Выберите формат печати:</h4>
+
+  <div class="row">
+    <div class="col mb-2">
+      <button class="btn w-100 btn-primary" [ngClass]="{'btn-warning': format=='A6'}" (click)="setFormat('A6')">A6</button>
+    </div>
+    <div class="col mb-2">
+      <button class="btn w-100 btn-primary" [ngClass]="{'btn-warning': format=='A5'}" (click)="setFormat('A5')">A5</button>
+    </div>
+  </div>
+
+  <!-- Выбор принтера. -->
+  <h4 class="text-center text-danger mt-3"
+      *ngIf="!reprint">
+    Для печати пакинг-листа и закрытия документа перемещения отсканируйте QR-код принтера
+  </h4>
+  <h4 class="text-center text-danger mt-3"
+      *ngIf="reprint">
+    Для ПОВТОРНОЙ печати выберите формат пакинг-листа и отсканируйте QR-код принтера
+  </h4>
+  <div class="text-center mb-2">
+    <img style="width: 100px" src="/assets/img/qr-code.gif" alt="Нет изображения">
+  </div>
+  <h4 class="text-center text-danger">ИЛИ</h4>
+  <button class="btn btn-primary w-100 mb-2"
+          style="font-size: 18px"
+          (click)="openPrinterModal()">
+    Выбрать принтер вручную
+  </button>
+
+  <button class="btn btn-primary w-100 mb-2"
+            style="font-size: 18px"
+            (click)="closeWithoutPrinting()">
+      Без печати
+  </button>
+
+  <div class="row">
+    <div class="col mb-2"
+         *ngIf="!reprint">
+      <i class="fas fa-arrow-alt-left text-primary"
+         style="font-size: 34px"
+         (click)="back()">
+      </i>
+    </div>
+    <div class="col mb-2"
+         *ngIf="reprint">
+      <button class="btn btn-primary w-100"
+              style="font-size: 18px"
+              (click)="back()">
+       Вернуться в МЕНЮ
+      </button>
+    </div>
+  </div>
+</div>
+
+<find [hidden]="true" [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>

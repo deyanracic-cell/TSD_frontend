@@ -1,0 +1,74 @@
+<app-request-block-screen></app-request-block-screen>
+<are-you-sure (event)="changeOn($event)"></are-you-sure>
+
+<div class="container mt-2 align-items-center">
+  <!-- <app-back></app-back> -->
+  <div class="row align-middle">
+    <div class="col-auto mr-auto">
+      <i class="fas fa-arrow-alt-left text-primary" style="font-size: 34px" (click)="tryBack()"></i>
+    </div>
+    <div class="col-auto align-middle">
+      <button mat-raised-button matTooltip="Остаток банка часов на выбранный месяц"
+        aria-label="Button that displays a tooltip when focused or hovered over"
+        class="btn btn-block btn-secondary  btn-sm">
+        {{this.store.bankOfHours.rest}} ч
+      </button>
+    </div>
+  </div>
+
+  <h4 class="text-info mt-2 text-center">
+    Заявка найма аутсорсинга <br /> "{{this.store.direction.streamName}}"
+    <br /> {{this.store.month.name}}
+  </h4>
+  <div class="button-block mb-3">
+    <button class="btn btn-block btn-success" (click)="saveApplication()">
+      Сохранить
+    </button>
+  </div>
+
+  <table class="cells table-dark table-bordered table-condensed text-center table-warehouse-demand ">
+    <thead class="table-head text-center">
+
+      <tr>
+        <th rowspan="2" class="align-middle">Вид услуг</th>
+        <th rowspan="2" class="align-middle text-center" style="min-width: 20px;">
+          <h4><i class="fa fa-plus-square" aria-hidden="true" (click)="openAddDialog()"></i></h4>
+        </th>
+        <th class="text-center">Кол. чел.</th>
+        <th class="text-center">Период</th>
+      </tr>
+      <tr>
+        <th class="text-center">Пол</th>
+        <th class="text-center">График</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let item of store.newData; let i = index">
+        <tr class="row-background">
+          <td rowspan="2" class="text-left">{{item.typeWork}}</td>
+          <td rowspan="2" class="align-middle" style="min-width: 20px;">
+            <h4><i class="fa fa-trash" aria-hidden="true" (click)="delRowApplication(i)"></i></h4>
+          </td>
+          <td>{{item.count}}</td>
+          <td>{{(item.dateStart| date:'dd-MM-yy') || '-'}} <br /> {{(item.dateEnd| date:'dd-MM-yy') || '-'}}</td>
+        </tr>
+        <tr class="row-background">
+          <td>{{item.gender}}</td>
+          <td>{{item.schedule}}</td>
+        </tr>
+      </ng-container>
+
+      <ng-container *ngFor="let item of tableData; let i = index">
+        <tr class="row-background">
+          <td rowspan="2" colspan="2" class="text-left">{{item.typeWork}}</td>
+          <td>{{item.count}}</td>
+          <td>{{(item.dateStart| date:'dd-MM-yy') || '-'}} <br /> {{(item.dateEnd| date:'dd-MM-yy') || '-'}}</td>
+        </tr>
+        <tr class="row-background">
+          <td>{{item.gender}}</td>
+          <td>{{item.schedule}}</td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+</div>

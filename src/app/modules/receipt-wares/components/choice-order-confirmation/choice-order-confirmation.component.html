@@ -1,0 +1,36 @@
+<app-request-block-screen></app-request-block-screen>
+
+
+<div class="mt-2 ml-4">
+  <app-back route="/receipt/menu-receipt"></app-back>
+</div>
+
+<div class="container">
+    <h4 class="text-center">Выбрать подтверждение заказа</h4>
+
+  <ul class="list-group">
+    <li class="list-group-item" [ngClass]="{'active': store.selectedConfirmationType===ConfirmationType.provider}"
+        *ngIf="selectReceipt == 'order'"
+        (click)="selectConfirmation(ConfirmationType.provider)">По наименованию поставщика</li>
+    <li class="list-group-item" [ngClass]="{'active': store.selectedConfirmationType===ConfirmationType.combinate}"
+        *ngIf="selectReceipt == 'combineOrder'"
+        (click)="selectConfirmation(ConfirmationType.combinate)">По наименованию поставщика</li>
+    <li class="list-group-item" [ngClass]="{'active': store.selectedConfirmationType===ConfirmationType.confirmation}"
+        *ngIf="selectReceipt == 'order'"
+        (click)="selectConfirmation(ConfirmationType.confirmation)">По номеру Подтверждения Заказа</li>
+    <li class="list-group-item" [ngClass]="{'active': store.selectedConfirmationType===ConfirmationType.nomenclature}"
+        *ngIf="selectReceipt == 'order' || selectReceipt == 'alcohol' || selectReceipt == 'RC'"
+        (click)="selectConfirmation(ConfirmationType.nomenclature)">По номенклатуре либо ШК паллет</li>
+    <li class="list-group-item" [ngClass]="{'active': store.selectedConfirmationType===ConfirmationType.routeList}"
+        *ngIf="selectReceipt == 'RC'"
+        (click)="selectConfirmation(ConfirmationType.routeList)">По ШК Маршрутного листа</li>
+    <li class="list-group-item" [ngClass]="{'active': store.selectedConfirmationType===ConfirmationType.alcohol}"
+        *ngIf="selectReceipt == 'alcohol'"
+        (click)="selectConfirmation(ConfirmationType.alcohol)">По номеру вручную или шк ТТН</li>
+  </ul>
+
+  <div class="find-block">
+    <find [onScan]="onScan.bind(this)" (changeOn)="scan($event)"></find>
+  </div>
+
+</div>

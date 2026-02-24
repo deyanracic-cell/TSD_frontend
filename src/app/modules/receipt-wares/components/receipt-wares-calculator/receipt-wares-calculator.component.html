@@ -1,0 +1,134 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container table-block">
+  <button
+    class="btn btn-block btn-success"
+    (click)="completeReceiptWare()">Принять позицию
+  </button>
+  <table class="cells table-dark table-bordered table-condensed text-center table-warehouse-demand ware-table">
+    <tbody>
+    <ng-container>
+      <ng-container>
+        <tr class="text-left row-background" [ngClass]="this.commonServices.isWareSelected(
+                  this.store.selectedWare.receipt,
+                  this.store.selectedWare.quantity)">
+          <td colspan="3">{{store.selectedWare.ware}}-{{store.selectedWare.name}}</td>
+
+        </tr>
+
+        <tr class="row-background" [ngClass]="this.commonServices.isWareSelected(
+                  store.selectedWare.receipt,
+                  store.selectedWare.quantity)">
+          <td class="dates" *ngFor="let date of wareRaws; let i = index">
+            {{(date.dateOfProduction | date:'dd-MM-yy') || '-'}}
+          </td>
+          <td>
+            {{store.selectedWare.quantity}}
+            <i class="fas fa-arrow-right arrow"></i>
+            <ng-container>
+              {{this.selectedQuantity}}
+            </ng-container>
+          </td>
+          <td>{{this.store.wareInfo.data.unit.name}}</td>
+        </tr>
+
+      </ng-container>
+    </ng-container>
+
+    </tbody>
+  </table>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Выберите дату изготовления</mat-label>
+    <input
+      matInput
+      type="text"
+      [attr.autocorrect]="'off'"
+      autocomplete="off"
+      (input)="onManualInput($event)"
+      (keydown)="dateInputFormattingService.restrictInput($event)"
+      (blur)="completeDate()"
+      (dateInput)="dateEvent($event)"
+      [matDatepicker]="picker"
+      [formControl]="isInvalid">
+    <mat-hint>ДД.ММ.ГГГГ</mat-hint>
+    <div class="icon-container" matSuffix>
+      <mat-icon class="custom-icon" [class.clicked]="clearClicked" (click)="clearDate($event)">clear</mat-icon>
+      <mat-datepicker-toggle matSuffix [for]="picker" (click)="openCalendar()"></mat-datepicker-toggle>
+    </div>
+    <mat-datepicker #picker (opened)="openCalendar()"></mat-datepicker>
+    <mat-error *ngIf="isInvalid.hasError('invalidDate')">
+      {{errorMes}}
+    </mat-error>
+  </mat-form-field>
+
+  <button *ngIf="!this.isToggled" class="btn btn-block btn-primary button-list-confirmation button-calcul" (click)="checkDate()">Открыть калькулятор</button>
+
+  <p class="info calc-common" *ngIf="this.store.dateOfWare" [ngClass]="textStyleForRest()">Отстаточный срок годности
+    {{viewRest()}}%</p>
+  <p class="info text-danger" *ngIf="this.store.dateOfWare && this.store.dateOfWare.disallow">ПРИЁМ НЕВОЗМОЖЕН</p>
+
+  <find *ngIf="isToggled" [class.hidden]="findFieldIsHidden" [onScan]="onScan.bind(this)" (changeOn)="scan($event)"></find>
+
+  <table class="table table-dark table-bordered">
+    <tr>
+      <td>Текущий остаток</td>
+      <td> {{ wareRest | number: "1.0-3" || " - "}} </td>
+      <td>{{ this.store.wareInfo.data.unit.name }}</td>
+    </tr>
+  </table>
+
+  <table *ngIf="this.vsdRaws" class="cells table-dark table-bordered table-condensed text-center table-warehouse-demand ware-table">
+    <tbody>
+    <ng-container>
+      <tr class="text-left row-background">
+        <td colspan="6">{{this.store.wareInfo.data.name}}</td> <!-- Увеличиваем colspan на 1 -->
+      </tr>
+      <tr class="row-background">
+        <td>Дата изг.</td>
+        <td>Кол-во по ВСД</td>
+        <td>Кол-во принятое</td>
+        <td>Выбрать</td> <!-- Новая колонка для чекбокса -->
+        <td>
+          <p class="glyphicon glyphicon-pencil image-button"></p>
+        </td>
+      </tr>
+      <ng-container *ngFor="let raw of vsdRaws">
+        <tr class="text-center row-background">
+          <td>
+            {{(raw.dateOfProductionStart | date:'dd-MM-yy') || '-'}}
+            по
+            {{(raw.dateOfProductionFinish | date:'dd-MM-yy') || '-'}}
+          </td>
+          <td>{{raw.quantity}}</td>
+          <td>
+            <button class="btn btn-block count-button number-withe" style="background-color: #515151; color: white">
+              {{this.getValueByDate(formatDateString(raw.dateOfProductionStart.toString()))}}
+            </button>
+          </td>
+          <td>
+            <input type="checkbox"
+                   [checked]="isDateSelected(raw.dateOfProductionStart)"
+                   (change)="toggleDateSelection(raw.dateOfProductionStart)">
+          </td>
+          <td>
+            <!-- Кнопка удаления (если нужно) -->
+          </td>
+        </tr>
+      </ng-container>
+    </ng-container>
+    </tbody>
+  </table>
+
+
+  <div class="d-flex justify-content-between align-items-center">
+    <i class="fas fa-arrow-alt-left text-primary" style="font-size: 34px" (click)="redirectBack()"></i>
+
+    <mat-slide-toggle class="ms-auto" [checked]="isToggled" (change)="toggleChanged($event)">
+      Поточный режим вкл/выкл
+    </mat-slide-toggle>
+  </div>
+
+</div>
+
+<app-calc-common (changeOn)="makeValue($event)"></app-calc-common>

@@ -1,0 +1,20 @@
+<div *ngIf="_showWindow" class="modal fade show in" id="myModal" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header warning alert-info"><h4>Отборка приостановлена</h4></div>
+
+      <!--<div class="modal-body text-center"></div>-->
+
+      <div class="modal-footer">
+        <button class="btn btn-primary"
+                color="accent"
+                [ngClass]="classBtn"
+                (click)="confirm()">
+          {{ txtBtn }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

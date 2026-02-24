@@ -1,0 +1,53 @@
+<div *ngIf="_showWindow" class="modal fade show in" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                 <div class="row">
+                      <div class="col-xs-10">
+                         <h4 class="modal-title"> {{ _data.FullName }} </h4>
+                      </div>
+                      <div class="col-sx-2">
+                      </div>
+                 </div>
+            </div>
+
+            <div class="row justify-content-space-between">
+                <div class="col-xs-1 center-block" style="margin-top: 50px">
+
+                </div>
+                <div class="col-xs-1 center-block" style="margin-top: 54px">
+                    C
+                </div>
+                <div class="col-xs-4 center-block">
+                    <button class="btn col-background" type="button"  (click)="incOrDecr(true,true)">
+                               <span class="glyphicon glyphicon-chevron-up" style="color:white"></span>
+                    </button>
+                    <input type="text" class="form-control text-center" id="exampleInputAmount" placeholder="{{ _startTime }}">
+                    <button class="btn col-background"  (click)="incOrDecr(false,true)">
+                               <span class="glyphicon glyphicon-chevron-down" style="color:white"></span>
+                    </button>
+                </div>
+                <div class="col-xs-1 center-block" style="margin-top: 54px">
+                    По
+                </div>
+                <div class="col-xs-4 center-block">
+                    <button class="btn col-background" type="button"  (click)="incOrDecr(true,false)">
+                               <span class="glyphicon glyphicon-chevron-up" style="color:white"></span>
+                    </button>
+                    <input type="text" class="form-control center-block" id="exampleInputAmount" placeholder="{{ _endTime }}">
+                    <button class="btn col-background" type="button"  (click)="incOrDecr(false,false)">
+                               <span class="glyphicon glyphicon-chevron-down" style="color:white"></span>
+                    </button>
+                </div>
+                <div class="col-xs-1 center-block">
+                </div>
+            </div>
+            <div class="row-custom text-center">
+                <div class="col-md-2, col-sm-2, modal-footer justify-content-center">
+                    <button class="btn btn-primary" type="button" (click)="setTimeNew()">ОК</button>
+                    <button class="btn btn-warning" type="button" (click)="cancel()">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="col mt-2">
+  <i class="fas fa-arrow-alt-left text-primary"
+     style="font-size: 34px"
+     (click)="backToMenu()">
+  </i>
+</div>
+
+<div class="col mt-2">
+  <i class="fas fa-arrow-alt-right text-primary" *ngIf="showBacToList"
+     style="font-size: 34px; position: absolute; right: 0;"
+     (click)="back()">
+  </i>
+</div>
+
+<div class="container flex flex-column" style="height: 100vh">
+
+  <div class="margin-top-10 text-center">
+    <h1><small>Просканируйте ТЕ или введите номер ТЕ вручную</small></h1>
+  </div>
+
+  <div class="margin-top-10">
+    <find [onScan]="onScan.bind(this)" (changeOn)="onScanBarcode($event)"></find>
+  </div>
+
+  <div class="margin-top-10">
+    <div class="flex justify-around">
+      <button mat-raised-button color="primary" (click)="checkActiveTask()"><mat-icon>refresh</mat-icon> Обновить</button>
+    </div>
+  </div>
+
+  <div class="margin-top-10" *ngIf="taskInfo && taskInfo.length > 0">
+    <h2 class="text-center"><small>Список задач на сотрудника</small></h2>
+    <table class="cells table table-bordered text-center">
+      <thead>
+      <tr style="color: white">
+        <th class="text-center">Номер задачи</th>
+        <th class="text-center">Статус</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let task of taskInfo" class="{{changeColor(task.status)}}">
+        <td>{{task.num}}</td>
+        <td>{{task.statusName}}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

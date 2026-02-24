@@ -1,0 +1,6 @@
+<div class="notification" [ngClass]="position">
+  <span class="icon">
+    <i class="fas fa-bell"></i> <!-- Или любая другая иконка -->
+  </span>
+  <span class="badge">{{ notifications.length > 99 ? '100+' : notifications.length }}</span>
+</div>

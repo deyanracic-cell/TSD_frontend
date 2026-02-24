@@ -1,0 +1,25 @@
+<!--<mat-grid-list [cols]="4">
+  <mat-grid-tile *ngFor="let num of ['7', '8', '9']"><button mat-raised-button (click)="calcInputValue.emit(num)">{{num}}</button></mat-grid-tile>
+  <mat-grid-tile><button mat-raised-button (click)="calcInputValue.emit('+')"><mat-icon>add</mat-icon></button></mat-grid-tile>
+  <mat-grid-tile *ngFor="let num of ['4', '5', '6']"><button mat-raised-button (click)="calcInputValue.emit(num)">{{num}}</button></mat-grid-tile>
+  <mat-grid-tile><button mat-raised-button (click)="calcInputValue.emit('-')"><mat-icon>remove</mat-icon></button></mat-grid-tile>
+  <mat-grid-tile *ngFor="let num of ['1', '2', '3']"><button mat-raised-button (click)="calcInputValue.emit(num)">{{num}}</button></mat-grid-tile>
+  <mat-grid-tile><button mat-raised-button (click)="calcInputValue.emit('*')"><mat-icon>clear</mat-icon></button></mat-grid-tile>
+  <mat-grid-tile><button mat-raised-button (click)="calculateValue.emit()">=</button></mat-grid-tile>
+  <mat-grid-tile><button mat-raised-button (click)="calcInputValue.emit('0')">0</button></mat-grid-tile>
+  <mat-grid-tile><button mat-raised-button (click)="calcInputValue.emit('.')" *ngIf="float">.</button></mat-grid-tile>
+  <mat-grid-tile><button mat-raised-button (click)="clearInputValue.emit()"><mat-icon>refresh</mat-icon></button></mat-grid-tile>
+</mat-grid-list>-->
+
+<div class="max-height" style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; grid-gap: 3px">
+  <div *ngFor="let num of ['1', '2', '3']"><button mat-raised-button (click)="calcInputValue.emit(num)">{{num}}</button></div>
+  <div><button mat-raised-button (click)="calcInputValue.emit('+')"><mat-icon>add</mat-icon></button></div>
+  <div *ngFor="let num of ['4', '5', '6']"><button mat-raised-button (click)="calcInputValue.emit(num)">{{num}}</button></div>
+  <div><button mat-raised-button (click)="calcInputValue.emit('-')"><mat-icon>remove</mat-icon></button></div>
+  <div *ngFor="let num of ['7', '8', '9']"><button mat-raised-button (click)="calcInputValue.emit(num)">{{num}}</button></div>
+  <div><button mat-raised-button (click)="calcInputValue.emit('*')"><mat-icon>clear</mat-icon></button></div>
+  <div><button mat-raised-button (click)="calculateValue.emit()">=</button></div>
+  <div><button mat-raised-button (click)="calcInputValue.emit('0')">0</button></div>
+  <div><button mat-raised-button (click)="calcInputValue.emit('.')" *ngIf="float">.</button></div>
+  <div><button mat-raised-button (click)="clearInputValue.emit()"><mat-icon>refresh</mat-icon></button></div>
+</div>

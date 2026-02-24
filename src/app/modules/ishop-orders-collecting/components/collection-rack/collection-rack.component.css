@@ -1,0 +1,39 @@
+table {
+  width: 100%;
+  color: #ffffff;
+}
+
+.table thead th {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.table td:first-child img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 96px;
+  object-fit: contain;
+}
+
+td,th {
+  vertical-align: middle !important;
+}
+
+
+.tr-warning {
+  background-color: #f39c12;
+}
+
+.tr-success {
+  background-color: #28a745;
+}
+
+
+.tr-error {
+  background-color: #e74c3c;
+}
+
+.tr-info {
+  background-color: #17a2b8;
+}

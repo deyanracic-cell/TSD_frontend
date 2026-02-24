@@ -1,0 +1,126 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container py-2">
+  <div class="row mb-2">
+    <div class="col">
+      <button class="w-100" mat-raised-button color="primary" (click)="back()">
+        <i class="fas fa-long-arrow-alt-left" style="font-size: 30px"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="row align-items-center justify-content-end">
+    <div class="col-sm-12 text-right">
+      <button *ngIf="store.userSelectedPrinter" class="btn btn-danger mr-2" (click)="resetPrinter()">
+        <i class="fa fa-times"></i>
+      </button>
+      <button class="btn btn-primary" (click)="selectPrinter()">
+        <span>{{ store.userSelectedPrinter?.name || "" | sliceStr:0:28}} </span>  <i class="fa fa-print"></i>
+      </button>
+    </div>
+  </div>
+
+
+  <div *ngIf="!store.userSelectedPrinter" class="row mt-3">
+    <div class="col-sm-6">
+      <div class="d-flex">
+        <span>Вручную</span>
+        <mat-slide-toggle [(ngModel)]="autoFormatMode" labelPosition="before" (change)="changeToggle()" class="slide-toggle mb-0 mr-2" color="primary">
+        </mat-slide-toggle>
+        <span>Автоматически</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="text-left" *ngIf="autoFormatMode"><small>Формат ценника рассчитается программой после отправки заданий на печать</small></div>
+
+  <ul>
+    <li *ngFor="let tem of this.templates">{{tem.name}} - {{tem.count ? tem.count: 1}}</li>
+  </ul>
+
+  <div>
+    <h4 class="col text-center">
+      <span *ngIf="autoFormatMode">Отсканируйте ШК товара/</span>Выберите формат ценника
+    </h4>
+  </div>
+
+  <div class="row">
+    <find class="col" *ngIf="(!autoFormatMode && templates.length) || autoFormatMode && !printerDialogOpen"
+      [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+  </div>
+
+  <div class="row mb-3">
+
+    <div class="col" *ngIf="!autoFormatMode">
+      <button mat-raised-button (click)="selectDefaultTemplate()" class="w-100 bg-warning-custom">
+        Формат по умолчанию
+      </button>
+    </div>
+    <div class="col" *ngIf="this.store.getWares().length">
+      <button mat-raised-button class="w-100 bg-success-custom" (click)="sendTaskToPrint()">
+        {{autoFormatMode ?  "Отправить задание на печать" : (store.userSelectedPrinter ? "Распечатать" : "Отправить" )}}
+      </button>
+    </div>
+  </div>
+
+  <div class="row mb-3" *ngIf="this.store.getWares().length">
+    <div class="col">
+      <button mat-raised-button class="w-100 bg-warning-custom" [disabled]="!!!selection.selected.length"
+        (click)="openTemplatesAndAttachTemplates()">
+        Формат
+      </button>
+    </div>
+    <div class="col">
+      <button mat-raised-button [disabled]="!!!selection.selected.length" class="w-100 bg-danger-custom"
+        (click)="deleteWares()">
+        Удалить позиции
+      </button>
+    </div>
+  </div>
+  <ng-container *ngIf="this.store.getWares().length">
+    <div class="head-grid">
+      <div class="border border-bottom-0 border-right-0 p-2">
+        <mat-checkbox (change)="$event ? masterToggle() : null" [checked]="selection.hasValue() && isAllSelected()"
+          [indeterminate]="selection.hasValue() && !isAllSelected()">
+        </mat-checkbox>
+      </div>
+      <div class="border border-bottom-0 border-right-0 p-2">Код - товар</div>
+      <div class="border border-bottom-0 border-right-0 p-2">Формат</div>
+      <div class="border border-bottom-0 border-right p-2">
+        <i class="fas fa-tag font"></i>
+      </div>
+    </div>
+    <div class="row-grid" *ngFor="let ware of store.getWares(); let lastWare = last">
+      <div class="checkbox-toggle border border-right-0 p-2 border-bottom-0">
+        <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(ware) : null"
+          [checked]="selection.isSelected(ware)">
+        </mat-checkbox>
+      </div>
+      <div class="code-name border border-right p-2 border-bottom-0"  [ngClass]="markSettedFormat(ware)" >
+          <span class="text-warning">{{ware.code}}</span> - {{ware.name}}
+      </div>
+
+      <div matTooltip="Цена" class="price text-center p-2 border border-right-0"
+        [ngClass]="lastWare && ware.templates && !!!ware.templates.length ? 'border-bottom' : 'border-bottom-0'">
+        {{ware.price}}
+      </div>
+      <div matTooltip="Остаток" class="rest text-center p-2 border border-right"
+        [ngClass]="lastWare && ware.templates && !!!ware.templates.length ? 'border-bottom' : 'border-bottom-0'">
+        {{ware.rest}} шт.
+      </div>
+      <div class="format" *ngIf="ware.templates && ware.templates.length;">
+        <div class="format-grid" *ngFor="let template of ware.templates;let lastTemplate = last">
+          <div class="p-2 border border-right-0"
+            [ngClass]="lastTemplate && lastWare ? 'border-bottom' : 'border-bottom-0'">
+            {{template.name}}
+          </div>
+          <div class="p-2 text-center border border-right" (click)="openNumericInput(ware, template)"
+            [ngClass]="lastTemplate && lastWare ? 'border-bottom' : 'border-bottom-0'">
+            {{template.quantity}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

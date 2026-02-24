@@ -1,0 +1,99 @@
+<app-request-block-screen></app-request-block-screen>
+<are-you-sure (event)="confirmationWindow($event)"></are-you-sure>
+
+<calculator-for-piece (changeOn)="changeOnCalc($event)"></calculator-for-piece>
+
+<div class="container">
+    <div class="col mt-2">
+        <i
+            class="fas fa-arrow-alt-left text-primary"
+            style="font-size: 34px"
+            (click)="back()"
+        >
+        </i>
+    </div>
+
+    <div *ngIf="this.apiServiceTask.taskInfo" class="text-center">
+        <h1>
+            <small>Задание: {{ this.apiServiceTask.taskInfo.num }}</small>
+            <br />
+            <small>{{ headerMessage }}</small>
+        </h1>
+    </div>
+    <div>
+        <mat-label>
+            Укажите объем бутылки:
+            <mat-form-field style="max-width: 50px" class="ml-5 mb-3">
+                <mat-select required [(ngModel)]="selectedVolume">
+                    <mat-option *ngFor="let volume of volums" [value]="volume">{{
+                        volume
+                    }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </mat-label>
+    </div>
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+    <table
+        *ngIf="checkVisibility()"
+        class="table-dark table-bordered w-100 mb-2"
+    >
+        <thead>
+            <tr>
+                <th class="text-center p-2">Код</th>
+                <th class="text-center p-2"><b>Наименование</b></th>
+                <th class="text-center p-2"><b>Обьем</b></th>
+                <th class="text-center p-2"><b>Кол.</b></th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let beer of this.waresInfo">
+                <tr>
+                    <td class="text-center p-2">
+                        <span>{{ beer.code }}</span>
+                    </td>
+                    <td class="text-center p-2">
+                        <span>{{ beer.name }}</span>
+                    </td>
+                    <td class="text-center p-2">
+                        <span>{{ beer.volume }}</span>
+                    </td>
+                    <td
+                        class="text-center p-2"
+                    >
+                        {{ beer.amount }}
+                    </td>
+                    <td class="text-center p-2">
+                        <svg-icon
+                            src="trash-icon"
+                            [svgStyle]="{ 'width.px': 32 }"
+                            (click)="delWares(beer)"
+                        ></svg-icon>
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </table>
+    <br />
+
+    <div *ngIf="checkVisibility()" class="text-center">
+        <button
+            type="submit"
+            class="btn btn-lg btn-primary btn-block"
+            (click)="printMarks()"
+        >
+            Напечатать этикетки
+        </button>
+        <br/>
+    </div>
+    <div class="text-center">
+        <button
+            type="submit"
+            class="btn btn-lg btn-danger btn-block"
+            (click)="confirmCancelTask()"
+        >
+            Отменить задание
+        </button>
+    </div>    
+</div>

@@ -1,0 +1,52 @@
+.table-color-text {
+  width: 100%;
+  color: #ffffff;
+}
+
+.select-class-custom {
+  background-color: #333;
+  color: white;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, 60px);
+  grid-gap: 10px;
+  justify-content: center;
+  margin: 10px auto;
+}
+
+.grid-container button {
+  height: 60px;
+  font-size: 20px;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.star-rating {
+  justify-content: center; /* Центрирование по горизонтали */
+  align-items: center;     /* Центрирование по вертикали */
+  display: flex;
+}
+
+.star {
+  font-size: 5rem; /* Изменение размера звезд */
+  cursor: pointer;
+  transition: color 0.2s;
+  margin: 0 20px; /* Добавление отступа между звездами */
+}
+
+.star.disabled {
+  cursor: not-allowed; /* Изменение курсора для отключенного состояния */
+  color: gray; /* Цвет для отключенных звезд */
+}
+
+.star-rating.disabled .star {
+  pointer-events: none; /* Отключение взаимодействия для всех звезд */
+}
+
+.star:hover {
+  color: gold;
+}

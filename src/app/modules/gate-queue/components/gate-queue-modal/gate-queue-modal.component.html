@@ -1,0 +1,28 @@
+<div *ngIf="_showWindow" class="modal fade show in" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">Выберите статус ворот</div>
+
+            <div class="modal-body text-center">
+                <button class="btn btn-block btn-primary"
+                        (click)="insertInQueue()">
+                    Занял ворота
+                </button>
+                <br>
+                <button class="btn btn-block btn-info"
+                        (click)="resortQueue()">
+                    Пропустить очередь
+                </button>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-warning"
+                        (click)="closeWindow()">
+                    Отмена
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

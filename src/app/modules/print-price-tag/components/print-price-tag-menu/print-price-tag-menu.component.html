@@ -1,0 +1,38 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container pt-5">
+  <div class="row">
+    <button
+      class="w-100 m-2"
+      mat-raised-button
+      color="primary"
+      (click)="navigateTo('revaluation-list/today', false)">
+      Печать ценников - Сегодня
+      <span
+        class="quantity">
+        {{quantityRevaluationListToday}}
+      </span>
+    </button>
+
+    <button
+      class="w-100 m-2"
+      mat-raised-button
+      color="primary"
+      (click)="navigateTo('revaluation-list/promo', true)">
+      Печать ценников - Будущие промо
+      <span
+        class="quantity">
+        {{quantityRevaluationListPromo}}
+      </span>
+    </button> 
+  </div>
+  <div class="row">
+    <button
+      class="w-100 m-2"
+      mat-raised-button
+      color="primary"
+      (click)="navigateTo('task', false)">
+      Создать задание на печать ценников
+    </button>
+  </div>
+</div>

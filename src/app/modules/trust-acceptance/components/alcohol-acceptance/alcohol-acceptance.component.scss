@@ -1,0 +1,109 @@
+$border-thin: 1px solid #9E9E9E;
+$dark-color: #9E9E9E;
+$margin-main: 15px;
+$background-color: #222222;
+$danger-color: #e74c3c;
+$success-color: #00bc8c;
+$warning-color: #f39c12;
+.fixed-button {
+  display: block;
+  position: fixed;
+  bottom: 5%;
+}
+.alcohol-acceptance {
+  .find {
+    padding: 0 15px;
+  }
+  .datapicker {
+    margin-top: 10px;
+    .btn {
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+    .label {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+  }
+  .danger {
+    color: $danger-color;
+  }
+  .good-information {
+    margin: $margin-main;
+    margin-top: 0;
+  }
+  .good-information-block {
+    .value {
+      text-align: center;
+      border-bottom: $border-thin;
+      padding: 5px 0;
+    }
+  }
+  .good-information-block:last-child {
+    margin-bottom: 0;
+  }
+  .action {
+    background-color: #303030;
+    box-shadow: 0 3px 1px -2px rgba(0,0,0,.2), 0 2px 2px 0 rgba(0,0,0,.14), 0 1px 5px 0 rgba(0,0,0,.12);
+  }
+  .confirm {
+    @extend .fixed-button;
+    right: 5%;
+  }
+  .delete {
+    @extend .fixed-button;
+    left: 5%;
+  }
+
+  .material-icons {
+    color: white;
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+  }
+  .label {
+    opacity: 0.8;
+  }
+
+  .warning {
+    color: $warning-color;
+  }
+  .success {
+    color: $success-color
+  }
+
+  .process {
+    width: 100%;
+    padding: 0 15px;
+    text-align: left;
+    font-size: 0;
+    div {
+      display: inline-block;
+      margin: auto;
+      background-color: $warning-color;
+      padding: 0 5px;
+      //border-radius: 2px;
+      font-size: 14px;
+      width: 15%;
+      border-right: 2px solid #222222;
+      text-align: center;
+    }
+    div:first-child {
+      border-radius: 0 0 0 2px;
+    }
+    div:last-child {
+      border-radius: 0 0 2px 0;
+      border-right: none;
+    }
+    .success {
+      background-color: $success-color;
+      color: white;
+    }
+  }
+}
+.task-card {
+  margin: 0;
+}

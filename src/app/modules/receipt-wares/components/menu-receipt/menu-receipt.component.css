@@ -1,0 +1,12 @@
+.low-button-block{
+  margin-top: 30px;
+}
+.hight-button-block{
+  display: flex;
+  flex-direction: column; /* Обеспечивает вертикальное выравнивание кнопок */
+}
+
+/* Добавляем отступы между кнопками */
+.hight-button-block button {
+  margin-bottom: 10px; /* Отступ снизу */
+}

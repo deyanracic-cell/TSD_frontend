@@ -1,0 +1,50 @@
+<div class="text-center" *ngIf="!hidden">
+
+  <div [ngClass]="{'form-group custom-form-gr': _noMarginBottom, 'form-group': !_noMarginBottom}" >
+    <div class="input-group">
+      <div class="input-group-addon">
+        <span *ngIf="!_barcodeValue">?</span>
+        <span *ngIf="_barcodeValue"><span class="glyphicon glyphicon-ok"></span></span>
+      </div>
+      <input tabindex="0"
+             class="form-control scan-event-input"
+             style="padding-left: 2px;"
+             id="findBarcodeValue"
+             [(ngModel)]="_barcodeValue"
+             (keypress)="onKeyPress($event)"
+             type="text"
+             value="11"
+             [placeholder]="_placeholder || 'ШК или локальный код'"/>
+             <!--placeholder="ШК или локальный код" />-->
+
+      <span class="input-group-btn">
+
+                  <button
+                    class="btn btn-default"
+                    (click)="clearSearch()"
+                    type="button" >
+                    <span class="glyphicon glyphicon-remove"></span>
+                  </button>
+
+                  <button type="button"
+                          class="btn btn-default"
+                          (click)="scanBarcode()">
+                    <span class="glyphicon glyphicon-camera"></span>
+                  </button>
+
+                  <input type="text"
+                         class="scan-input"
+                         [(ngModel)]="_barcodeValue"
+                         id="findBarcode"/>
+
+                  <button type="button"
+                          (click)="search()"
+                          class="btn btn-primary">
+                    <span class="glyphicon glyphicon-search"></span>
+                  </button>
+                </span>
+
+    </div>
+  </div>
+
+</div>

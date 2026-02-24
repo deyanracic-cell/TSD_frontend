@@ -1,0 +1,103 @@
+<div class="container" style="margin: 20px auto">
+
+  <div class="flex max-width justify-between">
+    <div>
+      <button mat-raised-button class="custom-mat-background-yellow" [disabled]="selected === 0" (click)="moveDownPallets()">Снять</button>
+      <!--<button mat-raised-button color="primary">Отменить</button>-->
+    </div>
+    <button mat-raised-button color="primary" (click)="ngOnInit()">Обновить</button>
+    <button mat-raised-button color="accent" [disabled]="selected !== 1" (click)="startTask()">Начать</button>
+
+  </div>
+
+  <div style="margin: 10px auto">
+    <find (changeOn)="handleFind($event)" [onScan]="onScan.bind(this)"></find>
+  </div>
+
+  <div *ngIf="scannedWare" class="flex max-width justify-between custom-mat-background-primary margin-auto">
+    <div class="grid grid-align-center" style="padding-left: 10px">
+      Код: {{scannedWare?.data.code}}
+    </div>
+    <div class="grid grid-align-center">
+      Товар: {{ scannedWare?.data.name }}
+    </div>
+    <div class="grid grid-align-center">
+      <button mat-raised-button color="accent" (click)="clearFilter()">Очистить</button>
+    </div>
+  </div>
+
+  <mat-accordion multi="true">
+    <ng-container *ngFor="let pallet of palletTasks; last as last" color="primary">
+      <mat-expansion-panel style="margin: 5px auto">
+        <mat-expansion-panel-header class="custom-mat-background-primary">
+          <div class="grid wrapper grid-justify-center grid-align-center">
+            <div style="grid-row: span 2">
+              <div class="margin-auto">
+                <mat-checkbox (click)="checkboxClicked($event)" [(ngModel)]="pallet['selected']" (change)="addSelectedPallet(pallet)"></mat-checkbox>
+              </div>
+            </div>
+            <div class="grid grid-justify-center grid-align-center">
+              <div>Паллета:</div>
+              <div>{{pallet['object']['palletBarcode']}}</div>
+            </div>
+            <div class="grid grid-justify-center grid-align-center">
+              <div>Место:</div>
+              <div>{{pallet['object']['position']}}</div>
+            </div>
+            <div style="grid-row: span 2" class="grid grid-justify-center grid-align-center">
+              <div>Статус:</div>
+              <div>{{pallet['object']['select'] ? 'В работе' : pallet['object']['status']}}</div>
+            </div>
+            <div class="grid grid-justify-center grid-align-center">
+              <div>Всего зад:</div>
+              <div>{{pallet['count'] || 0}}</div>
+            </div>
+            <div class="grid col-sm-12 grid-justify-center grid-align-center custom-mat-background-warn">
+              <div>Экстренных:</div>
+              <div>{{pallet['emergency_count'] || 0}}</div>
+            </div>
+          </div>
+
+
+         <!-- <div class="flex max-width justify-between">
+            <div class="flex tick_box">
+              <div class="margin-auto">
+                <mat-checkbox (click)="checkboxClicked($event)" [(ngModel)]="pallet['selected']" (change)="addSelectedPallet(pallet)"></mat-checkbox>
+              </div>
+            </div>
+            <div class="margin-auto">{{pallet['object']['palletBarcode']}}</div>
+            <div class="margin-auto">{{pallet['object']['position']}}</div>
+            <div class="margin-auto">{{pallet['count'] || 0}} / {{pallet['emergency_count'] || 0}}</div>
+            <div class="margin-auto">{{pallet['object']['select'] ? 'В работе' : pallet['object']['status']}}</div>
+          </div>-->
+        </mat-expansion-panel-header>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-border-white" style="width: 100%">
+            <thead>
+              <tr>
+                <th class="text-center">Товары:</th>
+                <th class="text-center">Дата пр-ва:</th>
+                <th class="text-center">Взять:</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let position of pallet['positions']">
+                <tr>
+                  <td colspan="3" class="text-center">{{position['position']}}</td>
+                </tr>
+                <ng-container *ngFor="let ware of position['wares']">
+                  <tr [ngClass]="{'custom-mat-background-warn':ware['emergency']}" (click)="wareClick(ware, position, pallet)">
+                    <td>{{ware['name']}}</td>
+                    <td class="text-center">{{ware['data'] | date: 'dd.MM.yyyy'}}</td>
+                    <td class="text-center">{{ware['rest'] || 0}}</td>
+                  </tr>
+                </ng-container>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+      </mat-expansion-panel>
+    </ng-container>
+  </mat-accordion>
+</div>

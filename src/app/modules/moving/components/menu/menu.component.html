@@ -1,0 +1,39 @@
+<div class="container">
+  <div class="row mt-2">
+    <div class="col">
+      <h3 class="text-center">Выберите операцию</h3>
+    </div>
+  </div>
+  <div class="row mt-3">
+    <div class="col">
+      <button class="btn btn-primary w-100 mb-2"
+              [disabled]="true"
+              style="font-size: 18px">
+        Перемещение НА столовую
+      </button>
+    </div>
+    <div class="col">
+      <button class="btn btn-primary w-100"
+              [disabled]="true"
+              style="font-size: 18px">
+        Перемещение на Ответ. хранение
+      </button>
+    </div>
+  </div>
+  <div class="row mt-3">
+    <div class="col">
+      <button class="btn btn-primary w-100 mb-2"
+              style="font-size: 18px"
+              (click)="navigate('hm-hm-ware')">
+      Продажа ГМ-ГМ (товар, сырьё)
+      </button>
+    </div>
+    <div class="col">
+      <button class="btn btn-primary w-100"
+              style="font-size: 18px"
+              (click)="navigate('hm-hm-production')">
+        Продажа ГМ-ГМ (продукция)
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="container text-center">
+  <div class="page-header text-center">
+    <h1>Выберите документ план производства для отражения выпуска<br /></h1>
+  </div>
+
+  <div *ngIf="_productPlans.length != 0; else mes" class="table">
+    <table
+      class="table table-bordered table-condensed table-dark"
+      style="width: 100%; margin-bottom: 6px"
+    >
+      <tr>
+        <th>Номер производства</th>
+        <th>Дата производства</th>
+      </tr>
+      <tr
+        *ngFor="let item of _productPlans; let idx = index"
+        (click)="onSelectProductPlans(item.id, item.workshops)"
+        [ngClass]="{ 'highlight': item.wasWork }"
+      >
+        <th>{{ item.nom }}</th>
+        <th>{{ formattedDate(item.period) }}</th>
+      </tr>
+    </table>
+  </div>
+  <ng-template #mes>
+    <div class="page-header text-center" style="color: red">
+      <h3>Нет актуальных документов на текущую дату</h3>
+    </div>
+  </ng-template>
+  <div class="button-control" style="margin-top: 10px;">
+    <!--<app-back class="btn btn-block btn-success" route="/menu" icon="Назад" color="" [size]="20"></app-back>-->
+    <button class="btn btn-block btn-success" (click)="navigateService.backToMenu()">Назад в меню заданий</button>
+</div>
+</div>

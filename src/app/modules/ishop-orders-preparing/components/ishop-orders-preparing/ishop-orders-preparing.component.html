@@ -1,0 +1,50 @@
+<div class="container">
+
+  <app-back route="/menu"></app-back>
+
+  <h4 class="text-center">Отсканируйте ШК</h4>
+
+  <div><find (changeOn)="changeOn($event)" [onScan]="onScan.bind(this)"></find></div>
+
+  <div class="grid" style="grid-template-columns: 1fr auto" *ngIf="orders && orders.length; else noOrdersTemplate">
+    <div>Заказ</div>
+    <div>Коробки</div>
+    <ng-container *ngFor="let order of orders">
+      <div (click)="changeOn({value: order.number})">{{order.number || order.order_id}}</div>
+      <div>{{order.boxes.length}}</div>
+    </ng-container>
+  </div>
+
+  <ng-template #noOrdersTemplate>
+    <div>Готовые заказы отсутствуют</div>
+  </ng-template>
+
+</div>
+
+<ng-template #orderPrepareTemplate let-data>
+  <h2 mat-dialog-title>Заказ {{data?.order?.number || data?.order?.order_id}}</h2>
+  <div>
+    <h4>Отсканируйте ШК коробки</h4>
+    <table class="table-condensed table-bordered table table-dark cells">
+      <tbody>
+      <ng-container *ngFor="let box of data.order.boxes ">
+        <tr (click)="changeOn({value: box.barcode})" [ngClass]="boxesClass(box)">
+          <td>{{box.barcode}}</td>
+          <td>{{box.user}}</td>
+        </tr>
+      </ng-container>
+      </tbody>
+    </table>
+  </div>
+
+  <mat-dialog-actions class="flex flex-column" style="align-items: center">
+    <button
+      type="button"
+      mat-raised-button [mat-dialog-close]="true"
+      color="primary" [disabled]="orderDialog.completed ? null : true">
+      Скомплектовать заказ
+    </button>
+    <button type="button" mat-button [mat-dialog-close]="false" color="warn" style="margin-top: 10px">Отмена</button>
+  </mat-dialog-actions>
+
+</ng-template>

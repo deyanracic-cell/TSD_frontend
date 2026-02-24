@@ -1,0 +1,5 @@
+@import "../../../../styles/bootstrap-4.4.1-dist/css/bootstrap.css";
+
+::ng-deep .cdk-overlay-container {
+  z-index: 1050;
+}

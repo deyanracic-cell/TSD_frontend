@@ -1,0 +1,56 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div *ngIf="!load" class="container">
+  <div class="segment-head">
+    <span>
+      Выберите <span *ngIf="_shopReportDataService._optSelect !== 'shop'">сегмент</span>
+      <span *ngIf="_shopReportDataService._optSelect === 'shop'">магазин</span>
+    </span>
+  </div>
+  <div class="segment-table">
+    <div class="search">
+      <i class="search-icon material-icons">search</i>
+      <input [(ngModel)]= "customVal['segmentName']"
+                placeholder="Название сегмента" #searchBox id="search-box" name="input" class="input-params"/>
+    </div>
+    <!--<div class="btnTop" ><span class="material-icons">arrow_upward</span></div>-->
+
+        <ul>
+          <li>
+            <button class="btn btn-block text_main material-but" [ngClass]="{'btn-success': _shopReportDataService._optSelect === 'all',
+                                  'btn-default':  _shopReportDataService._optSelect === 'segment' || _shopReportDataService._optSelect === 'shop' }"
+                    (click)="chooseSegment(_shopReportDataService._optSelect)">
+              По всем <span *ngIf="_shopReportDataService._optSelect !== 'shop'">сегментам</span><span *ngIf="_shopReportDataService._optSelect === 'shop'">магазинам</span>
+            </button>
+          </li>
+          <!--<ng-container *ngIf="_shopReportDataService._optSelect !== 'shop'" >-->
+            <!--<li *ngFor="let item of _shopReportDataService._segmentsList | filterBy: customVal">-->
+              <ng-container *ngIf="_shopReportDataService._optSelect !== 'shop'" >
+                <li *ngFor="let item of _shopReportDataService._segmentsList | filterBy: customVal" (click)="chooseSegment(item)" class="segments-list" [ngClass]="{'btn-success': _shopReportDataService._optSelect === 'segment'
+                &&_shopReportDataService._segmentChosen['wareCode'] === item.wareCode,
+                'btn-default': _shopReportDataService._segmentChosen['wareCode'] !== item.wareCode}">
+                <!--<button  class="btn btn-block text_main material-but segmentname" [ngClass]="{'btn-success': _shopReportDataService._optSelect === 'segment'-->
+                <!--&&_shopReportDataService._segmentChosen['wareCode'] === item.wareCode,-->
+                <!--'btn-default': _shopReportDataService._segmentChosen['wareCode'] !== item.wareCode}"-->
+                        <!--(click)="chooseSegment(item)">-->
+                  <!--{{item.segmentName | highlight: customVal['segmentName'] }}-->
+                <!--</button>-->
+                  <div [innerHTML]="item.segmentName | highlight: customVal['segmentName']" >
+                    <!--{{item.segmentName | highlight: customVal['segmentName'] }}-->
+                  </div>
+            </li>
+          </ng-container>
+          <ng-container *ngIf="_shopReportDataService._optSelect === 'shop'">
+            <li  *ngFor="let shop of _shopReportDataService._shopsList; let i = index">
+              <button class="btn btn-block text_main material-but" [ngClass]="{'btn-success': _shopReportDataService._optSelect === 'shop'
+              &&_shopReportDataService._shopChosen['name'] === shop['name'],
+              'btn-default': _shopReportDataService._shopChosen['name'] !== shop['name']}"
+                    (click)="chooseSegment(shop)">
+                {{shop.name}}
+            </button>
+            </li>
+          </ng-container>
+        </ul>
+
+  </div>
+</div>

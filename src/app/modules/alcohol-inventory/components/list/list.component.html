@@ -1,0 +1,82 @@
+<complete-task-modal (event)="changeOnAreYouSure($event)"></complete-task-modal>
+<delete-all-marks (event)="onDeleteAllMarksOnWares($event)"></delete-all-marks>
+
+<div class="container">
+    <!--<div class="page-header text-center">
+        <h3 *ngIf="!isMobileBrowser">{{ _header }}
+        </h3>
+    </div>-->
+
+    <div class="alert alert-danger" role="alert" *ngIf="_errorMsg">
+        {{ _errorMsg }}
+    </div>
+    <div class="alert alert-success" role="alert" *ngIf="_successMsg">
+        {{ _successMsg }}
+    </div>
+
+    <button class="btn btn-block btn-warning"
+            (click)="compliteInventory()">
+        <span class="glyphicon glyphicon-ok"></span>
+        Завершить инвентаризацию
+    </button>
+
+    <br/>
+
+    <div class="container text-center">
+        <button class="btn btn-block btn-primary"
+                (click)="goToScanComponent()">
+            <span class="glyphicon glyphicon-arrow-left"></span>
+            Вернуться к сканированию алкоголя
+        </button>
+    </div>
+
+    <br/>
+
+    <table *ngIf="_waresSet != []"
+           class="cells table-bordered table-hover table-condensed">
+        <thead>
+            <tr>
+                <th class="text-center">#</th>
+                <th class="text-center">Код</th>
+                <th class="text-center">Название</th>
+                <th class="text-center">Кол-во</th>
+                <!--<th class="text-center">-->
+                    <!--<span class="glyphicon glyphicon-scale"></span>-->
+                <!--</th>-->
+                <th class="text-center">
+                    <span class="glyphicon glyphicon-pencil"
+                          aria-hidden="true"
+                          title="Действия"></span>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let wares of _waresSet; let idx = index">
+                <td class="text-center">{{idx + 1}}</td>
+                <td class="text-center">{{ wares.waresid }}</td>
+                <td class="text-center">
+                  <span class="text-info"
+                        style="cursor: pointer">
+                     <small><b>{{ wares.waresname }}</b></small>
+                  </span>
+                </td>
+                <td class="text-center">
+                    <button class="btn btn-default btn-sm"
+                            style="width: 60px;">
+                        {{ wares.markcount }}
+                    </button>
+                </td>
+                <!--<td class="text-center">-->
+                    <!--<span *ngIf="wares.IS_WEIGHT * 1 === 1">кг</span>-->
+                    <!--<span *ngIf="wares.IS_WEIGHT * 1 === 0">шт</span>-->
+                <!--</td>-->
+                <td class="text-center">
+                    <button class="btn btn-default btn-sm"
+                            (click)="openModalDeleteAllMarksComponent(wares)">
+                        <span class="glyphicon glyphicon-remove"></span>
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

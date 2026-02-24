@@ -1,0 +1,45 @@
+<are-you-sure (event)="changeOnAreYouSure($event)"></are-you-sure>
+
+<div class="container text-center">
+    <div class="alert alert-danger" role="alert" *ngIf="_errorMsg">
+        {{ _errorMsg }}
+    </div>
+    <div class="alert alert-success" role="alert" *ngIf="_successMsg">
+        {{ _successMsg }}
+    </div>
+
+    <div class="page-header">
+        <h1>
+            <small>Задание №{{ _taskService.tasknumber }}</small>
+            <br/>
+            <small *ngIf="_taskService.site">МП: {{ _taskService.site.name }}</small>
+            <br>
+            <small>{{ _scanMsg }}</small>
+        </h1>
+    </div>
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+    <div class="page-header row">
+        <h3>
+            {{ _wares.name }}
+        </h3>
+        <!--<h4 *ngIf="_wares.name">-->
+            <!--В задании: {{ formatQ(_waresSetQ) }}-->
+        <!--</h4>-->
+        <!--<h4 *ngIf="_waresScanQ !== false">-->
+            <!--Отсканировано: {{ formatQ(_waresScanQ) }}-->
+        <!--</h4>-->
+        <!--<h4 *ngIf="_waresSaveQ !== false">-->
+            <!--Сохранено: {{ formatQ(_waresSaveQ) }}-->
+        <!--</h4>-->
+    </div>
+
+    <div class="navbar-fixed-bottom text-left"
+         style="margin: 5px">
+        <button class="btn btn-lg btn-default"
+                (click)="goToList()">
+            <span class="glyphicon glyphicon-list-alt"></span>
+        </button>
+    </div>
+</div>

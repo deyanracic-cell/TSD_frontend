@@ -1,0 +1,17 @@
+<mat-tab-group>
+  <mat-tab *ngFor="let zone of map" [label]="zone.name">
+    <svg [attr.width]="zone.maxY * zone.multiplier" [attr.height]="zone.maxX * zone.multiplier">
+      <rect height="100%" width="100%" fill-opacity="0.1" stroke="orange"></rect>
+      <ng-container *ngFor="let section of zone.data">
+        <g *ngFor="let site of section.sites">
+          <rect
+                [attr.height]="site.vSize ? site.vSize * zone.multiplier : zone.multiplier"
+                [attr.width]="site.hSize ? site.hSize * zone.multiplier : zone.multiplier"
+                [attr.x]="site.x * zone.multiplier" [attr.y]="site.y * zone.multiplier"
+                fill="white" [attr.rx]="zone.multiplier / 4"></rect>
+          <text fill="black" [attr.x]="site.x * zone.multiplier" [attr.y]="site.y * zone.multiplier + zone.multiplier * 0.75">{{site.name}}</text>
+        </g>
+      </ng-container>
+    </svg>
+  </mat-tab>
+</mat-tab-group>

@@ -1,0 +1,77 @@
+<are-you-sure (event)="changeOn($event)"></are-you-sure>
+<app-set-date-module></app-set-date-module>
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container py-2">
+    <div class="alert alert-danger" role="alert" *ngIf="_errorMsg">
+        {{ _errorMsg }}
+    </div>
+    <div class="alert alert-success" role="alert" *ngIf="_successMsg">
+        {{ _successMsg }}
+    </div>
+
+    <button class="btn btn-block btn-warning"
+            (click)="tryToCompleteTask()"
+            style="font-size: 20px">
+        <span class="glyphicon glyphicon-ok"></span>
+        Завершить задание
+    </button>
+    <br/>
+    <button class="btn btn-block btn-primary"
+            (click)="goToScan()"
+            style="font-size: 20px">
+        <span class="glyphicon glyphicon-arrow-left"></span>
+        {{ _returnButtonText }}
+    </button>
+
+  <button class="btn btn-block btn-primary"
+          (click)="openWindowSetDate()"
+          style="font-size: 20px">
+    <span class="glyphicon"></span>
+    {{ _setDateButtonText }}
+  </button>
+
+  <br/>
+
+  <div class="row">
+    <div class="col-xs-11">
+      <div class="flex justify-content-start">
+        <span class="span-font-size">Дата создания: {{this.document.currentDate}} время создание: {{this.document.currentTime.slice(0, -3)}}</span>
+      </div>
+    </div>
+  </div>
+
+    <div>
+        <table class="table table-dark table-bordered text-center">
+            <thead>
+            <tr class="text-left">
+                <td colspan="3">Код - Наименование</td>
+            </tr>
+            <tr>
+                <td>Кол-во</td>
+                <td>
+                    Ед. изм.
+                </td>
+                <td>
+                    <span class="glyphicon glyphicon-pencil"></span>
+                </td>
+            </tr>
+            </thead>
+            <tbody>
+            <ng-container *ngFor="let item of _waresSet">
+                <tr class="text-left">
+                    <td colspan="3"><b class="text-warning">{{ item.waresid }}</b> - {{ item.waresname }}</td>
+                </tr>
+                <tr>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.unitName }}</td>
+                    <td (click)="removeWaresFromTask(item)">
+                        <span class="glyphicon glyphicon-remove"></span>
+                    </td>
+                </tr>
+
+            </ng-container>
+            </tbody>
+        </table>
+    </div>
+</div>

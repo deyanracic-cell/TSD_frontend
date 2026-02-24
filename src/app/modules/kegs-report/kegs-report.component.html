@@ -1,0 +1,33 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container">
+  
+  <app-back></app-back>
+
+  <div class="text-center">
+    
+    <h3>Отчет по остаткам разливного пива</h3>
+
+    <p *ngIf="!remainsDiscovered()">Остатки не обнаружены</p>
+
+    <div *ngIf="remainsDiscovered()"> 
+      <table class="table-dark table-bordered w-100 mb-2">
+        
+        <tr>
+          <th class="text-center p-2">Код</th>
+          <th class="text-center p-2">Наименование</th>
+          <th class="text-center p-2">Остаток</th>
+        </tr>
+
+        <tr *ngFor="let product of this.products" [class.bg-danger]="product.quantity < this.minimumBalance">
+          <td class="text-center p-2">{{product.code}}</td>
+          <td class="text-center p-2">{{product.name}}</td>
+          <td class="text-center p-2">{{product.quantity}}</td>
+        </tr>
+
+      </table>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,81 @@
+<!-- <mat-progress-bar *ngIf="load" mode="indeterminate"></mat-progress-bar> -->
+<h1> NEW </h1>
+
+<div  *ngIf="!load" class="container">
+  <br><br>
+  <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+  <div *ngIf="waresInfo.wareName" class="wares-info">
+    <div class="wares-info-block">
+      <div class="wares-info-block__elem">KVI</div>
+      <div class="wares-info-block__elem">{{ waresInfo.wareName }} ({{ _barcode }})</div>
+    </div>
+    <div class="wares-info-block">
+      <div class="wares-info-block__elem gray">Остаток: <br><b>{{ waresInfo.amount }}</b></div>
+      <div class="wares-info-block__elem">Средняя продажа: <br><b>{{ waresInfo.averagePrice }}</b></div>
+      <div class="wares-info-block__elem">Цена: <br><b>{{ waresInfo.price }}</b></div>
+    </div>
+    <div class="wares-info-block-icons">
+      <div class="wares-info-block__elem">
+         <md-icon>local_shipping</md-icon>
+        <span class="wares-info-block-icons__item_counter">{{ waresInfo.shipping }}</span>
+      </div>
+      <div class="wares-info-block__elem">
+         <md-icon>local_offer</md-icon>
+        <span class="wares-info-block-icons__item_counter">{{ waresInfo.discount }}</span>
+      </div>
+      <div class="wares-info-block__elem">
+         <md-icon>local_grocery_store</md-icon>
+        <span class="wares-info-block-icons__item_counter">{{ waresInfo.sales }}</span>
+      </div>
+    </div>
+    <div class="wares-info-block">
+      <div class="wares-info-block__elem text-left gray">Остаток на <b>МП продажи:</b> {{ waresInfo.amountSale }}</div>
+    </div>
+
+    <!--<div class="wares-info-block">
+      <div class="wares-info-block__row">
+        <div class="wares-info-block__elem gray small">МП/уровень/номер</div>
+        <div class="wares-info-block__elem gray small">ВП</div>
+        <div class="wares-info-block__elem gray small">МВП</div>
+        <div class="wares-info-block__elem gray small">Пополнение</div>
+        <div class="wares-info-block__elem gray small">Ценник</div>
+        <div class="wares-info-block__elem gray small">Контроль</div>
+      </div>
+      <div class="wares-info-block__row">
+        <div class="wares-info-block__elem small">Основное</div>
+      </div>
+      <div class="wares-info-block__row">
+        <div class="wares-info-block__elem gray small">МП/уровень/номер</div>
+        <div class="wares-info-block__elem gray small">ВП</div>
+        <div class="wares-info-block__elem gray small">МВП</div>
+        <div class="wares-info-block__elem gray small">Пополнение</div>
+        <div class="wares-info-block__elem gray small">Ценник</div>
+        <div class="wares-info-block__elem gray small">Контроль</div>
+      </div>
+    </div>-->
+
+    <!--<button mat-raised-button style="background: #375a7f;margin: 8px 3px">Сыновья</button>-->
+    <div class="wares-info-block info-storage">
+      <div class="wares-info-block__elem gray">Остаток на МП хранения {{ waresInfo.amountStorage }}</div>
+        <div class="wares-info-block__elem">
+          <button disabled="{{waresInfo.amountStorage?false:true}}" mat-raised-button style="background: #375a7f;">
+             <md-icon>delete</md-icon>
+          </button>
+        </div>
+    </div>
+    <div *ngIf="waresInfo.amountStorage" class="wares-info-block">
+      <div class="wares-info-block__row">
+        <div class="wares-info-block__elem small">№ паллета</div>
+        <div class="wares-info-block__elem small">МП</div>
+        <div class="wares-info-block__elem small">Кол-во</div>
+      </div>
+      <div class="wares-info-block__row" *ngFor="let pallet of waresInfo.pallet">
+        <div class="wares-info-block__elem small">{{ pallet.barcode }}</div>
+        <div class="wares-info-block__elem small">{{ pallet.locate }}</div>
+        <div class="wares-info-block__elem small">{{ pallet.amount }}</div>
+      </div>
+    </div>
+  </div>
+
+</div>

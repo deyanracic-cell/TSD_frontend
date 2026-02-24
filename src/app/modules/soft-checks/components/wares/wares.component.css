@@ -1,0 +1,19 @@
+.btn-left {
+  margin-right: 10px
+}
+
+.btn-right {
+  margin-left: 10px
+}
+
+.table > tbody > tr > td {
+     vertical-align: middle;
+}
+
+.margin-left {
+  margin-left: 15px
+}
+
+.row {
+  width: 100%;
+}

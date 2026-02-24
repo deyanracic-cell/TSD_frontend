@@ -1,0 +1,39 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container py-2">
+  <div class="row">
+    <div class="col">
+      <button class="w-100" mat-raised-button color="primary" (click)="back()">
+        <i class="fas fa-long-arrow-alt-left" style="font-size: 30px"></i>
+      </button>
+    </div>
+  </div>
+
+  <h4>Выбрана группировка: {{store.PrintingInfo.group}}</h4>
+  <h4>Количество позиций: {{store.PrintingInfo.positions}}</h4>
+
+  <ng-container>
+    <h5>Ценники каждого формата печатаются отдельной партией</h5>
+    <h4 class="text-center"><b>Для печати ценников:</b></h4>
+    <h5 class="text-center text-danger">1. Выберите формат</h5>
+    <ng-container *ngFor="let template of store.PrintingInfo.templates">
+      <div (click)="selectTemplate(template)" [ngClass]="markTemplate(template)" class="my-2 px-2 py-4">
+        {{template.name}}
+      </div>
+    </ng-container>
+  </ng-container>
+
+  <h5 class="text-center text-danger">2. Отсканируйте QR-код принтера</h5>
+  <div class="text-center">
+    <img style="width: 100px" src="/assets/img/qr-code.gif" alt="Нет изображения">
+  </div>
+  <h5 class="text-center text-danger">ИЛИ</h5>
+
+  <button mat-raised-button color="primary" class="w-100 mb-2"
+          (click)="print().subscribe()"
+          [disabled]="!store.futuretasks && !selectedTemplate">
+    {{ store.futuretasks ? 'Печать' : 'Выбрать принтер вручную' }}
+  </button>
+</div>
+
+<find [hidden]="true" [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>

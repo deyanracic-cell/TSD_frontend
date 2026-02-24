@@ -1,0 +1,45 @@
+<div class="height-button">
+    <div *ngIf="_salesReportDataService._compCheck !== 'Rating'" class="left-floating margin-between-button">
+      <button (click)="segmentMonthRating()" class="btn btn-block text_main small-but">
+        <span class="glyphicon glyphicon-stats button-pad"></span>
+      </button>
+    </div>
+  <div *ngIf="_salesReportDataService._compCheck === 'Rating'" class="left-floating margin-between-button">
+      <button (click)="segmentMonthRating()" class="btn btn-block text_main background-but small-but">
+        <span class="glyphicon glyphicon-stats button-pad"></span>
+      </button>
+    </div>
+    <div *ngIf="_salesReportDataService._compCheck !== 'Weeks'" class="left-floating margin-between-button">
+      <button class="btn btn-block text_main small-but" (click)="getSegmentDinamic('Weeks')">
+        <span class="glyphicon glyphicon-calendar button-pad"></span>
+      </button>
+    </div>
+    <div *ngIf="_salesReportDataService._compCheck === 'Weeks'" class="left-floating margin-between-button">
+      <button class="btn btn-block text_main background-but small-but" (click)="getSegmentDinamic('Weeks')">
+        <span class="glyphicon glyphicon-calendar button-pad"></span>
+      </button>
+    </div>
+    <div *ngIf="_salesReportDataService._compCheck !== 'Days'" class="left-floating margin-between-button">
+      <button (click)="getSegmentDinamic('Days')" class="btn btn-block text_main small-but">
+        <span class="glyphicon glyphicon-time button-pad"></span>
+      </button>
+    </div>
+    <div *ngIf="_salesReportDataService._compCheck === 'Days'" class="left-floating margin-between-button">
+      <button class="btn btn-block text_main background-but small-but" (click)="getSegmentDinamic('Days')">
+        <span class="glyphicon glyphicon-time button-pad"></span>
+      </button>
+    </div>
+    <div *ngIf="_salesReportDataService._compCheck === 'Rating'" class="left-floating margin-between-button">
+      <button class="btn-block text_main small-but" (click)="showByDiv()" [ngClass]="{'btn-success': _salesReportDataService._showByDiv,
+      'btn-default': !_salesReportDataService._showByDiv}">
+        <span class="glyphicon glyphicon-map-marker" *ngIf="!_salesReportDataService._showByDiv"></span>
+        <span class="" *ngIf="_salesReportDataService._showByDiv">{{_salesReportDataService.myDivision.slice(0, 1).toUpperCase()}}</span>
+      </button>
+    </div>
+    <div class=" right-floating ">
+      <button (click)="returnButton()" class="btn btn-lg btn-default text_main padding-button big-but">
+        <span class="glyphicon glyphicon-arrow-left"></span>
+          <span class="glyphicon glyphicon-list-alt"></span>
+      </button>
+    </div>
+  </div>

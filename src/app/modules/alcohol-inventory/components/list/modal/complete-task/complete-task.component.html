@@ -1,0 +1,20 @@
+<div *ngIf="_showWindow" class="modal fade show in" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h4 class="modal-title">Подтверждение операции</h4>
+            </div>
+
+            <div class="modal-body">
+                <p>Вы действительно хотите завершить выполнение задания?</p>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" (click)="ok()">Да, завершить</button>
+                <button class="btn btn-warning" type="button" (click)="cancel()">Отмена</button>
+            </div>
+
+        </div>
+    </div>
+</div>

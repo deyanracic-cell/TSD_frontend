@@ -1,0 +1,49 @@
+<!-- <app-request-block-screen></app-request-block-screen>
+
+<are-you-sure (event)="handleAreYouSureResponse($event)"></are-you-sure>
+
+<calculator-for-piece (changeOn)="handleCalcInput($event)"></calculator-for-piece>
+<calculator-for-weight (changeOn)="handleCalcInput($event)"></calculator-for-weight>
+<calculator-for-box (changeOn)="handleCalcInput($event)"></calculator-for-box>
+
+<are-you-sure (event)="handleAreYouSureResponse($event)"></are-you-sure>
+
+<div class="container">
+
+  <h1 class="text-center">
+    <small>Отсканируйте позицию</small>
+  </h1>
+
+  <br>
+
+  <find (changeOn)="handleFind($event)"></find>
+
+  <br>
+
+  <div class="container">
+    <table class="cells table-bordered table-hover table-condensed">
+      <thead>
+      <tr class="text-center">
+        <td>Номенклатура</td>
+        <td>Кол-во</td>
+      </tr>
+      </thead>
+      <tbody>
+        <ng-template *ngFor="let wares of localService.waresList">
+          <tr *ngIf="wares.visible" [ngClass]="{'success': wares.amount > 0}">
+            <td>{{ wares.name }}</td>
+            <td class="text-center">{{ wares.amount }}</td>
+          </tr>
+        </ng-template>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="container">
+    <button class="btn btn-primary button_fixed" (click)="tryToCompleteTask()">
+      <span class="glyphicon glyphicon-ok"></span>
+      <span class="glyphicon glyphicon-list-alt"></span>
+    </button>
+  </div>
+
+</div> -->

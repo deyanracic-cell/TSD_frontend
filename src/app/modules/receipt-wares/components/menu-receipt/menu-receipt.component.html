@@ -1,0 +1,13 @@
+<div class="container">
+  <h3 class="text-center">Выберите опцию</h3>
+  <div class="hight-button-block">
+    <div *ngFor="let button of buttonsToDisplay">
+      <button *ngIf="button.visible" class="btn btn-block btn-success"
+              [disabled]="button.disabled"
+              [ngClass]="{'bg-danger': button.error}"
+              (click)="onButtonClick(button)">
+        {{ button.label }}
+      </button>
+    </div>
+  </div>
+</div>

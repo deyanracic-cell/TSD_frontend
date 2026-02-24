@@ -1,0 +1,31 @@
+.material-icons {
+    color: white;
+}
+
+th {
+    text-align: center;
+}
+
+.custom-td-css {
+  vertical-align: middle;
+}
+.custom-td-css  .mat-icon-button {
+  width: 40px;
+  height: 20px;
+  line-height: 20px;
+}
+
+.custom-td-css  .mat-icon-button .mat-icon {
+  line-height: 15px;
+  font-size: 17px;
+  color: #00bc8c;
+  transform: translateY(4px);
+}
+
+.custom-td-css  .mat-icon-button .mat-icon.success{
+  color: #3a00bc;
+}
+
+.newlyAdded {
+  background-color: #375a7f;
+}

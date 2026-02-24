@@ -1,0 +1,80 @@
+<app-request-block-screen></app-request-block-screen>
+<app-calc-common (changeOn)="changeOnCalc($event)"></app-calc-common>
+
+<div class="container" *ngIf="!showRecalculationList">
+
+  <i class="fas fa-arrow-alt-left text-primary" style="font-size: 34px" (click)="backToMenu()"></i>
+
+  <div class="text-center">
+    <h1><small>Задание {{ store.taskNumber }}</small></h1>
+    <button class="btn btn-warning" [disabled]="!disableCompleteTask" (click)="completeTask()">Завершить
+      инвентаризацию
+    </button>
+  </div>
+
+  <br>
+
+  <div class="text-center" *ngIf="this.statusInventory === 'baseBalance'">
+    <button class="btn btn-success" [disabled]="isButtonDisabled" (click)="recalculation()">Предварительный пересчет
+    </button>
+  </div>
+
+  <br>
+
+  <div class="text-center">
+    <button class="btn btn-danger" (click)="cancelTask()">Отменить
+      инвентаризацию
+    </button>
+  </div>
+
+  <br>
+
+  <div class="text-above-input">
+    <p>Отсканируйте товар</p>
+    <div>Поточный режим вкл/выкл:
+      <mat-slide-toggle [checked]="checkStream" (change)="switchStream()"></mat-slide-toggle>
+    </div>
+  </div>
+  <find [onScan]="onScan.bind(this)" (changeOn)="scanChangeOn($event)"></find>
+
+  <table *ngIf="productsAdded()" class="taleinventoryble-dark table-bordered w-100 mb-2">
+    <tr>
+      <th class="text-center p-2">Код</th>
+      <th class="text-center p-2">Наименование</th>
+      <th class="text-center p-2" colspan="2">Количество</th>
+    </tr>
+    <tr *ngFor="let product of store.products">
+      <td class="text-center p-2">{{ product.code }}</td>
+      <td class="text-center p-2">{{ product.name }}</td>
+      <td class="text-center p-2">{{ product.quantity }} {{ product.unitName }}</td>
+      <td class="text-center">
+        <button class="btn-danger" (click)="deleteProductFromDocument(product.code)">X</button>
+      </td>
+    </tr>
+  </table>
+
+</div>
+
+<div class="container" *ngIf="showRecalculationList">
+  <br>
+  <div class="text-center">
+    <button class="btn btn-success" (click)="backToScan()">Назад к сканированию</button>
+  </div>
+  <br>
+
+  <div class="table-scroll">
+    <table *ngIf="recalculationWares.length > 0" class="taleinventoryble-dark table-bordered w-100 mb-2">
+      <tr>
+        <th class="text-center p-2">Код</th>
+        <th class="text-center p-2">Наименование</th>
+        <th class="text-center p-2" colspan="2">Количество</th>
+      </tr>
+      <tr *ngFor="let docs of recalculationWares">
+        <td class="text-center p-2">{{ docs.wares.code }}</td>
+        <td class="text-center p-2">{{ docs.wares.name }}</td>
+        <td class="text-center p-2"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+

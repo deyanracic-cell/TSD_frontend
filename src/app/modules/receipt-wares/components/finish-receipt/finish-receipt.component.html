@@ -1,0 +1,13 @@
+<app-request-block-screen></app-request-block-screen>
+
+<h4 class="text-center">Успешно сформированы ПН: </h4>
+<h4  class="text-center" *ngFor="let orderConfirmation of confirmationOrderNames">
+    {{orderConfirmation}}
+</h4>
+<div class="container main-button">
+    
+    <button class="btn btn-block btn-success" (click)="redirectInOneScreen()">
+        Вернуться в МЕНЮ
+    </button>
+</div>  
+    

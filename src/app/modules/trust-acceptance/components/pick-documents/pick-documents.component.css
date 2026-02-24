@@ -1,0 +1,57 @@
+.general-button, .documents .confirm-button, .documents .return-button {
+  position: fixed;
+  bottom: 3%;
+  width: 60px;
+  height: 45px;
+  z-index: 99999;
+  border-radius: 5px;
+  box-shadow: 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
+  transform: translate3d(0, 0, 0);
+  transition: background 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1); }
+
+.documents {
+  padding: 10px 16px;
+  position: relative; }
+  .documents .buttons {
+    text-align: center;
+    margin-top: 0.5em;
+    padding-bottom: 20%; }
+    .documents .buttons .type {
+      float: left; }
+    .documents .buttons .number {
+      float: right; }
+    .documents .buttons .first-line {
+      height: 1.5em; }
+  .documents .btn-group-vertical {
+    width: 100%;
+    max-width: 360px; }
+    .documents .btn-group-vertical .button {
+      margin-bottom: 0.3em;
+      border-radius: 3px; }
+    .documents .btn-group-vertical .button:last-child {
+      margin-bottom: 0; }
+    .documents .btn-group-vertical .name {
+      width: 70%;
+      float: left;
+      text-align: left;
+      overflow: hidden; }
+    .documents .btn-group-vertical .code {
+      float: left; }
+    .documents .btn-group-vertical .btn {
+      width: 100%; }
+  .documents .header {
+    border-bottom: 1px solid #9E9E9E;
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: 500;
+    font-family: 'Helvetica', 'Helvetica Neue', 'Roboto', 'Arial'; }
+  .documents .confirm-button {
+    right: 10%; }
+  .documents .return-button {
+    left: 10%; }
+  .documents .material-icons {
+    color: white; }
+  .documents .buttons div {
+    text-align: left; }
+
+/*# sourceMappingURL=pick-documents.component.css.map */

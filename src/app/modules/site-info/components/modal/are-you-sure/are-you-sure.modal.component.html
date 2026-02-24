@@ -1,0 +1,21 @@
+<div *ngIf="showWindow" class="modal fade show in" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h4 class="modal-title">Подтверждение операции</h4>
+            </div>
+
+            <div class="modal-body">
+                <h4>{{ _pallet }}</h4>
+                <p>Вы действительно хотите отправить паллет <b>{{ _pallet }}</b> в корзину?</p>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" (click)="ok()">Да, продолжить</button>
+                <button class="btn btn-warning" type="button" (click)="cancel()">Отмена</button>
+            </div>
+
+        </div>
+    </div>
+</div>

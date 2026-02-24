@@ -1,0 +1,80 @@
+<ng-container *ngIf="store.RevaluationWares.filteredWares.length">
+  <mat-card class="p-0 shadow-none">
+    <div class="d-flex">
+      <div
+        class="col-2 p-2 text-center border border-right-0 border-bottom-0 d-flex align-items-center justify-content-center">
+        <mat-checkbox (change)="$event ? masterToggleAll() : null"
+                      [checked]="isAllSelected()"
+                      [indeterminate]="isOneSelected() && !isAllSelected()"
+                      color="primary">
+        </mat-checkbox>
+      </div>
+      <div
+        class="col p-2 text-center border border-right-0 border-bottom-0 d-flex align-items-center justify-content-center">
+        Код - Товар
+      </div>
+      <div
+        class="col p-2 text-center border border-right-0 border-bottom-0 d-flex align-items-center justify-content-center">
+        Формат
+      </div>
+      <div class="col p-2 text-center border border-bottom-0 d-flex align-items-center justify-content-center">
+        <i class="fas fa-tag font"></i>
+      </div>
+    </div>
+  </mat-card>
+  <mat-card class="p-0">
+    <ng-container *ngFor="let ware of store.RevaluationWares.filteredWares;let last = last">
+      <div class="d-flex"
+           [ngClass]="ware.printed > 0 ? 'bg-success' : ''">
+        <mat-checkbox color="primary"
+                      (click)="$event.stopPropagation()"
+                      [value]="ware"
+                      class="col-2 p-2 border border-right-0 border-bottom-0 d-flex align-items-center justify-content-center"
+                      (change)="$event ? toggleWare($event) : null"
+                      [checked]="selectionWares.isSelected(ware)">
+        </mat-checkbox>
+        <div class="col p-2 border border-bottom-0">
+          <span class="text-warning">{{ware.wares.code}}</span> - {{ware.wares.name}}
+        </div>
+      </div>
+      <div class="d-flex bg-primary">
+        <div matTooltip="Старая цена"
+             class="col border border-right-0 border-bottom-0 d-flex justify-content-center align-items-center">
+          {{ware.price.old}}
+        </div>
+        <div matTooltip="Новая цена"
+             class="col border border-right-0 border-bottom-0 d-flex justify-content-center align-items-center"
+             style="font-size: 16px">
+          {{ware.price.new}}
+        </div>
+        <div matTooltip="Процент изменения"
+             class="col border border-right-0 border-bottom-0 d-flex justify-content-center align-items-center">
+          {{ware.price.percentchange}} %
+        </div>
+        <div matTooltip="Остаток"
+             class="col border border-bottom-0 d-flex justify-content-center align-items-center">
+          {{ware.quantity}} {{ware.unit}}
+        </div>
+      </div>
+      <div class="d-flex align-items-center"
+           *ngFor="let template of ware.template; let lastTemplate = last"
+           [ngClass]="template.printed > 0 ? 'bg-success' : ''">
+        <div class="col-10 px-1 border border-right-0"
+             [ngClass]="last && lastTemplate ? 'border-bottom' : 'border-bottom-0'">
+          {{template.name}}
+        </div>
+        <div class="col px-1 text-center border"
+             (click)="openNumericInput(ware, template)"
+             [ngClass]="last && lastTemplate ? 'border-bottom' : 'border-bottom-0'">
+          {{template.quantity}}
+        </div>
+      </div>
+    </ng-container>
+    <div class="row mt-2"
+         *ngIf="checkTotalQuantity()">
+      <div class="col-12">
+        <button mat-raised-button class="w-100 bg-success" (click)="loadPortion()">Загрузить ещё</button>
+      </div>
+    </div>
+  </mat-card>
+</ng-container>

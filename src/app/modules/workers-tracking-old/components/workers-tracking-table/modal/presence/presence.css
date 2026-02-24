@@ -1,0 +1,21 @@
+div.numkeyboard button {
+  margin: 3px;
+  width: 20%;
+}
+
+div.err input {
+  background-color: 'red';
+}
+
+.blink_me {
+  animation: blinker 1s linear infinite;
+}
+
+@keyframes blinker {  
+  50% { opacity: 0; }
+}
+
+.err_border {
+  outline-style: solid;
+  outline-color: red;
+}

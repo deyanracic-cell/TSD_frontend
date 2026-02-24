@@ -1,0 +1,179 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container text-center mb-2">
+
+  <div class="m-2 text-left">
+    <app-back route="/menu"></app-back>
+  </div>
+
+  <div>
+    <div class="cells">
+      <ng-container *ngIf="store.picking">
+        <ng-container *ngFor="let order of store.picking.orders">
+          <div class="order-card">
+            <h4 class="order-title">Текущий заказ: {{ order.number }}</h4>
+
+            <div class="table-responsive">
+              <table class="order-table table-bordered table small">
+                <thead>
+                <tr>
+                  <th class="text-center align-middle">Собрать до</th>
+                  <th class="text-center align-middle">Товаров в заказе</th>
+                  <th class="text-center align-middle">Отобрано</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <td class="text-center" data-label="Собрать до">
+                    {{ order.timeSlot.end | date:'dd.MM.yy' }}<br>
+                    {{ order.timeSlot.end | date:'HH:mm' }}
+                  </td>
+                  <td class="text-center" data-label="Товаров в заказе">
+                    {{ (order.orderWares.length || 0) | number:'1.0-2' }}
+                  </td>
+                  <td class="text-center" data-label="Отобрано">
+                    {{ (store.getCollectedWaresByOrder(order).length || 0) | number:'1.0-2' }}
+                  </td>
+                </tr>
+
+                <tr *ngIf="order.replacementMethod">
+                  <th class="label-cell text-center nowrap">Способ замены</th>
+                  <td class="order-td" colspan="2" data-label="Способ замены">
+                    <span class="order-td-value">
+                      {{ getReplacementMethodTitle(order) }}
+                    </span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <th class="label-cell text-center nowrap">Способ доставки</th>
+                  <td class="text-center" colspan="2" data-label="Способ доставки">
+                    {{ getOrderDeliveryTitle(order) }}
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div *ngIf="order.comment" class="order-comment" [innerHtml]="order.comment"></div>
+
+            <div class="phone-actions">
+              <a class="btn phone-link"
+                 [attr.href]="getTelHref(order.phone)"
+                 [class.phone-link--disabled]="!getTelHref(order.phone)"
+                 (click)="onPhoneClick($event, order.phone)">
+                Телефон клиента: {{ order.phone || '—' }}
+              </a>
+
+              <button type="button"
+                      class="btn phone-copy-btn"
+                      [disabled]="!order.phone"
+                      (click)="onCopyPhoneClick($event, order.phone)">
+                <mat-icon class="phone-copy-btn__icon">content_copy</mat-icon>
+              </button>
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+  </div>
+  <h4>Следуйте к стеллажу</h4>
+
+  <div class="route-list list-group" *ngIf="store.pickingRoute && store.pickingRoute.length">
+
+    <!-- Обычные зоны -->
+    <ng-container *ngFor="let zone of orderedPickingRoute">
+      <ng-container *ngIf="zone.id">
+        <div class="route-card__zone">
+          {{ zone.name }}
+        </div>
+        <!-- Карточка для каждого стеллажа -->
+        <ng-container *ngFor="let rack of zone.racks">
+
+          <div class="route-card table-bordered"
+               [ngClass]="{ 'route-card--done': store.isRackCollected(rack) }">
+
+            <!-- Левая чёрная часть -->
+            <div class="route-card__left"
+                 (click)="collectRack(zone, rack)">
+
+              <div class="route-card__rack">
+                {{ rack.name }}
+              </div>
+
+              <div class="route-card__status"
+                   [ngClass]="{
+                     'route-card__status--done': store.isRackCollected(rack),
+                     'route-card__status--todo': !store.isRackCollected(rack)
+                   }">
+                {{ store.isRackCollected(rack) ? 'Отобрано' : 'Не отобрано' }}
+              </div>
+
+            </div>
+
+            <!-- Правая серая часть -->
+            <button type="button"
+                    class="route-card__btn"
+                    [disabled]="store.isRackCollected(rack)"
+                    (click)="collectRack(zone, rack)">
+              Посмотреть товары
+            </button>
+
+          </div>
+        </ng-container>
+
+        <!-- Кнопка "Не отобрано" по зоне -->
+        <div class="route-zone-left" *ngIf="!isZoneCollected(zone)">
+          <button type="button"
+                  class="route-zone-left__btn"
+                  (click)="zoneWaresLeft(zone)">
+            Не отобрано в зоне
+          </button>
+        </div>
+
+      </ng-container>
+    </ng-container>
+
+    <!-- Вне зон -->
+    <div class="route-card"
+         *ngIf="store.noSiteWares && store.noSiteWares.wares.length > 0"
+         [ngClass]="{ 'route-card--done': isNoSiteCollected(store.noSiteWares) }">
+
+      <div class="route-card__left"
+           (click)="collectRack(null, store.noSiteWares)">
+
+        <div class="route-card__zone">
+          Вне зон
+        </div>
+
+        <div class="route-card__status"
+             [ngClass]="{
+               'route-card__status--done': isNoSiteCollected(store.noSiteWares),
+               'route-card__status--todo': !isNoSiteCollected(store.noSiteWares)
+             }">
+          {{ isNoSiteCollected(store.noSiteWares) ? 'Отобрано' : 'Не отобрано' }}
+        </div>
+      </div>
+
+      <button type="button"
+              class="route-card__btn"
+              (click)="collectRack(null, store.noSiteWares)">
+        Посмотреть товары
+      </button>
+    </div>
+
+    <!-- Большая зелёная кнопка внизу -->
+    <button type="button"
+            class="btn btn-success finish-button"
+            (click)="confirmCollection()">
+      Завершить отборку
+    </button>
+
+  </div>
+
+
+</div>
+
+<div style="position: fixed; bottom: 10px; right: 10px;">
+  <button mat-fab color="primary" (click)="getRoute$.next()"><mat-icon style="color: white;">refresh</mat-icon></button>
+</div>

@@ -1,0 +1,54 @@
+<app-request-block-screen></app-request-block-screen>
+<div *ngIf="load === false" class="container" >
+
+<div class="container">
+    <div class="margin-head">
+      <sales-report-nav></sales-report-nav>
+    </div>
+
+  <div class="table-width">
+          <table class="cells table-hover table-striped">
+          <thead class="text-main">
+            <tr class="border-bottom">
+              <th class="text-center border-right"><span tooltip="Сегмент">Сег.</span></th>
+              <th class="text-center border-right" colspan="2"><span tooltip="Сумма">ТО / Доля р</span></th>
+              <th class="text-center border-right"><span >Арт.</span></th>
+              <th class="text-center" colspan="2"><span tooltip="Покупатели">Клиенты / %</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of summaryData; let i = index">
+              <td class="align-center border-right" (click)="showTooltip($event, item.segmentname)">
+                {{ item.segmentname | strformat: "getInt" }}
+              </td>
+              <td class="border-right">
+                  {{ item.amount | strformat: "getAmount" }}
+              </td>
+              <td class="border-right">
+                  {{ item.amountper | strformat: "rmLastChar"}}
+              </td>
+              <td class="border-right">
+                {{ item.cntarticul }}
+              </td>
+              <td class="border-right">
+                {{ item.cntpurchase  }}
+              </td>
+              <td>
+                {{ item.cntper | strformat: "rmLastChar" }}
+                <!--{{ item.cntper}}-->
+              </td>
+            </tr>
+          </tbody>
+           <tfoot class="table-width ">
+            <tr class="border-top">
+              <th class="text-center border-right">{{ summaryData.length }}</th>
+              <th colspan="2" class="text-center border-right">{{_summa}}</th>
+              <th class="text-center border-right">{{_articuleSum}}</th>
+              <th colspan="2" class="text-center">======</th>
+            </tr>
+        </tfoot>
+        </table>
+  </div>
+</div>
+   <span [ngStyle]="{left: tooltip.posLeft, top: tooltip.posTop, opacity: tooltip.opacity}" class="ngtooltip">{{ tooltip.title }}</span>
+</div>

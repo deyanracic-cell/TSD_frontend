@@ -1,0 +1,40 @@
+.button_fixed {
+    bottom: 3%;
+    left: 7%;
+    position: fixed;
+  }
+
+  .success {
+    background-color: #00bc8c;
+  }
+
+.calculations-row {
+  height: 43px;
+  margin-bottom: 10px;
+}
+.calculations-row div {
+  height: 100%;
+  border-radius: 5px;
+}
+.calculations-row .amount {
+  width: 100%;
+  height: 100%;
+  /*display: table;*/
+  padding: 0.5em 0 0 0.5em;
+}
+.calculations-row .amount span {
+  margin-top: 1em;
+  /*vertical-align: middle;*/
+  /*display: table-cell;*/
+}
+.calculations-row .ratio {
+  width: 100%;
+  height: 100%;
+  /*display: table;*/
+  text-align: center;
+  padding-top: 1rem;
+}
+.modal-body .active {
+  border: 2px solid #00bc8c;
+  background-color: #464545;
+}

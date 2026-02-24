@@ -1,0 +1,43 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div *ngIf="!load">
+    <div class="navbar-inner">
+        <button class="btn btn-success btn-sm" style="width:100%; text-align:center; background-color: inherit; margin-top:10px;"
+        (click) = "goBack()">
+            <i class="material-icons" style="float: left">keyboard_arrow_left</i>
+            Треть {{ _storageCapacityService.selectedThirdNum }}
+        </button>
+    </div>
+    <div class= 'cover row' style="margin: 0px;">
+        <table class="table-hover table-striped">
+            <thead class="table-params-yest">
+                <tr>
+                    <th>
+                        <span>Наименование</span>
+                    </th>
+                    <th>
+                        <span>Код</span>
+                    </th>
+                    <th>
+                        <span>Остаток</span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody class="table-params-yest">
+            <ng-container *ngFor="let x of _storageCapacityService.selectedThird">
+                <tr [ngClass]="{'warning': !x.active, 'green-color': x.activeSeason}">
+                    <td style="text-align: left">
+                        {{ x.waresName }}
+                    </td>
+                    <td>
+                        {{ x.waresId }}
+                    </td>
+                    <td>
+                        {{ x.balance }}
+                    </td>
+                </tr>
+              </ng-container>
+            </tbody>
+        </table>
+</div>
+</div>

@@ -1,0 +1,21 @@
+<ng-container *ngIf="store.ActionFilters.date">
+  <mat-dialog-content>
+    <mat-selection-list *ngIf="store.ActionFilters" [(ngModel)]="selection" [compareWith]="compareFunction">
+      <mat-list-option *ngFor="let dateItem of store.ActionFilters.date"
+                       [value]="dateItem">
+        <div class="text-truncate">
+          {{dateItem.date | date:"dd/MM/yyyy"}}
+        </div>
+      </mat-list-option>
+    </mat-selection-list>
+  </mat-dialog-content>
+
+  <div class="d-flex flex-row mt-3">
+    <div class="col-6">
+      <button mat-raised-button class="bg-warning mb-2 w-100" (click)="clearFilter()">Очистить</button>
+    </div>
+    <div class="col-6">
+      <button mat-raised-button class="bg-success mb-2 w-100" (click)="choseFilter()">Принять</button>
+    </div>
+  </div>
+</ng-container>

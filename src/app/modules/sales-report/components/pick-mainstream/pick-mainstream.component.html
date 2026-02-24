@@ -1,0 +1,15 @@
+<div class="pick-mainstream">
+  <span class="head">Выберите направление</span>
+  <div *ngIf="!load">
+    <mat-list>
+      <ng-container *ngFor="let mainstream of _salesReportDataService.availableMainstream">
+        <mat-list-item>
+          <button mat-raised-button [ngClass]="{'active': mainstream['streamName'] === _salesReportDataService.chosenMainstream['streamName'],
+          'default': mainstream['streamName'] !== _salesReportDataService.chosenMainstream['streamName'] }" (click)="pickMainstream(mainstream)" >
+            <span class="text-button">{{mainstream['streamName']}}</span>
+          </button>
+        </mat-list-item>
+      </ng-container>
+    </mat-list>
+  </div>
+</div>

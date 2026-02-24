@@ -1,0 +1,33 @@
+<app-query-progress-bar></app-query-progress-bar>
+<app-request-block-screen></app-request-block-screen>
+
+<are-you-sure (event)="complete($event)"></are-you-sure>
+<app-pallet-twice (changeOn)="handlePalletTwice($event)"></app-pallet-twice>
+
+<div class="container text-center">
+
+  <h1>
+    <small>{{ msg }}</small>
+    <small>
+      <span class="glyphicon glyphicon-arrow-down"></span>
+    </small>
+  </h1>
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+
+  <br>
+
+  <div class="container">
+    <button class="btn btn-block btn-default" *ngFor="let item of localService.rows" [ngClass]="item.btn">
+      {{ item.barcode }}
+      <span class="glyphicon" [ngClass]="item.glyph"></span>
+    </button>
+  </div>
+
+  <br><br>
+
+  <div class="container navbar-fixed-bottom" style="margin-bottom: 10px">
+    <button class="btn btn-primary" [ngClass]="completeBtnClass" (click)="tryToComplete()">Завершить выверку ряда</button>
+  </div>
+
+</div>

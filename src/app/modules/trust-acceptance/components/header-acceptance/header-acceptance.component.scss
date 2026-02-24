@@ -1,0 +1,34 @@
+$danger-color: #e74c3c;
+$success-color: #00bc8c;
+$warning-color: #f39c12;
+.task-card {
+  margin: 16px;
+  font-family: 'Roboto', 'Helvetica', 'Helvetica New';
+  padding: 5px;
+  border: 1px solid #9E9E9E;
+  border-radius: 5px;
+  line-height: 2em;
+  .name {
+  }
+  .block {
+    height: 1.5em;
+    opacity: 0.8;
+    margin-top: 10px;
+    font-size: 0.9em;
+  }
+  .numb {
+    float: left;
+  }
+  .status {
+    float: right;
+  }
+  div {
+    height: 2em;
+  }
+  .warning {
+    color:$danger-color;
+  }
+  .success {
+    color: $success-color;
+  }
+}

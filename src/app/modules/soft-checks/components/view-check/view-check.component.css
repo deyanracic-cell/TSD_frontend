@@ -1,0 +1,17 @@
+.top-margin--up-1 {
+  margin-top: -25px;
+  margin-left: 10px;
+}
+
+.top-margin--up-2 {
+  margin-top: -25px;
+  margin-right: 10px;
+}
+
+.total {
+  margin-right: 20px
+}
+
+.table > tbody > tr > td {
+     vertical-align: middle;
+}

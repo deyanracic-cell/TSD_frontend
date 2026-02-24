@@ -1,0 +1,22 @@
+<div class="modal-wrapper">
+  <div class="modal-inner">
+    <h3 mat-dialog-title>{{ data.title }}</h3>
+    <div mat-dialog-content>
+      <div mat-dialog-content>
+        <mat-form-field>
+          <input
+            type="text"
+            style="margin-left: 20px;max-width: 80px;"
+            [value]="value"
+            maxlength="10"
+            matInput
+            (input)="input($event)">
+        </mat-form-field>
+      </div>
+    </div>
+    <div mat-dialog-actions >
+      <button *ngIf="data.buttonYes"  mat-button [mat-dialog-close]="value">Ок</button>
+      <button *ngIf="data.buttonNo" mat-button [mat-dialog-close]="0">Отмена</button>
+    </div>
+  </div>
+</div>

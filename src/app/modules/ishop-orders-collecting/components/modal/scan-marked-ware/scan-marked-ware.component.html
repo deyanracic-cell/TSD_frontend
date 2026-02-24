@@ -1,0 +1,19 @@
+<div class="confirm-container">
+  <h1 mat-dialog-title class="text-center">Для определения веса просканируйте штрихкод товара:</h1>
+  <div mat-dialog-content class="text-center">
+
+    <div class="m-1">
+      <find [onScan]="onScan.bind(this)" (changeOn)="handleInput($event)"></find>
+    </div>
+
+    <h4 class="mb-2">
+      {{ ware.code }} - {{ ware.name }}
+    </h4>
+
+  </div>
+
+  <div mat-dialog-actions class="d-flex justify-content-center">
+    <button mat-button [mat-dialog-close]="{clicked: 'Cancel'}" class="bg-primary">Отмена</button>
+  </div>
+
+</div>

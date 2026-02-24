@@ -1,0 +1,11 @@
+.table-scroll {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.text-above-input {
+  display: flex;
+  justify-content: space-between; /* Распределяет элементы по краям */
+  align-items: center; /* Центрирует элементы по вертикали */
+  width: 100%; /* Контейнер растягивается на всю ширину */
+}

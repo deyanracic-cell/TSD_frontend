@@ -1,0 +1,63 @@
+<are-you-sure (event)="changeOn($event)"></are-you-sure>
+
+<div class="container">
+    <!--<div class="page-header text-center">
+        <h3 *ngIf="!isMobileBrowser">
+          {{ _header }}
+        </h3>
+    </div>-->
+    <br>
+
+    <div class="alert alert-danger" role="alert" *ngIf="_errorMsg">
+        {{ _errorMsg }}
+    </div>
+    <div class="alert alert-success" role="alert" *ngIf="_successMsg">
+        {{ _successMsg }}
+    </div>
+
+    <button class="btn btn-block btn-warning"
+            (click)="tryToCompleteTask()">
+        <span class="glyphicon glyphicon-ok"></span>
+        Завершить инвентаризацию
+    </button>
+    <br>
+    <button class="btn btn-block btn-primary"
+            (click)="goToScan()">
+        <span class="glyphicon glyphicon-arrow-left"></span>
+        {{ _returnButtonText }}
+    </button>
+
+    <br/>
+
+    <table class="cells table-bordered">
+        <thead>
+            <tr class="text-center">
+                <td>#</td>
+                <td>Код</td>
+                <td>Наименование</td>
+                <td>Кол-во</td>
+                <td>
+                    <span class="glyphicon glyphicon-scale"></span>
+                </td>
+                <td>
+                    <span class="glyphicon glyphicon-pencil"></span>
+                </td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of _waresSet; let idx = index">
+                <td>{{ idx+1 }}</td>
+                <td>{{ item.waresid }}</td>
+                <td>{{ item.waresname }}</td>
+                <td class="text-center">{{ item.quantity }}</td>
+                <td class="text-center">{{ item.unitName }}</td>
+                <td class="text-center">
+                    <button class="btn btn-default"
+                            (click)="removeWaresFromTask(item)">
+                        <span class="glyphicon glyphicon-remove"></span>
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

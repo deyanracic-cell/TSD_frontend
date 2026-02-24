@@ -1,0 +1,36 @@
+<div class="container">
+  <br>
+  <div class="btn-group btn-block">
+    <button class="btn btn-primary" (click)="createCheck()">
+      <i class="material-icons">plus_one</i>
+      Создать чек
+    </button>
+    <button class="btn btn-default pull-right" (click)="return()">
+       <i class="material-icons">arrow_back</i>
+    </button>
+  </div>
+
+  <br><br>
+  <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+
+  <table class="cells table table-bordered table-condensed text-center">
+    <thead>
+      <th class="text-center">Наименование</th>
+      <th class="text-center">Количество</th>
+      <th class="text-center">
+        <span class="glyphicon glyphicon-remove"></span>
+      </th>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of cartService.waresList">
+        <td>{{ item['name'] }}</td>
+        <td>{{ item['amount'] / 1000 }}</td>
+        <td (click)="removeWaresFromList(item)">
+          <button class="btn btn-default">
+            <span class="glyphicon glyphicon-remove"></span>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

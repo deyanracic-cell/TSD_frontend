@@ -1,0 +1,12 @@
+<h2 mat-dialog-title>Если СМС не приходит</h2>
+<mat-dialog-content>
+  <div *ngIf="data['confirmation']">
+    <p>Купон: {{ data['confirmation'].coupon_name }}</p>
+    <p>Для +7{{ data['confirmation'].phone }}</p>
+    <p>Убедитесь, что указанный выше номер принадлежит предъявителю купона звонком или сообщением и нажмите "Подтвердить"</p>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close>Отмена</button>
+  <button mat-button mat-dialog-close="true">Подтвердить</button>
+</mat-dialog-actions>

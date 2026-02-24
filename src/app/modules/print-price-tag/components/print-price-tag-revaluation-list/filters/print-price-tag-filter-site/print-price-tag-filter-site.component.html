@@ -1,0 +1,39 @@
+<app-request-block-screen></app-request-block-screen>
+
+<ng-container *ngIf="store.ActionFilters.sites && selection">
+  <mat-dialog-content class="mb-2 pb-2">
+    <mat-accordion multi="true">
+      <mat-expansion-panel *ngFor="let rack of store.ActionFilters.sites">
+        <mat-expansion-panel-header>
+          <mat-checkbox (click)="$event.stopPropagation()"
+                        (change)="$event ? masterToggle(rack) : null"
+                        class="mr-2"
+                        [labelPosition]="'after'"
+                        [checked]="isAllSelected(rack)"
+                        [indeterminate]="isOneSelected(rack) && !isAllSelected(rack)">
+            Стеллаж {{rack.rackName}}
+          </mat-checkbox>
+        </mat-expansion-panel-header>
+        <mat-selection-list [compareWith]="compareFunction"
+                            (selectionChange)="$event ? toggle($event) : null">
+          <mat-list-option *ngFor="let site of rack.sites"
+                           (click)="$event.stopPropagation()"
+                           checkboxPosition="before"
+                           [value]="site"
+                           [selected]="selection.isSelected(site)">
+            {{site.siteName}}
+          </mat-list-option>
+        </mat-selection-list>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </mat-dialog-content>
+
+  <div class="d-flex flex-row">
+    <div class="col-6">
+      <button mat-raised-button class="bg-warning mb-2 w-100" (click)="clearFilter()">Очистить</button>
+    </div>
+    <div class="col-6">
+      <button mat-raised-button class="bg-success mb-2 w-100" (click)="choseFilter()">Принять</button>
+    </div>
+  </div>
+</ng-container>

@@ -1,0 +1,105 @@
+<div class=" left-floating">
+      <ul class="nav nav-pills" *ngIf="_shopReportDataService._dateSelector != 'today'">
+        <li class="left-floating">
+          <div *ngIf="_shopReportDataService._shopMode=='Проникновение'">
+            <button class="btn btn-block btn-success material-but text_main" (click)="changeMode('Проникновение')" >
+               <span class="shadow-icon material-icons">input</span>
+            </button>
+          </div>
+          <div *ngIf="_shopReportDataService._shopMode!=='Проникновение'">
+            <button class="btn btn-block btn-default material-but text_main" (click)="changeMode('Проникновение')" >
+              <span class="shadow-icon material-icons">input</span>
+            </button>
+          </div>
+        </li>
+         <li class="left-floating">
+          <div *ngIf="_shopReportDataService._shopMode=='Клиенты'">
+            <button class="btn btn-block btn-success material-but text_main" (click)="changeMode('Клиенты')" >
+               <span class="shadow-icon material-icons">group</span>
+            </button>
+          </div>
+          <div *ngIf="_shopReportDataService._shopMode!=='Клиенты'">
+            <button class="btn btn-block btn-default material-but text_main" (click)="changeMode('Клиенты')" >
+              <span class="shadow-icon material-icons">group</span>
+            </button>
+          </div>
+        </li>
+        <li class="left-floating">
+          <div *ngIf="_shopReportDataService._shopMode=='ТО'">
+            <button class="btn btn-block btn-success img-padding text_main" (click)="changeMode('ТО')" >
+              <span class="png-shadow ruble-img"></span>
+            </button>
+          </div>
+          <div *ngIf="_shopReportDataService._shopMode!=='ТО'">
+            <button class="btn btn-block btn-default img-padding text_main" (click)="changeMode('ТО')" >
+              <span class="png-shadow ruble-img"></span>
+            </button>
+          </div>
+        </li>
+        <li class="left-floating">
+          <div *ngIf="_shopReportDataService._shopMode=='Артикул'">
+            <button class="btn btn-block btn-success material-but text_main" (click)="changeMode('Артикул')" >
+               <span class="shadow-icon material-icons">shop</span>
+            </button>
+          </div>
+          <div *ngIf="_shopReportDataService._shopMode!=='Артикул'">
+            <button class="btn btn-block btn-default material-but text_main" (click)="changeMode('Артикул')" >
+              <span class="shadow-icon material-icons">shop</span>
+            </button>
+          </div>
+        </li>
+        <li class="left-floating">
+          <div *ngIf="_shopReportDataService._shopMode==='Маржа'">
+            <button class="btn btn-block btn-success img-padding text_main" (click)="changeMode('Маржа')" >
+                <span class="png-shadow prcnt-img"></span>
+            </button>
+          </div>
+          <div *ngIf="_shopReportDataService._shopMode!=='Маржа'">
+            <button class="btn btn-block btn-default img-padding text_main" (click)="changeMode('Маржа')" >
+               <span class="png-shadow prcnt-img"></span>
+            </button>
+          </div>
+        </li>
+        <li class="left-floating">
+          <div *ngIf="_shopReportDataService._shopMode=='ПланПериод' && _shopReportDataService._dateSelector === 'day'">
+            <button class="btn btn-block btn-success material-but text_main" (click)="changeMode('ПланПериод')" >
+                <span class="shadow-icon material-icons">assessment</span>
+            </button>
+          </div>
+          <div *ngIf="_shopReportDataService._shopMode!=='ПланПериод' && _shopReportDataService._dateSelector === 'day'">
+            <button class="btn btn-block btn-default material-but text_main" (click)="changeMode('ПланПериод')" >
+               <span class="shadow-icon material-icons">assessment</span>
+            </button>
+          </div>
+        </li>
+      </ul>
+  <ng-container *ngIf="_shopReportDataService._dateSelector ==='today'">
+    <ul class="nav nav-pills today-menu">
+        <li class="left-floating">
+          <div *ngIf="_shopReportDataService._shopMode=='ТО'">
+            <button class="btn btn-block btn-success img-padding text_main" (click)="changeMode('ТО')" >
+              <span class="png-shadow ruble-img"></span>
+            </button>
+          </div>
+          <div *ngIf="_shopReportDataService._shopMode!=='ТО'">
+            <button class="btn btn-block btn-default img-padding text_main" (click)="changeMode('ТО')" >
+              <span class="png-shadow ruble-img"></span>
+            </button>
+          </div>
+        </li>
+        <li class="left-floating">
+          <div *ngIf="_shopReportDataService._shopMode==='План'">
+            <button class="btn btn-block btn-success material-but text_main" (click)="changeMode('План')" >
+              <span class="shadow-icon material-icons">assessment</span>
+            </button>
+          </div>
+          <div *ngIf="_shopReportDataService._shopMode!=='План'">
+            <button class="btn btn-block btn-default material-but text_main" (click)="changeMode('План')" >
+              <span class="shadow-icon material-icons">assessment</span>
+            </button>
+          </div>
+        </li>
+      </ul>
+  </ng-container>
+
+</div>

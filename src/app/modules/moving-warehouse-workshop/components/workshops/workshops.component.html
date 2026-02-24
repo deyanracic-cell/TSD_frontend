@@ -1,0 +1,10 @@
+
+<app-request-block-screen></app-request-block-screen>
+<div class="container">
+  <h4 class="text-center">Укажите цех для выдачи сырья </h4>
+    <button class="btn btn-block btn-success" 
+      (click)="onClickWorkshops(workshop)" 
+      *ngFor="let workshop of this.store.workshops">
+      {{workshop.name}}
+    </button>
+</div>  

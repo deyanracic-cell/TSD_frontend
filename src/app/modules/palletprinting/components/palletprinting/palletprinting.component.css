@@ -1,0 +1,9 @@
+.palletprinting {
+  height: 100vh;
+}
+.palletprinting button {
+  width: 40%;
+}
+.palletprinting .action {
+  height: 100px;
+}

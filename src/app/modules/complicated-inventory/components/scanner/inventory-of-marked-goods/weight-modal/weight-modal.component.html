@@ -1,0 +1,13 @@
+<app-request-block-screen></app-request-block-screen>
+<app-calc-common (changeOn)="changeOnCalc($event)"></app-calc-common>
+<h2 mat-dialog-title>Отсканируйте весовой шк</h2>
+
+<find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+
+
+<button (click)="invokeCalculator()"  class="btn btn-primary"><span>Ввести вес</span></button>
+
+<!-- <mat-dialog-actions class="flex justify-around">
+  <button type="button" mat-icon-button [mat-dialog-close]="null"><mat-icon>cancel</mat-icon></button>
+  <button type="button" mat-icon-button (click)="close()"><mat-icon>done</mat-icon></button>
+</mat-dialog-actions> -->

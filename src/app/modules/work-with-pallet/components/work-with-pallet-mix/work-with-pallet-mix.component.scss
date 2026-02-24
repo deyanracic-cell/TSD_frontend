@@ -1,0 +1,48 @@
+.mix-pallet-table {
+
+  grid-gap: 1px;
+  grid-template-columns: auto auto auto 30px;
+
+  div {
+    font-size: 18px;
+    padding: 5px;
+    border: 1px solid #9E9E9E;
+  }
+
+  .mix-pallet-no-border {
+    border: 0 !important;
+  }
+
+  //div.mix-pallet-row {
+  //
+  //  display: grid;
+  //  grid-template-columns: auto auto auto 30px;
+  //
+  //  div.mix-pallet-cell {
+  //    border: 1px solid #0bcb9a;
+  //  }
+  //}
+
+  .mix-pallet-head {
+    font-weight: bold;
+  }
+
+  .mix-pallet-cell-split {
+    background-color: #9E9E9E;
+    color: #3d3d3d;
+  }
+
+  div.mix-pallet-direction {
+    margin-left: 2em;
+  }
+
+}
+
+//.mix-pallet-table {
+//  width: 100%;
+//  .mix-pallet-table-direction {
+//    td {
+//      padding-left: 2em;
+//    }
+//  }
+//}

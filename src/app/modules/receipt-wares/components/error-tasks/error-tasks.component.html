@@ -1,0 +1,18 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container">
+  <app-back route="/receipt/start-menu"></app-back>
+
+  <h4 class="text-center">Ошибки приемки</h4>
+  <table *ngIf="store.errorTasks.length > 0" class="tableinventoryble-dark table-bordered w-100 mb-2">
+    <tr>
+      <th class="text-center p-2">Документ</th>
+      <th class="text-center p-2">Описание ошибки</th>
+    </tr>
+    <ng-container *ngFor="let taskError of store.errorTasks">
+      <tr class="text-center p-2">
+        <td>{{ taskError.docs }}</td>
+        <td>{{ taskError.message }}</td>
+      </tr>
+    </ng-container>
+  </table>
+</div>

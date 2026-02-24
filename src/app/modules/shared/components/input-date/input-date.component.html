@@ -1,0 +1,18 @@
+
+<!--<div>-->
+  <!--<form [formGroup]="dateForm" >-->
+  <form [formGroup]="dateForm">
+    <div class="form-group">
+      <label class="center-block" [ngClass]="{'danger': !valid_date}">Дата:
+        <!--<input type="number" class="form-control" formControlName="form_date" id="date-form"-->
+               <!--(keyup)="changeFunction($event)" [ngClass]="{'danger': !valid_date}"/>-->
+        <input type="text" class="form-control" formControlName="form_date" id="date-form"
+               (keyup)="changeFunction($event)" [value]="formatted_date" [ngClass]="{'danger': !valid_date}"/>
+      </label>
+      <!--{{dateForm.valid}}-->
+    </div>
+  </form>
+  <!--<div>{{formatted_date}}</div>-->
+<!--</div>-->
+
+

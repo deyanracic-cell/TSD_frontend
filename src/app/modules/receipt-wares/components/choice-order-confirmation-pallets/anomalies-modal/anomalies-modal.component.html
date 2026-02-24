@@ -1,0 +1,15 @@
+<app-request-block-screen></app-request-block-screen>
+<h2 mat-dialog-title>Выберите аномалию</h2>
+
+<form [formGroup]="formGroup">
+  <mat-selection-list formControlName="anomalyFormControl">
+    <mat-list-option *ngFor="let option of store.palletsAnomalies" [value]="option.code"
+      [disabled]="option.denyChanges">
+      {{option.name}}
+    </mat-list-option>
+  </mat-selection-list>
+</form>
+<mat-dialog-actions class="flex justify-around">
+  <button type="button" mat-icon-button [mat-dialog-close]="null"><mat-icon>cancel</mat-icon></button>
+  <button type="button" mat-icon-button (click)="close()"><mat-icon>done</mat-icon></button>
+</mat-dialog-actions>

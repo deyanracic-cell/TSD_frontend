@@ -1,0 +1,66 @@
+<app-request-block-screen></app-request-block-screen>
+
+<mat-toolbar color="primary">
+  <span>Валидация купона</span>
+</mat-toolbar>
+
+<mat-card>
+  <mat-card-header>
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)" _placeholder="QR-код купона"></find>
+  </mat-card-header>
+  <mat-card-content>
+    <mat-vertical-stepper [linear]="true" #stepper>
+      <mat-step label="Шаг 1. Отсканируйте купон" [stepControl]="validatorsGroup[0]" [editable]="false">
+        <div class="container text-center">
+          <span class="mat-body-2">Отсканируйте QR-код на экране пользователя или введите его в ручную</span>
+
+          <form [formGroup]="validatorsGroup[0]">
+            <input type="hidden" formControlName="step1Ctrl">
+          </form>
+        </div>
+      </mat-step>
+      <mat-step label="Шаг 2. Отсканируйте код подтверждения" [stepControl]="validatorsGroup[1]">
+        <div class="container">
+
+          <div class="row">
+            <mat-card *ngIf="confirmation">
+              <mat-card-header>
+                <mat-card-title>{{ confirmation.coupon_name }}</mat-card-title>
+                <mat-card-subtitle>{{ confirmation.email }}</mat-card-subtitle>
+              </mat-card-header>
+            </mat-card>
+          </div>
+
+          <form [formGroup]="validatorsGroup[1]">
+            <input type="hidden" formControlName="step2Ctrl">
+          </form>
+
+          <!--<form [formGroup]="validatorsGroup[1]" style="margin: 10px auto">
+            <div class="row">
+              <mat-form-field>
+                <input matInput #confirmationCode maxlength="6" placeholder="Код подтверждения" formControlName="step2Ctrl" [(ngModel)]="confirmation_code">
+                <mat-hint align="end">{{ confirmationCode.value.length }} / {{ confirmationCode.maxLength }}</mat-hint>
+              </mat-form-field>
+            </div>
+            <div class="row">
+              <button mat-raised-button color="primary" (click)="confirmCode()">Подтвердить</button>
+              <button mat-raised-button color="accent" *ngIf="showSMSProblem" (click)="altValidation()">Не приходит смс</button>
+            </div>
+          </form>-->
+
+        </div>
+      </mat-step>
+      <mat-step label="Шаг 3. Результат">
+        <div class="container">
+          <div class="row" *ngIf="confirmation">
+            <h2 class="mat-title">{{ resultMessage ? resultMessage : 'Купон "' + confirmation.coupon_name + '" валиден'}}</h2>
+          </div>
+          <div class="row">
+            <button mat-raised-button *ngIf="resultMessage" matStepperPrevious>Назад</button>
+            <button mat-raised-button color="primary" (click)="goHome()">Подтвердить</button>
+          </div>
+        </div>
+      </mat-step>
+    </mat-vertical-stepper>
+  </mat-card-content>
+</mat-card>

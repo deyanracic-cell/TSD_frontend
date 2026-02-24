@@ -1,0 +1,16 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container mt-2 align-items-center">
+  <app-back></app-back>
+
+  <div class="row flex-column  text-center">
+    <h4>{{ _restService.auth.fio }} </h4>
+    Выберите месяц
+  </div>
+  <ul class="nav nav-pills nav-stacked flex-column" *ngIf="monthList !== undefined">
+    <li *ngFor="let menuItem of monthList; let idx = index">
+      <button class="btn btn-block" (click)="selectMonth(menuItem)">
+        {{ menuItem.name }}
+      </button>
+    </li>
+  </ul>
+</div>

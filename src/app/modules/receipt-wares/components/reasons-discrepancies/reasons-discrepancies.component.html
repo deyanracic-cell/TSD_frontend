@@ -1,0 +1,48 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container main-block">
+
+  <!-- Кнопка заверешния приемки. -->
+  <app-complete-button></app-complete-button>
+
+  <!-- Таблица товаров-расхождений. -->
+  <ng-container *ngIf="isReasonsLoaded">
+    <div *ngFor="let row of store.discrepanciesRows">
+
+      <p></p>
+
+      <table class="cells table-dark table-bordered table-condensed text-center table-discrepancies">
+        <thead class="table-head">
+          <th class="text-center cell-discrepancies">Товары в ПЗ</th>
+          <th class="text-center cell-discrepancies">№{{row.number}}</th>
+        </thead>
+
+        <ng-container *ngFor="let ware of row.wares">
+          <tr>
+            <td class="text-left cell-discrepancies" colspan="2">
+              {{ware.code}} - {{ware.name | slice: 0: 36}}
+            </td>
+          </tr>
+          <tr>
+            <td class="text-center cell-discrepancies cell-discrepancies-quantity">
+              {{ware.quantity}} <i class="fas fa-arrow-right arrow"></i> {{ware.receipt}}
+            </td>
+            <td class="text-left">
+              <select name="reason" class="custom-select reason-select" (change)="changeReasonDiscrepancie(ware.code, $event)">
+                <option *ngIf="ware.reasonCode==0" class="dropdown-item hidden" selected disabled value="0" ></option>
+                <option *ngFor="let reason of this.store.reasonDiscrepancies"
+                  [value]="reason.code"
+                  [selected]="ware.reasonCode == reason.code">
+                  {{reason.name | slice: 0: 36}}
+                </option>
+              </select>
+            </td>
+          </tr>
+        </ng-container>
+
+      </table>
+
+    </div>
+  </ng-container>
+
+</div>

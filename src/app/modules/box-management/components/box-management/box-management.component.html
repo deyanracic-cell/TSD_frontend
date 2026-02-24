@@ -1,0 +1,155 @@
+<div class="container flex flex-column">
+
+  <div class="margin-top-10">
+    <find [onScan]="onScan" (changeOn)="handleFind($event)"></find>
+  </div>
+
+  <mat-form-field style="width: 100px;">
+    <div style="display: flex;">
+      <span style="width: 40px; padding-bottom: 1px;" *ngIf="box && boxCapacity.value !== null">{{ box.waresCount }} / </span>
+      <input (blur)="onInputBoxCapacity($event)" [(ngModel)]="boxCapacity.value" type="number" max="100" maxlength="2" matInput placeholder="Вместимость" />
+    </div>
+  </mat-form-field>
+
+  <div class="text-center" *ngIf="!box">
+    <h2><small>Отсканируйте коробку</small></h2>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>Печать этикеток</mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Количество</mat-label>
+        <input matInput [formControl]="quantityFormControl">
+        <mat-hint>Количество этикеток для печати</mat-hint>
+        <mat-error *ngIf="quantityFormControl.hasError('pattern')">
+          Некорректное количество для печати
+        </mat-error>
+        <mat-error *ngIf="quantityFormControl.hasError('required')">
+          Укажите количество
+        </mat-error>
+        <mat-error *ngIf="!quantityFormControl.hasError('required') && (quantityFormControl.hasError('min') || quantityFormControl.hasError('max'))">
+          Не более 20 этикеток за раз
+        </mat-error>
+      </mat-form-field>
+
+      <div class="text-center margin-top-10">
+        <button mat-raised-button color="primary" (click)="printLabels()">Напечатать</button>
+      </div>
+
+    </mat-expansion-panel>
+  </div>
+
+  <div class="flex flex-column box-content" *ngIf="box">
+
+    <div class="margin-top-10" style="display: flex; flex-direction: row; justify-content:space-between; min-height: 12px">
+      <small style="padding-top: 5px;">Коробка {{box.barcode}}</small>
+      <mat-slide-toggle [(ngModel)]="deleteMode" [labelPosition]="'before'">Режим удаления</mat-slide-toggle>
+    </div>
+
+    <div>
+      <mat-list *ngIf="scannedWare && !deleteMode">
+        <small style="text-align:center;">Товар на добавление:</small>
+        <mat-list-item class="custom-mat-background-primary">
+          <span>{{scannedWare.name}}</span>
+          <span style="flex: 1 1 auto"></span>
+          <button mat-icon-button (click)="clearWare()"><mat-icon>clear</mat-icon></button>
+        </mat-list-item>
+        <ng-container *ngIf="scannedWare.compoundWare">
+          <h3 matSubheader>Состав:</h3>
+          <ng-container *ngFor="let cware of scannedWare.compound; let last = last">
+            <mat-list-item
+              [ngClass]="{
+               'custom-mat-background-accent': cware.complete,
+               'custom-mat-background-yellow': cware.selected && !cware.complete
+            }">
+              <span>[{{ cware.code }}] {{cware.name}}</span>
+              <span style="flex: 1 1 auto"></span>
+              <span>{{ cware.alcoMarks.length }}</span>
+            </mat-list-item>
+            <mat-divider *ngIf="!last"></mat-divider>
+          </ng-container>
+        </ng-container>
+      </mat-list>
+
+      <mat-list *ngIf="scannedWare && deleteMode">
+        <small style="text-align:center;">Товар на удаление:</small>
+        <mat-list-item class="custom-mat-background-primary">
+          <span>{{ scannedWare.name }}</span>
+          <span style="flex: 1 1 auto"></span>
+          <button mat-icon-button (click)="clearWare()"><mat-icon>clear</mat-icon></button>
+        </mat-list-item>
+
+        <ng-container *ngIf="scannedWare.compoundWare">
+          <h3 matSubheader>Состав:</h3>
+          <ng-container *ngFor="let cware of scannedWare.compound; let last = last">
+            <mat-list-item [ngClass]="{
+            'custom-mat-background-warn': cware.complete,
+            'custom-mat-background-yellow': cware.selected && !cware.complete
+            }">
+              <span>[{{ cware.code }}] {{ cware.name }}</span>
+              <span style="flex: 1 1 auto"></span>
+              <span>{{ cware.alcoMarks.length }}</span>
+            </mat-list-item>
+            <mat-divider *ngIf="!last"></mat-divider>
+          </ng-container>
+        </ng-container>
+
+      </mat-list>
+    </div>
+
+    <div class="text-center margin-top-10">
+      <small>Список товаров:</small>
+    </div>
+
+    <mat-nav-list *ngIf="box.wares.length" style="max-height: 70%; overflow: auto; margin-bottom: 10px">
+      <mat-accordion>
+        <ng-container *ngFor="let ware of box.wares; let last = last">
+
+          <mat-list-item class="box-wares-list-item" *ngIf="!ware.compound.length">
+            <span class="text-ellipsis">[{{ ware.code }}] - {{ ware.name }}</span>
+            <span style="flex: 1 1 auto"></span>
+            <span>{{ ware.count }}</span>
+          </mat-list-item>
+
+          <mat-expansion-panel 
+            class="box-wares-list-item" 
+            *ngIf="ware.compound.length" 
+            (opened)="panelOpenState = true"
+            (closed)="panelOpenState = false"
+          >
+            <mat-expansion-panel-header>
+              <mat-panel-title style="overflow: hidden;">
+                <span class="text-ellipsis">[{{ ware.code }}] - {{ ware.name }}</span>
+                <span style="flex: 1 1 auto"></span>
+                <span>{{ ware.count }}</span>
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+
+            <div style="margin-left: 10px;display: flex;flex-direction: row;" *ngFor="let cware of ware.compound">
+                <span class="text-ellipsis">[{{cware.code}}] - {{ cware.name }}</span>
+                <span style="flex: 1 1 auto"></span>
+                <span>{{ cware.alcoMarks.length / ware.count }}</span>
+            </div>
+
+          </mat-expansion-panel>
+
+        </ng-container>
+      </mat-accordion>
+
+    </mat-nav-list>
+
+    <div class="text-center margin-top-10" *ngIf="!box.wares.length">
+      <span>В коробке нет товаров</span>
+    </div>
+
+    <div class="flex max-width justify-around" style="margin-top: auto; margin-bottom: 10px;min-height: 35px;">
+      <button [disabled]="boxCapacity.value && boxCapacity.value > box.waresCount" mat-raised-button (click)="clearBox()" color="accent">Завершить</button>
+      <button mat-raised-button (click)="deleteBox()" color="warn">Расформировать</button>
+    </div>
+  </div>
+
+</div>
+
+

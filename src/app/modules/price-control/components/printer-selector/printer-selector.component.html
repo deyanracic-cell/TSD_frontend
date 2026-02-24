@@ -1,0 +1,22 @@
+<app-query-progress-bar></app-query-progress-bar>
+
+<div class="container text-center">
+
+    <div class="page-header text-center">
+        <h1>
+            <small>Печать ценников на мобильный принтер?</small>
+        </h1>
+    </div>
+
+    <div>
+        <button class="btn btn-block btn-primary pull-left"
+                (click)="selectPrinter()">
+            {{ "Да" }}
+        </button>
+        <button class="btn btn-block btn-primary pull-right"
+                (click)="continueWithoutMobilePrinter()">
+          {{ "Нет" }}
+        </button>
+    </div>
+
+</div>

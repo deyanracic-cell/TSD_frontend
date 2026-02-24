@@ -1,0 +1,7 @@
+<mat-dialog-content>
+  <ul>
+    <ng-container *ngFor="let returnType of returnTypes">
+      <li class="return-type" (click)="changeReturnType(returnType.type)">{{returnType.showValue}}</li>
+    </ng-container>
+  </ul>
+</mat-dialog-content>

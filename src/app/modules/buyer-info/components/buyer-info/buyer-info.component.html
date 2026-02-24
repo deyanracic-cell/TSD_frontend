@@ -1,0 +1,76 @@
+<!-- <tiс [header]="header" (changeOn)="changeOn($event);"></tiс> -->
+<app-request-block-screen></app-request-block-screen>
+
+<div class="buyer-info-container">
+  <div class="page-header text-center">
+    <h1>
+      <small>Отсканируйте штрихкод товара</small>
+      <small>с помощью сканера</small>
+    </h1>
+  </div>
+
+  <find [hidden]="!_isDesktop" [onScan]="getBarcodeInfo.bind(this)" (changeOn)="getBarcodeInfo($event.value)"></find>
+  <div class="text-center" *ngIf="!standbyMode">
+      <img src="{{ IMAGE_URL }}" style="vertical-align: middle; max-width: 100%; height: auto;">
+  </div>
+
+  <!-- <button *ngClick="getBarcodeInfo('2205044002487')">BI</button> -->
+
+  <div class="buyer-info-container text-center"  *ngIf="standbyMode">
+    <div class="row">
+      <div class="colomn-buyer-info">
+        <table class="cells text-left">
+            <td colspan="2" class="buyer-no-padding">
+              <div class="buyer-info-margin">
+                <div class="buyer-info-value text-center">
+                  {{ barcodeInfo.name }}
+                </div>
+              </div>
+            </td>
+          <tr>
+            <td colspan="2" class="buyer-no-padding">
+               <div class="buyer-no-padding">
+                  <div class="buyer-info-value text-center buyer-info-noline">
+                    <span class="buyer-info-price-font">{{ barcodeInfo.total }} {{ barcodeInfo.currency }}</span>
+                  </div>
+               </div>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" class="buyer-no-padding">
+               <div class="buyer-no-padding">
+                  <div class="buyer-info-value text-center buyer-info-line buyer-info-margin-top">
+                    {{ barcodeInfo.quant }} {{ barcodeInfo.unit }} &#215; {{ barcodeInfo.price }} {{ barcodeInfo.currency }}
+                  </div>
+               </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="buyer-no-padding buyer-info-barcode-text-right">
+               <div class="buyer-info-barcode-text-right buyer-barcode-padding">
+                <div class="buyer-info-value text-center buyer-info-barcode-value-size">
+                    {{ barcodeInfo.barcode }}
+                </div>
+               </div>
+            </td>
+          </tr>
+          <!--
+          <tr>
+            <td>Акции/Скидки</td>
+            <td>{{ discount }}</td>
+          </tr>
+          <tr *ngIf="barcodeInfo.total_card > 0">
+            <td>Цена со скидкой</td>
+            <td>{{ total_card }} {{ currency }}</td>
+          </tr>
+          -->
+        </table>
+
+      </div>
+      <div class="col-md-2"></div>
+    </div>
+
+    <h4 class="pull-right"><span class="label label-info">{{ timeoutSeconds }}</span></h4>
+  </div>
+
+</div>

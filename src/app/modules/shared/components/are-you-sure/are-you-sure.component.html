@@ -1,0 +1,21 @@
+<div *ngIf="_showWindow" class="modal fade show in" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h4 class="modal-title">{{ _headerText }}</h4>
+            </div>
+
+            <div class="modal-body">
+                <p>{{ _bodyText }}</p>
+                <p><b>{{ _additionalBodyText }}</b></p>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" (click)="ok()">{{ leftButton }}</button>
+                <button class="btn btn-warning" type="button" (click)="cancel()">{{ rightButton }}</button>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+<app-request-block-screen></app-request-block-screen>
+
+<are-you-sure (event)="handleAreYouSure($event)"></are-you-sure>
+<app-pause (changeOn)="handlePausePicking($event)"></app-pause>
+
+<div class="container text-center">
+
+  <br>
+  <h1>
+    <small style="margin-left: 5px;">Отсканируйте ШК нужной паллеты</small>
+    <br>
+    <small>
+      <span class="glyphicon glyphicon-arrow-down"></span>
+    </small>
+  </h1>
+  <h3>
+    <small>
+      {{  this.pickingGoodsApiService.activePallet['site_name'] }}
+    </small>
+  </h3>
+  <h1>
+    <small>
+      <span class="glyphicon glyphicon-arrow-down"></span>
+    </small>
+  </h1>
+  <h3>
+    {{ this.pickingGoodsApiService.activePallet['pallet_barcode'] }}
+    <span class="label label-success" *ngIf="this.pickingGoodsApiService.activePallet['position'] !== null">
+      {{ this.pickingGoodsApiService.activePallet['position'] }}
+    </span>
+  </h3>
+  <br>
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="handlePalletBarcode($event)"></find>
+
+  <br>
+  <button class="btn btn-danger" (click)="handlePalletIsNotExist()">
+    Паллет отсутствует
+  </button>
+
+  <br>
+
+  <button class="btn btn-primary" style="margin: 20px auto" (click)="handlePausePickingBtn()">
+    Приостановить отборку
+  </button>
+
+</div>

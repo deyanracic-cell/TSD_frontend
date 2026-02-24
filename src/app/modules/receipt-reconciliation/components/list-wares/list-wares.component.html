@@ -1,0 +1,95 @@
+<app-calc-common></app-calc-common>
+<app-calendar></app-calendar>
+<i class="fas fa-arrow-alt-left text-primary"
+   style="font-size: 34px"
+   (click)="back()">
+</i>
+<div class="container text-center">
+  <h1>
+    <small style="font-size: 14px;">Отсканируйте товар</small>
+  </h1>
+
+  <div class="btn-group" style="width: 100%">
+    <button type="button" class="btn btn-warning" style="width: 50%" (click)="openDialog('завершить задание?', taskStatus.done)">
+      Завершить
+    </button>
+
+    <button type="button" style="width: 50%"  class="btn btn-danger" (click)="openDialog('отменить задание?', taskStatus.close)" >
+      Отменить
+    </button>
+  </div>
+  <hr>
+  <div>
+    <button type="button" class="btn" [ngClass]="{'btn-success': flowMode, 'btn-default': !flowMode}" (click)="flowMode = !flowMode" id="btn">
+      <div>{{flowMode ? 'Поточный режим' : 'Не поточный режим'}}</div>
+    </button>
+  </div>
+  <hr>
+
+  <find (changeOn)="onScanBarcodeWare($event)" [onScan]="onScan.bind(this)"></find>
+
+  <table class="cells table-bordered" *ngIf="getShowList.length > 0; let i = index">
+    <ng-container *ngFor="let wareInfo of getShowList">
+      <thead>
+      <tr [ngClass]="switchColor(wareInfo)">
+        <th colspan="7" style="text-align: left">Код - Наименование</th>
+      </tr>
+      <tr [ngClass]="switchColor(wareInfo)">
+        <th>ПН</th>
+        <th>Факт</th>
+        <th>Брак</th>
+        <th>ИСГ</th>
+        <th>КСГ</th>
+        <th>Брак ТК</th>
+        <th></th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr (click)="identifyWare(wareInfo.code)" [ngClass]="switchColor(wareInfo)">
+        <td colspan="7" style="text-align: left" class="border-top">
+          {{wareInfo.code}} - {{wareInfo.name}}
+        </td>
+      </tr>
+      <tr (click)="onRowClick(wareInfo.code, $event)" [ngClass]="switchColor(wareInfo)">
+        <td class="border-bottom">{{wareInfo.quantity}}</td>
+        <td class="border-bottom">{{wareInfo.quantityfact}}</td>
+        <td class="border-bottom">{{wareInfo.quantitydefect}}</td>
+        <td class="border-bottom">{{wareInfo.quantityexpired}}</td>
+        <td class="border-bottom">{{wareInfo.quantitykgs}}</td>
+        <td class="border-bottom">{{wareInfo.quantitydefecttk}}</td>
+        <td class="border-bottom">
+          <button class="btn btn-primary btn-sm" [disabled]="checkToRecalculationList(wareInfo.code)">
+            <i class="fa fa-times" (click)="delInfoWare(wareInfo.guidline, wareInfo.code)" ></i>
+          </button>
+        </td>
+      </tr>
+      <!-- строка с датой изготовления -->
+      <tr [ngClass]="switchColor(wareInfo)">
+        <td colspan="7" class="date-wrapper">
+          <!-- Заголовок, по которому кликаем -->
+          <div class="date-toggle"
+               (click)="expandedDates[wareInfo.code] = !expandedDates[wareInfo.code]">
+            <b>Дата изготовления</b>
+            <span class="arrow">
+        {{ expandedDates[wareInfo.code] ? '▲' : '▼' }}
+      </span>
+          </div>
+          <!-- Внутренний раскрываемый блок -->
+          <div class="date-content"
+               *ngIf="expandedDates[wareInfo.code]" (click)="editDate(wareInfo.productiondate, wareInfo.code)">
+            {{ showOnlyDate(wareInfo.productiondate) }}
+          </div>
+        </td>
+      </tr>
+      </tbody>
+    </ng-container>
+  </table>
+</div>
+
+<ng-template let-data #closeConfirm>
+  <h2 matDialogTitle>Вы уверены, что хотите {{data}}</h2>
+  <mat-dialog-actions class="justify-around">
+    <button type="button" mat-raised-button [mat-dialog-close]="false">Нет</button>
+    <button type="button" mat-raised-button color="accent" [mat-dialog-close]="true">Да</button>
+  </mat-dialog-actions>
+</ng-template>

@@ -1,0 +1,17 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="mt-2 ml-4">
+  <app-back route="/receipt"></app-back>
+</div>
+<div class="container main-block">
+  <h4 class="main-text">Отсканируйте ШК документа или введите наименование вручную</h4>
+  <div class="find-block">
+    <!--    <find [onScan]="onScan.bind(this)" (changeOn)="scanSupplier($event)"></find>-->
+    <app-supplier-search [onScan]="onScan.bind(this)" (changeOn)="processTheEnteredValue($event)"></app-supplier-search>
+  </div>
+  <ul class="list-group">
+    <li *ngFor="let supplier of suppliersStore.foundSuppliers"
+        (click)="selectSupplier(supplier)" class="list-group-item">{{supplier.name}}</li>
+  </ul>
+  <h4 *ngIf="!suppliersStore.foundSuppliers.length" class="main-text">Тут отображаются поставщики</h4>
+</div>

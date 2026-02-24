@@ -1,0 +1,12 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="trademark-dynamics">
+  <div class="chart-head">
+    <span>{{_trademarkData.mode}} по марке {{_trademarkData.markChosen}} за период</span><br>
+    <span *ngIf="!load">{{periodStart}} - {{periodEnd}}</span>
+  </div>
+  <app-nvd3 [options]="options" [data]="data" *ngIf="!load"></app-nvd3>
+  <button mat-raised-button class="default-btn back-btn" (click)="returnToTable()">
+    <!--<span class="fa fa-arrow-left" aria-hidden="true"></span>-->
+    <span class="material-icons">reorder</span>
+  </button>
+</div>

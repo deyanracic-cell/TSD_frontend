@@ -1,0 +1,12 @@
+
+.main-modal{
+  display: flex;
+  justify-content: space-between;
+}
+
+.text-modal{
+  margin-bottom: 30px;
+}
+.fixing-button {
+  margin-left: 15px;
+}

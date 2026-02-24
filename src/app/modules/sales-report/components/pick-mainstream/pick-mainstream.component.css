@@ -1,0 +1,23 @@
+.pick-mainstream .head {
+  text-align: center;
+  display: block;
+  margin: 3% 16px; }
+.pick-mainstream .active {
+  background-color: #00bc8c; }
+.pick-mainstream .default {
+  background-color: #464545; }
+.pick-mainstream button {
+  width: 100%;
+  height: 100%;
+  color: white;
+  display: block; }
+.pick-mainstream mat-list-item {
+  margin-bottom: 1%; }
+.pick-mainstream mat-list-item:last-child {
+  margin-bottom: 5%; }
+.pick-mainstream .text-button {
+  display: block;
+  white-space: normal;
+  line-height: 1.5em; }
+
+/*# sourceMappingURL=pick-mainstream.component.css.map */

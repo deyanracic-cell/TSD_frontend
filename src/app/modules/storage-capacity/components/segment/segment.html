@@ -1,0 +1,111 @@
+<app-request-block-screen></app-request-block-screen>
+<!--<mat-progress-bar color="accent" mode="query"></mat-progress-bar>-->
+
+<div class="container text-center">
+
+  <!--<div class="time-button container"><button class="btn btn-success">20:00</button></div>-->
+    <!-- <div class="alert alert-danger" role="alert" *ngIf="_errorMsg">
+          {{ _errorMsg }}
+    </div> -->
+  <div class="name-and-time">
+    <h1>
+      <small>
+        Полочное пространство
+      </small>
+    </h1>
+    <button class="btn btn-success" (click)="renewData()">{{_storageCapacityService.curTime}}</button>
+  </div>
+
+    <div class="shop-rep-table" *ngIf="!load">
+        <table class="table-hover table-striped">
+            <thead class="table-params-yest" >
+                <tr>
+                    <th rowspan="2">
+                        <span>Сег</span>
+                    </th>
+                    <th colspan="2">
+                        <span matTooltip="Вместимость">Вмест-сть</span>
+                    </th>
+                    <th rowspan="2">
+                      <span matTooltip="ПЛАН, в том числе сезонный ассортимент">П
+                        <span class="green-color">/ в т.ч. С.А.</span></span>
+                    </th>
+                    <th rowspan="2">
+                      <span matTooltip="АКТИВНО, в том числе сезонный ассортимент">А
+                        <span class="green-color">/ в т.ч. С.А.</span></span>
+                    </th>
+                    <th rowspan="2">
+                        <span>Остаток</span><span matTooltip="ОСТАТОК, в том числе неактивный" class="warning"> / в т.ч. Н</span>
+                    </th>
+                    <th rowspan="2">
+                        <span matTooltip="% ЗАПОЛНЕНИЯ: ОСТАТОК АКТИВНЫХ / ПЛАН">%</span>
+                    </th>
+                </tr>
+
+                <tr>
+                    <th>
+                        <span>шт</span>
+                    </th>
+                    <th>
+                        <span>м</span>
+                    </th>
+                </tr>
+
+                <tr>
+                    <td colspan="3" style="text-align: right; padding-right: 10px">Итого:</td>
+                    <td>{{ summary?.plan }}</td>
+                    <td>{{ summary?.active }}</td>
+                    <td>{{ summary?.balance }}<span class="warning">/{{ summary?.nBalance }}</span></td>
+                    <td>{{ ( (summary?.balance - summary?.nBalance) / summary.plan ) * 100 | percentFilling }}</td>
+                </tr>
+            </thead>
+            <tbody class="table-params-yest">
+              <ng-container *ngFor="let x of _capacity">
+                <tr (click)="openSegmentDetails(x)" [ngClass]="{'opened-segment': x['opened']}">
+                <!--<tr *ngFor="let x of _capacity" (click)="goToFamilyComponent(x)">-->
+                    <td>
+                        {{ x.waresName.substring(0,3) }}
+                    </td>
+                    <td>
+                        {{ x.capacity }}
+                    </td>
+                    <td>
+                        {{ x.capacityM }}
+                    </td>
+                    <td>
+                        {{ x.plan }}<span class="green-color" *ngIf="x.planSeason">/{{ x.planSeason }}</span>
+                    </td>
+                    <td>
+                        {{ x.active }}<span class="green-color" *ngIf="x.activeSeason">/{{ x.activeSeason }}</span>
+                    </td>
+                    <td>
+                        {{ x.balance }}<span class="warning" *ngIf="x.Nbalance">/{{ x.Nbalance }}</span>
+                    </td>
+                    <td *ngIf="x.Nbalance">
+                        {{ ( (x.balance - x.Nbalance) / x.plan) * 100 | percentFilling }}
+                    </td>
+                    <td *ngIf="!x.Nbalance">
+                        {{ (x.balance / x.plan) * 100 | percentFilling }}
+                    </td>
+                </tr>
+                <ng-container *ngIf="x['opened']">
+                  <!--<tr class="dropdown" (click)="chooseSegment(x)"><td colspan="8"><span>По всем категориям</span></td></tr>-->
+                  <ng-container *ngFor="let ware of x['wares']">
+                    <tr class="dropdown" (click)="chooseCategory(ware)">
+                      <td colspan="3"><span>{{ware['waresName']}}</span></td>
+                      <td><span>{{ware['plan']}}</span><span class="green-color" *ngIf="ware.planSeason">/{{ ware.planSeason }}</span>
+                      </td>
+                      <td><span>{{ware['active']}}</span><span class="green-color" *ngIf="ware.activeSeason">/{{ ware.activeSeason }}</span>
+                      </td>
+                      <td><span>{{ware['balance']}}</span>
+                        <span class="warning" *ngIf="ware['Nbalance']">/{{ware['Nbalance']}}</span>
+                      </td>
+                      <td><span>{{((((ware.balance - ware.Nbalance) / ware.plan) * 100) || 0) | percentFilling}}</span></td>
+                    </tr>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </tbody>
+        </table>
+     </div>
+</div>

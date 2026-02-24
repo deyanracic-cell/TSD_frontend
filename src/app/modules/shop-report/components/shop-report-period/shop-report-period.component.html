@@ -1,0 +1,364 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div *ngIf="load == false" class="container shopReport" (swipeleft)="swipe($event.type)" (swiperight)="swipe($event.type)">
+  <div class="date-selector-menu">
+    <app-date-selector-menu (changedDate)="dateChosenChanged()"></app-date-selector-menu>
+  </div>
+  <!--<div class="shop-rep-title">-->
+    <!--<div *ngIf="_shopReportDataService._optSelect == 'segment'" class="segment-name">-->
+    <!--{{_shopReportDataService._segmentChosen['segmentName']}} <br>по всем магазинам-->
+    <!--</div>-->
+    <!--<div *ngIf="_shopReportDataService._optSelect == 'all'">-->
+      <!--Данные по всем магазинам и сегментам-->
+    <!--</div>-->
+    <!--<div *ngIf="_shopReportDataService._optSelect == 'shop'">-->
+      <!--Данные по магазину {{_shopReportDataService._shopChosen['segmentName']}} по всем сегментам-->
+    <!--</div>-->
+    <!--<div *ngIf="_shopReportDataService._optSelect == 'segmentshop'">-->
+      <!--Данные по магазину {{_shopReportDataService._shopChosen['shopName']}} по сегменту {{_shopReportDataService._segmentChosen['segmentName']}}-->
+    <!--</div>-->
+  <!--</div>-->
+  <div class="shop-rep-menu">
+  <app-shop-report-menu (changedMode)="modeIsChanged($event)"></app-shop-report-menu>
+  </div>
+  <div class="ddlflSummary" *ngIf="_shopReportDataService._dateSelector == 'day'">
+    <span *ngIf="_shopReportDataService._shopMode === 'ТО'">Прогр:
+      <span [ngClass]="{'colorRed': ddlflSumma <= -3, 'colorGreen': ddlflSumma >= 10}">{{ddlflSumma | numFormat: 'toFixed2'}}</span>
+    </span>
+    <span *ngIf="_shopReportDataService._shopMode === 'Клиенты'">Прогр:
+      <span [ngClass]="{'colorRed': ddlflCustomer <= -3, 'colorGreen': ddlflCustomer >= 10}">{{ddlflCustomer | numFormat: 'toFixed2'}}</span>
+    </span>
+    <span *ngIf="_shopReportDataService._shopMode === 'Артикул'">Прогр:
+      <span [ngClass]="{'colorRed': ddlflQuantity <= -3, 'colorGreen': ddlflQuantity >= 10}">{{ddlflQuantity | numFormat: 'toFixed2'}}</span>
+    </span>
+  </div>
+  <div class="ddlflSummary" *ngIf="_shopReportDataService._dateSelector == 'month'">
+    <span *ngIf="_shopReportDataService._shopMode === 'ТО'">LFL: {{ddlflSumma | numFormat: 'toFixed2'}}</span>
+    <span *ngIf="_shopReportDataService._shopMode === 'Клиенты'">lFL: {{ddlflCustomer | numFormat: 'toFixed2'}}</span>
+    <span *ngIf="_shopReportDataService._shopMode === 'Артикул'">LFL: {{ddlflQuantity | numFormat: 'toFixed2'}}</span>
+  </div>
+  <div class="shop-rep-table" *ngIf="_shopReportDataService._shopMode !== 'ПланПериод' && !_shopReportDataService._lflDinamics">
+    <table class="table-hover table-striped">
+
+      <thead [ngClass]="{'table-params-yest': _shopReportDataService._dateSelector == 'day' ||
+      (_shopReportDataService._dateSelector =='month' && _shopReportDataService._shopMode =='Маржа') ||
+      (_shopReportDataService._dateSelector =='month' && _shopReportDataService._shopMode =='Проникновение'),
+      'table-params-month': _shopReportDataService._dateSelector =='month' && _shopReportDataService._shopMode != 'Маржа' &&
+       _shopReportDataService._shopMode != 'Проникновение'}">
+
+      <tr *ngIf="_shopReportDataService._shopMode === 'ТО'" class="to_head">
+        <th>&#8721;</th>
+        <th>{{_summaTO | numFormat: "numSpace"}}</th>
+        <th *ngIf="_shopReportDataService._dateSelector == 'month'">{{_summaTOFct - 100 | numFormat: 'toFixed1' | numFormat: 'numSpace'}}</th>
+        <th [ngClass]="{'colorRed': _summaTOPrc <= -3, 'colorGreen': _summaTOPrc >= 10}">{{_summaTOPrc | numFormat: 'toFixed2'}}</th>
+        <!--<th [ngClass]="{'colorRed': ddlflSumma <= -3, 'colorGreen': ddlflSumma >= 10}">{{ddlflSumma | numFormat: 'toFixed2'}}</th>-->
+      </tr>
+      <tr *ngIf="_shopReportDataService._shopMode === 'Клиенты'" class="to_head">
+        <th>&#8721;</th>
+        <th>{{_summaClnts | numFormat: "numSpace"}}</th>
+        <th *ngIf="_shopReportDataService._dateSelector == 'month'" >{{_summaClntsFct - 100 | numFormat: 'toFixed1'}}</th>
+        <th [ngClass]="{'colorRed': _summaClntsPrc <= -3, 'colorGreen': _summaClntsPrc >= 10}">{{_summaClntsPrc | numFormat: 'toFixed2'}}</th>
+        <!--<th [ngClass]="{'colorRed': ddlflCustomer <= -3, 'colorGreen': ddlflCustomer >= 10}">{{ddlflCustomer | numFormat: 'toFixed2'}}</th>-->
+      </tr>
+      <tr *ngIf="_shopReportDataService._shopMode === 'Артикул'" class="to_head">
+        <th>&#8721;</th>
+        <th>{{_summaArtic | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>
+        <th *ngIf="_shopReportDataService._dateSelector == 'month'">{{_summaArticFct - 100 | numFormat: 'toFixed1' | numFormat: 'numSpace'}}</th>
+        <th [ngClass]="{'colorRed': _summaArticPrc <= -3, 'colorGreen': _summaArticPrc >= 10}">{{_summaArticPrc | numFormat: 'toFixed2'}}</th>
+        <!--<th [ngClass]="{'colorRed': ddlflQuantity <= -3, 'colorGreen': ddlflQuantity >= 10}">{{ddlflQuantity | numFormat: 'toFixed2'}}</th>-->
+      </tr>
+      <tr *ngIf="_shopReportDataService._shopMode === 'Маржа'" class="to_head">
+        <th>&#8721;</th>
+        <th>{{_marginSum | numFormat: "toFixed2"}}</th>
+        <th>====</th>
+      </tr>
+
+        <tr>
+          <th (click)="sortByValues('shopNumb', 'first')">
+            <span *ngIf="_shopReportDataService._optSelect !== 'shop'">ГМ</span>
+            <span *ngIf="_shopReportDataService._optSelect === 'shop'">Сегмент</span>
+            <span *ngIf="sortTable=='first' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+            <span *ngIf="sortTable=='first' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+          <th class="big-colomn" (click)="sortByValues(_shopReportDataService._shopMode, 'second')" *ngIf="_shopReportDataService._shopMode !== 'Проникновение'">
+            {{_shopReportDataService._shopMode}}
+            <span *ngIf="sortTable=='second' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+            <span *ngIf="sortTable=='second' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+          <th (click)="sortByValues(_shopReportDataService._shopMode, 'second')" *ngIf="_shopReportDataService._shopMode == 'Проникновение'">Проникн.
+            <span *ngIf="sortTable=='second' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+            <span *ngIf="sortTable=='second' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+          <th *ngIf="_shopReportDataService._dateSelector == 'month' &&_shopReportDataService._shopMode !== 'Маржа' &&
+          _shopReportDataService._shopMode !== 'Проникновение'" (click)="sortByValues('Fact', 'third')">Факт/Пл
+            <span *ngIf="sortTable=='third' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+            <span *ngIf="sortTable=='third' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+          <th *ngIf="_shopReportDataService._dateSelector == 'day'" (click)="sortByValues('DDLFL', 'fourth')">LFL %
+            <span *ngIf="sortTable=='fourth' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+            <span *ngIf="sortTable=='fourth' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+          <th *ngIf="_shopReportDataService._dateSelector == 'month'" (click)="sortByValues('DDLFL', 'fourth')">Прог
+            <span *ngIf="sortTable=='fourth' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+            <span *ngIf="sortTable=='fourth' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+        </tr>
+      </thead>
+
+      <tbody *ngIf="_shopReportDataService._shopMode === 'Проникновение'" class="table-params-yest">
+        <tr *ngFor="let item of shopsData">
+         <td *ngIf="_shopReportDataService._optSelect !== 'shop'" (click)="showTooltip($event, item)">
+            {{item.name.slice(-2)}}
+          </td>
+          <td *ngIf="_shopReportDataService._optSelect === 'shop'" (click)="showTooltip($event, item)">
+            {{item.segmentName.slice(0, 4)}}
+          </td>
+          <td (click)="clickShopSegm($event, item)">
+            <span class="shadow-icon material-icons icons">arrow_forward</span>
+            {{item.customer_part | numFormat: 'toFixed2'}}</td>
+          <!--<td *ngIf="_shopReportDataServ_dateSelectorrVal == 'month'">{{item['customer_part_plan'] | numFormat: 'toFixed1'}}</td>-->
+          <td (click)="lflDinamics(item, 'customer_part_prog')">
+            <span class="shadow-icon material-icons icons" *ngIf="_shopReportDataService._dateSelector === 'day'">arrow_forward</span>
+            <span [ngClass]="{'colorRed': item['customer_part_prog'] <= -3, 'colorGreen': item['customer_part_prog'] >= 10}">
+              {{item['customer_part_prog']| numFormat: "toFixed2"}}</span>
+          </td>
+        </tr>
+      </tbody>
+
+      <tbody *ngIf="_shopReportDataService._shopMode === 'Клиенты'" [ngClass]="{'table-params-yest': _shopReportDataService._dateSelector == 'day',
+      'table-params-month': _shopReportDataService._dateSelector =='month'}">
+        <tr *ngFor="let item of shopsData">
+          <td *ngIf="_shopReportDataService._optSelect !== 'shop'" (click)="showTooltip($event, item)">
+            {{item.name.slice(-2)}}
+          </td>
+          <td *ngIf="_shopReportDataService._optSelect === 'shop'" (click)="showTooltip($event, item)">
+            {{item.segmentName.slice(0, 4)}}
+          </td>
+          <td (click)="clickShopSegm($event, item)">
+            <span class="shadow-icon material-icons icons">arrow_forward</span>
+            {{item.customer | numFormat: 'toFixed0' | numFormat: "numSpace"}}</td>
+          <td *ngIf="_shopReportDataService._dateSelector == 'month'">{{item['customer_plan'] - 100 | numFormat: 'toFixed1'}}</td>
+          <td (click)="lflDinamics(item, 'customer_prog')">
+            <span class="shadow-icon material-icons icons" *ngIf="_shopReportDataService._dateSelector === 'day'">arrow_forward</span>
+            <span [ngClass]="{'colorRed': item['customer_prog'] <= -3, 'colorGreen': item['customer_prog'] >= 10}">{{item['customer_prog']| numFormat: "toFixed2"}}</span>
+          </td>
+        </tr>
+      </tbody>
+
+      <tbody *ngIf="_shopReportDataService._shopMode === 'ТО'" [ngClass]="{'table-params-yest': _shopReportDataService._dateSelector == 'day',
+      'table-params-month': _shopReportDataService._dateSelector =='month'}">
+        <tr *ngFor="let item of shopsData">
+          <td *ngIf="_shopReportDataService._optSelect !== 'shop'" (click)="showTooltip($event, item)">
+            {{item.name.slice(-2)}}
+          </td>
+          <td *ngIf="_shopReportDataService._optSelect === 'shop'" (click)="showTooltip($event, item)">
+            {{item.segmentName.slice(0, 4)}}
+          </td>
+          <td (click)="clickShopSegm($event, item)">
+            <span class="shadow-icon material-icons icons">arrow_forward</span>
+            {{item.summa |  numFormat: 'toFixed0' | numFormat: "numSpace"}}</td>
+          <td *ngIf="_shopReportDataService._dateSelector == 'month'">{{item['summa_plan'] - 100 | numFormat: 'toFixed1'}}</td>
+          <td (click)="lflDinamics(item, 'summa_prog')">
+             <span class="shadow-icon material-icons icons" *ngIf="_shopReportDataService._dateSelector === 'day'">arrow_forward</span>
+            <span [ngClass]="{'colorRed': item['summa_prog'] <= -3, 'colorGreen': item['summa_prog'] >= 10}">{{item['summa_prog']| numFormat: "toFixed2"}}</span>
+          </td>
+        </tr>
+      </tbody>
+
+      <tbody *ngIf="_shopReportDataService._shopMode === 'Артикул'" [ngClass]="{'table-params-yest': _shopReportDataService._dateSelector == 'day',
+      'table-params-month': _shopReportDataService._dateSelector =='month'}">
+        <tr *ngFor="let item of shopsData">
+          <td *ngIf="_shopReportDataService._optSelect !== 'shop'" (click)="showTooltip($event, item)">
+            {{item.name.slice(-2)}}
+          </td>
+          <td *ngIf="_shopReportDataService._optSelect === 'shop'" (click)="showTooltip($event, item)">
+            {{item.segmentName.slice(0, 4)}}
+          </td>
+          <td (click)="clickShopSegm($event, item)">
+            <span class="shadow-icon material-icons icons">arrow_forward</span>
+            {{item.quantity | numFormat: "toFixed0" | numFormat: "numSpace"}}</td>
+          <td *ngIf="_shopReportDataService._dateSelector == 'month'">{{item['quantity_plan'] - 100 | numFormat: 'toFixed1'}}</td>
+          <td (click)="lflDinamics(item, 'quantity_prog')">
+            <span class="shadow-icon material-icons icons" *ngIf="_shopReportDataService._dateSelector === 'day'">arrow_forward</span>
+            <span [ngClass]="{'colorRed': item['quantity_prog'] <= -3, 'colorGreen': item['quantity_prog'] >= 10}">{{item['quantity_prog']| numFormat: "toFixed2"}}</span>
+          </td>
+        </tr>
+      </tbody>
+
+      <tbody *ngIf="_shopReportDataService._shopMode === 'Маржа'" class="table-params-yest">
+        <tr *ngFor="let item of shopsData">
+         <td *ngIf="_shopReportDataService._optSelect !== 'shop'" (click)="showTooltip($event, item)">
+            {{item.name.slice(-2)}}
+          </td>
+          <td *ngIf="_shopReportDataService._optSelect === 'shop'" (click)="showTooltip($event, item)">
+            {{item.segmentName.slice(0, 4)}}
+          </td>
+          <td (click)="clickShopSegm($event, item)">
+            <span class="shadow-icon material-icons icons">arrow_forward</span>
+            {{item.margin | numFormat: "toFixed2"}}</td>
+          <td (click)="lflDinamics(item, 'margin_prog')">
+            <span class="shadow-icon material-icons icons" *ngIf="_shopReportDataService._dateSelector === 'day'">arrow_forward</span>
+            <span [ngClass]="{'colorRed': item['margin_prog'] <= -3, 'colorGreen': item['margin_prog'] >= 10}">{{item['margin_prog']| numFormat: "toFixed2"}}</span>
+          </td>
+        </tr>
+      </tbody>
+
+      <!--<tfoot *ngIf="_shopReportDataService._shopMode === 'ТО'" [ngClass]="{'table-params-yest': _shopReportDataService._dateSelector == 'day',-->
+      <!--'table-params-month': _shopReportDataService._dateSelector =='month'}">-->
+        <!--<tr>-->
+          <!--<th>&#8721;</th>-->
+          <!--<th>{{_summaTO | numFormat: "numSpace"}}</th>-->
+          <!--<th *ngIf="_shopReportDataService._dateSelector == 'month'">{{_summaTOFct | numFormat: 'toFixed1' | numFormat: 'numSpace'}}</th>-->
+          <!--<th [ngClass]="{'colorRed': _summaTOPrc <= -3, 'colorGreen': _summaTOPrc >= 10}">{{_summaTOPrc | numFormat: 'toFixed2'}}</th>-->
+        <!--</tr>-->
+      <!--</tfoot>-->
+
+      <!--<tfoot *ngIf="_shopReportDataService._shopMode === 'Клиенты'" [ngClass]="{'table-params-yest': _shopReportDataService._dateSelector == 'day',-->
+      <!--'table-params-month': _shopReportDataService._dateSelector =='month'}">-->
+          <!--<tr>-->
+            <!--<th>&#8721;</th>-->
+            <!--<th>{{_summaClnts | numFormat: "numSpace"}}</th>-->
+            <!--<th *ngIf="_shopReportDataService._dateSelector == 'month'" >{{_summaClntsFct | numFormat: 'toFixed1'}}</th>-->
+            <!--<th [ngClass]="{'colorRed': _summaClntsPrc <= -3, 'colorGreen': _summaClntsPrc >= 10}">{{_summaClntsPrc | numFormat: 'toFixed2'}}</th>-->
+          <!--</tr>-->
+      <!--</tfoot>-->
+
+      <!--<tfoot *ngIf="_shopReportDataService._shopMode === 'Артикул'" [ngClass]="{'table-params-yest': _shopReportDataService._dateSelector == 'day',-->
+      <!--'table-params-month': _shopReportDataService._dateSelector =='month'}">-->
+          <!--<tr >-->
+            <!--<th>&#8721;</th>-->
+            <!--<th>{{_summaArtic | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>-->
+            <!--<th *ngIf="_shopReportDataService._dateSelector == 'month'">{{_summaArticFct | numFormat: 'toFixed1' | numFormat: 'numSpace'}}</th>-->
+            <!--<th>-->
+              <!--<span *ngIf="_summaArticPrc <= -3" class="colorRed">{{_summaArticPrc | numFormat: 'toFixed2'}}</span>-->
+              <!--<span *ngIf="_summaArticPrc >= 10" class="colorGreen">{{_summaArticPrc | numFormat: 'toFixed2'}}</span>-->
+              <!--<span *ngIf="_summaArticPrc > -3 && _summaArticPrc < 10">{{_summaArticPrc | numFormat: 'toFixed2'}}</span>-->
+            <!--</th>-->
+          <!--</tr>-->
+      <!--</tfoot>-->
+
+    </table>
+  </div>
+  <div class="today-plan-chart" *ngIf="_shopReportDataService._shopMode == 'ПланПериод'">
+      <app-plan-execution-chart dataChanged="{{_planExecCompile}}"></app-plan-execution-chart>
+  </div>
+  <div *ngIf="_shopReportDataService._lflDinamics == true">
+    <app-lfl-dinamics></app-lfl-dinamics>
+  </div>
+
+ <div [ngStyle]="{left: tooltip.posLeft, top: tooltip.posTop, opacity: tooltip.opacity, display: tooltip.display}"
+      class="ngtooltip tooltip" *ngIf="_shopReportDataService._dateSelector === 'day'">
+   <table>
+     <tr class="name">
+       <td colspan="2" class="text-center">{{tooltip.value.name || tooltip.value.segmentName}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'Проникновение'}">
+       <td>Проникновение: </td>
+       <td class="text-right">{{tooltip.value.customer_part | numFormat: 'toFixed2'}}</td>
+     </tr>
+     <tr class="border-bottom" [ngClass]="{selected: _shopReportDataService._shopMode === 'Проникновение'}">
+       <td >LFL: </td>
+       <td class="text-right">{{tooltip.value.customer_part_prog | numFormat: 'toFixed2'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'Клиенты'}">
+       <td>Клиенты: </td>
+       <td class="text-right">{{tooltip.value.customer | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</td>
+     </tr>
+     <tr class="border-bottom" [ngClass]="{selected: _shopReportDataService._shopMode === 'Клиенты'}">
+       <td >LFL: </td>
+       <td class="text-right">{{tooltip.value.customer_prog | numFormat: 'toFixed2'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'ТО'}">
+       <td>Товарооборот: </td>
+       <td class="text-right">{{tooltip.value.summa | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</td>
+     </tr>
+     <tr class="border-bottom" [ngClass]="{selected: _shopReportDataService._shopMode === 'ТО'}">
+       <td >LFL: </td>
+       <td class="text-right">{{tooltip.value.summa_prog | numFormat: 'toFixed2'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'Артикул'}">
+       <td>Артикулы: </td>
+       <td class="text-right">{{tooltip.value.quantity | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</td>
+     </tr>
+     <tr class="border-bottom" [ngClass]="{selected: _shopReportDataService._shopMode === 'Артикул'}">
+       <td>LFL: </td>
+       <td class="text-right">{{tooltip.value.quantity_prog | numFormat: 'toFixed2'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'Маржа'}">
+       <td>Маржа: </td>
+       <td class="text-right">{{tooltip.value.margin | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'Маржа'}">
+       <td>LFL: </td>
+       <td class="text-right">{{tooltip.value.margin_prog | numFormat: 'toFixed2'}}</td>
+     </tr>
+   </table>
+ </div>
+  <div [ngStyle]="{left: tooltip.posLeft, top: tooltip.posTop, opacity: tooltip.opacity, display: tooltip.display}"
+      class="ngtooltip tooltip" *ngIf="_shopReportDataService._dateSelector === 'month'">
+   <table>
+     <tr>
+       <td colspan="1" class="text-center">{{tooltip.value.name || tooltip.value.segmentName}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'Проникновение'}">
+       <td>Проникновение: </td>
+       <td class="text-right">{{tooltip.value.customer_part | numFormat: 'toFixed2'}}</td>
+     </tr>
+     <tr class="border-bottom" [ngClass]="{selected: _shopReportDataService._shopMode === 'Проникновение'}">
+       <td >LFL: </td>
+       <td class="text-right">{{tooltip.value.customer_part_prog | numFormat: 'toFixed2'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'Клиенты'}">
+       <td>Клиенты: </td>
+       <td class="text-right">{{tooltip.value.customer | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'Клиенты'}">
+       <td>Факт/План: </td>
+       <td class="text-right">{{tooltip.value.customer_plan | numFormat: 'toFixed1'}}</td>
+     </tr>
+     <tr class="border-bottom" [ngClass]="{selected: _shopReportDataService._shopMode === 'Клиенты'}">
+       <td >LFL: </td>
+       <td class="text-right">{{tooltip.value.customer_prog | numFormat: 'toFixed2'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'ТО'}">
+       <td>Товарооборот: </td>
+       <td class="text-right">{{tooltip.value.summa | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'ТО'}">
+       <td>План: </td>
+       <td class="text-right">{{(tooltip.value.summa / tooltip.value.summa_plan * 100) | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'ТО'}">
+       <td>Факт/План: </td>
+       <td class="text-right">{{tooltip.value.summa_plan | numFormat: 'toFixed1'}}</td>
+     </tr>
+     <tr class="border-bottom" [ngClass]="{selected: _shopReportDataService._shopMode === 'ТО'}">
+       <td >LFL: </td>
+       <td class="text-right">{{tooltip.value.summa_prog | numFormat: 'toFixed2'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'Артикул'}">
+       <td>Артикулы: </td>
+       <td class="text-right">{{tooltip.value.quantity | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'Артикул'}">
+       <td>Факт/План: </td>
+       <td class="text-right">{{tooltip.value.quantity_plan | numFormat: 'toFixed1'}}</td>
+     </tr>
+     <tr class="border-bottom" [ngClass]="{selected: _shopReportDataService._shopMode === 'Артикул'}">
+       <td>LFL: </td>
+       <td class="text-right">{{tooltip.value.quantity_prog | numFormat: 'toFixed2'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'Маржа'}">
+       <td>Маржа: </td>
+       <td class="text-right">{{tooltip.value.margin | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</td>
+     </tr>
+     <tr [ngClass]="{selected: _shopReportDataService._shopMode === 'Маржа'}">
+       <td>LFL: </td>
+       <td class="text-right">{{tooltip.value.margin_prog | numFormat: 'toFixed2'}}</td>
+     </tr>
+   </table>
+ </div>
+
+
+</div>
+

@@ -1,0 +1,115 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container" ng-if="!load">
+    <div class="segment-head" *ngIf="_storageCapacityService.selectedCategory">
+         {{_storageCapacityService.selectedCategory.waresName}}
+         <!--{{ _storageCapacityService.selectedSegment.waresName}}-->
+    </div>
+    <div class="navbar-inner" >
+        <div class="container">
+            <ul class="nav nav-pills pull-left">
+                <li>
+                    <button class="btn btn-default material-but text_main" (click)="selectOnly('deff')">
+                        <span matTooltip="ДЕФИЦИТ">
+                            <i class="material-icons">keyboard_arrow_down</i>
+                        </span>
+                    </button>
+                </li>
+                <li>
+                    <button id = 'sum' class="btn btn-default material-but text_main" (click)="selectOnly('all')">
+                        <span matTooltip="ВСЕ">
+                            <i class="material-icons">functions</i>
+                        </span>
+                    </button>
+                </li>
+                <li>
+                    <button class="btn btn-default material-but text_main" (click)="selectOnly('prof')">
+                        <span matTooltip="ПРОФИЦИД">
+                            <i class="material-icons">keyboard_arrow_up</i>
+                        </span>
+                    </button>
+                </li>
+            </ul>
+            <ul class="nav pull-right">
+                <li>
+                    <button class="btn right-floating btn-block btn-default material-but text_main" (click)="goBack()">
+                        <i class="material-icons">&#xE5C4;</i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="shop-rep-table">
+        <table class="table-hover table-striped">
+            <thead class="table-params-yest" >
+                <tr>
+                    <th>
+                        <span>Наименование</span>
+                    </th>
+                    <th>
+                        <span matTooltip="ПЛАН, в том числе сезонный ассортимент">П
+                          <span class="green-color">/ в т.ч. С.А.</span>
+                        </span>
+                    </th>
+                    <th>
+                        <span matTooltip="АКТИВНО, в том числе сезонный ассортимент">А
+                          <span class="green-color">/ в т.ч. С.А.</span>
+                        </span>
+                    </th>
+                    <th>
+                        <span>Остаток</span><span matTooltip="ОСТАТОК, в том числе неактивный" class="warning">/в т.ч. Н</span>
+                    </th>
+                    <th>
+                        <span matTooltip="% ЗАПОЛНЕНИЯ: ОСТАТОК АКТИВНЫХ / ПЛАН">%</span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody class="table-params-yest">
+                <tr>
+                    <td style="text-align: right; padding-right: 10px">Итого:</td>
+                    <td>{{ summary?.plan }}</td>
+                    <td>{{ summary?.active }}</td>
+                    <td>
+                        {{ summary?.balance }}/<span class="warning">{{ summary?.nBalance }}</span>
+                    </td>
+                    <td>{{ summary?.percent | percentFilling }}</td>
+                </tr>
+                <tr *ngFor="let x of _segmentInfo"  (click)="goToThridComponent(x)" [ngClass]="{'danger-background': (x.balance / x.plan >= 0.1) || (x.plan / x.balance >= 0.1)}">
+                    <ng-container *ngIf="x.badBalance">
+                        <td style="text-align: left">
+                            {{ x.normalWaresName }}
+                        </td>
+                        <td>
+                            {{ x.plan }}<span class="green-color" *ngIf="x.planSeason">/{{ x.planSeason }}</span>
+                        </td>
+                        <td>
+                            {{ x.active }}<span class="green-color" *ngIf="x.activeSeason">/{{ x.activeSeason }}</span>
+                        </td>
+                        <td>
+                          {{ x.balance }}<span class="warning" *ngIf="x.Nbalance">/{{ x.Nbalance }}</span>
+                        </td>
+                        <td>
+                            {{ ( (x.balance - x.Nbalance) / x.plan) * 100 | percentFilling }}
+                        </td>
+                    </ng-container>
+                    <ng-container *ngIf="!x.badBalance">
+                        <td style="color: red;">
+                            {{ x.normalWaresName }}
+                        </td>
+                        <td style="color: red;">
+                            {{ x.plan }}
+                        </td>
+                        <td style=" color: red;">
+                            {{ x.active }}
+                        </td>
+                        <td>
+                            {{ x.balance }}
+                        </td>
+                        <td>
+                            {{ (x.balance / x.plan) * 100 | percentFilling }}
+                        </td>
+                    </ng-container>
+                </tr>
+            </tbody>
+        </table>
+     </div>
+</div>

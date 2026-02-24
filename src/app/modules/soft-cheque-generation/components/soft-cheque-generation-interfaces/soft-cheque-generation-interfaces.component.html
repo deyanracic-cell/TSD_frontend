@@ -1,0 +1,29 @@
+<div class="container">
+  <div class="margin-top-10 text-center">
+    <h1><small>Интерфейсы создания чеков</small></h1>
+  </div>
+
+  <mat-expansion-panel class="custom-mat-background-grey">
+    <mat-expansion-panel-header>
+      <mat-panel-title>Создать интерфейс</mat-panel-title>
+    </mat-expansion-panel-header>
+    <mat-form-field appearance="outline">
+      <mat-label>Название</mat-label>
+      <input matInput [formControl]="formControl">
+      <mat-error *ngIf="formControl.hasError('required')">
+        Укажите наименование
+      </mat-error>
+    </mat-form-field>
+    <div class="text-center">
+      <button mat-raised-button color="accent" [disabled]="!formControl.valid" (click)="createInterface()">Создать</button>
+    </div>
+  </mat-expansion-panel>
+
+  <div class="margin-top-10">
+    <app-soft-cheque-generation-interfaces-list
+      [interfaces]="interfaces$ | async"
+      (deleteInterface)="deleteInterface($event)"
+      (editInterface)="editInterface($event)"
+      (pickInterface)="pickInterface($event)"></app-soft-cheque-generation-interfaces-list>
+  </div>
+</div>

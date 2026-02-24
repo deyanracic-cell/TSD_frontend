@@ -1,0 +1,51 @@
+<div *ngIf="_showWindow" class="modal fade show in" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h4 class="modal-title">{{ _headerText }}</h4>
+      </div>
+
+      <div class="row justify-content-sm-center" style="margin-left: 45px; margin-right: 33px">
+        <div class="col-sm-3 center-block">
+          <h5 class="text-center">День</h5>
+          <button class="btn center-block col-background" type="button"  >
+            <span class="glyphicon glyphicon-chevron-up" style="color:white" (click)="plusDay()"></span>
+          </button>
+          <input type="text" class="form-control text-center" maxlength="2" placeholder='{{day}}' [(ngModel)]="day">
+          <button class="btn center-block col-background" >
+            <span class="glyphicon glyphicon-chevron-down" style="color:white" (click)="minusDay()"></span>
+          </button>
+        </div>
+
+        <div class="col-sm-3 center-block">
+          <h5 class="text-center">Месяц</h5>
+          <button class="btn center-block col-background" type="button"  >
+            <span class="glyphicon glyphicon-chevron-up" style="color:white" (click)="plusMonth()"></span>
+          </button>
+          <input type="text" class="form-control text-center" maxlength="2" placeholder='{{month}}' [(ngModel)]="month">
+          <button class="btn center-block col-background" >
+            <span class="glyphicon glyphicon-chevron-down" style="color:white" (click)="minusMonth()"></span>
+          </button>
+        </div>
+
+        <div class="col-sm-3 center-block">
+          <h5 class="text-center">Год</h5>
+          <button class="btn center-block col-background" type="button"  >
+            <span class="glyphicon glyphicon-chevron-up" style="color:white" (click)="plusYear()"></span>
+          </button>
+          <input type="text" class="form-control text-center" maxlength="4" placeholder='{{year}}' [(ngModel)]="year">
+          <button class="btn center-block col-background" >
+            <span class="glyphicon glyphicon-chevron-down" style="color:white" (click)="minusYear()"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-primary" type="button" (click)="ok()">Подтверждение</button>
+        <button class="btn btn-warning" type="button" (click)="cancel()">Отмена</button>
+      </div>
+
+    </div>
+  </div>
+</div>

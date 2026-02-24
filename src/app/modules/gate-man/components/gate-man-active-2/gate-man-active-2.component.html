@@ -1,0 +1,29 @@
+<!-- <div class="row" *ngFor="let item of localService.suppliers" style="padding: 10px 5px"> -->
+<div class="padding-main max-height"  (swiperight)="swipe($event.type)">
+<div>
+  <table class="table-hover table-striped table-width" *ngIf="localService.suppliersQueue.length > 0; else elseBlock">
+    <thead>
+    <tr class="border-bottom">
+      <th class="text-center border-right padding-colomns">#</th>
+      <th class="text-center border-right padding-colomns">Поставщик</th>
+      <th class="text-center padding-colomns">Ворота</th>
+    </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let item of localService.suppliersQueue">
+        <tr class="text-center">
+          <td class="border-right padding-inside">{{ item['QUEUE_NUM'] }}</td>
+          <td class="border-right text-left padding-inside">{{ item['OBJNAME'] }}</td>
+          <td class="padding-inside">{{ item['gateName'] }}</td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+</div>
+  <ng-template #elseBlock>
+    <div class="alert alert-warning">
+      Отсутствуют поставщики в обработке
+    </div>
+  </ng-template>
+
+</div>

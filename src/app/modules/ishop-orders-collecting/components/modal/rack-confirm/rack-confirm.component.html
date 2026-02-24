@@ -1,0 +1,16 @@
+<div style="max-height: 80vh">
+  <h2 mat-dialog-title>Подтвердите действие</h2>
+
+  <ul class="list-group">
+    <ng-container *ngFor="let ware of data">
+      <li class="list-group-item list-group-item-danger" *ngIf="ware.ware.status === 0">Товар <b>"{{ware.ware.name}}"</b> отсутствует на стелаже <b>{{ware.rack_code}}</b></li>
+      <li class="list-group-item list-group-item-warning" *ngIf="ware.ware.status === 2">Товара <b>"{{ware.ware.name}}"</b> больше нет на стелаже <b>{{ware.rack_code}}</b></li>
+    </ng-container>
+  </ul>
+
+  <mat-dialog-actions class="text-center">
+    <button mat-raised-button mat-dialog-close>Отмена</button>
+    <button mat-raised-button [mat-dialog-close]="true">Ок</button>
+  </mat-dialog-actions>
+
+</div>

@@ -1,0 +1,6 @@
+.button-block{
+  margin-top: 10px;
+  display: flex;
+  flex-direction: row;
+  height: 80%;
+}

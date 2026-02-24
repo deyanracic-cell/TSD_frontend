@@ -1,0 +1,198 @@
+<app-calc-common (changeOn)="handleCalcInput($event)" (cancelOn)="handleCalcCancel()"></app-calc-common>
+
+<div class="container" style="margin: 20px auto" *ngIf="arrWares">
+
+  <div class="flex max-width justify-between">
+    <div>
+      <button mat-raised-button color="accent" (click)="end()">Завершить</button>
+      <!--<button mat-raised-button color="accent" *ngIf="cartWares > 0">Выложить товары</button>-->
+    </div>
+    <button mat-raised-button color="primary" (click)="setNulls()">Обновить</button>
+    <button mat-raised-button *ngIf="taskStatus === 'PERFORMED'" class="custom-mat-background-yellow" (click)="setTaskStatus('SUSPENDED')">Приостановить</button>
+    <button mat-raised-button *ngIf="taskStatus === 'SUSPENDED'" class="custom-mat-background-accent" (click)="setTaskStatus('PERFORMED', true)">Возобновить</button>
+  </div>
+
+  <div style="margin: 10px auto" class="text-right">
+    <mat-form-field>
+      <mat-select placeholder="Режим" [(ngModel)]="mode">
+        <ng-container *ngFor="let mode of modes">
+          <mat-option [value]="mode.value">
+            <i [class]="mode.icon" aria-hidden="true"></i>
+            {{mode.viewValue}}
+          </mat-option>
+        </ng-container>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+
+  <mat-toolbar color="primary" *ngIf="scannedSite || scannedPallet || scannedWare">
+    <mat-toolbar-row *ngIf="scannedSite">
+      <span class="text-overflow">МП: {{scannedSite['data']['sitename']}}</span>
+      <span style="flex: 1 1 auto"></span>
+      <button mat-icon-button (click)="nullify('scannedSite')"><mat-icon>clear</mat-icon></button>
+    </mat-toolbar-row>
+    <mat-toolbar-row *ngIf="scannedPallet">
+      <span class="text-overflow">Паллет: {{scannedPallet['data']['barcode']}}</span>
+      <span style="flex: 1 1 auto"></span>
+      <button mat-icon-button (click)="nullify('scannedPallet')"><mat-icon>clear</mat-icon></button>
+    </mat-toolbar-row>
+    <mat-toolbar-row *ngIf="scannedWare">
+      <span class="text-overflow">Товар: {{scannedWare['data']['name']}}</span>
+      <span style="flex: 1 1 auto"></span>
+      <button mat-icon-button (click)="nullify('scannedWare')"><mat-icon>clear</mat-icon></button>
+    </mat-toolbar-row>
+    <mat-toolbar-row *ngIf="calcAmount && scannedWare">
+      <span class="text-overflow">Количество: {{calcAmount}} {{scannedWare['data']['unit']['name']}}</span>
+      <span style="flex: 1 1 auto"></span>
+    </mat-toolbar-row>
+  </mat-toolbar>
+
+  <!--<div *ngIf="arrWares">
+    <table class="cells table table-bordered">
+      <thead>
+      <tr>
+        &lt;!&ndash;<th rowspan="2"></th>&ndash;&gt;
+        <th rowspan="2"><mat-icon color="primary">shopping_cart</mat-icon></th>
+        <th colspan="4">Наименование</th>
+      </tr>
+      <tr>
+        <th>Код товара</th>
+        <th>На паллете</th>
+        <th>Пополнить/Пополнено</th>
+        <th>Дата</th>
+      </thead>
+    </table>
+    <mat-expansion-panel *ngFor="let site of arrWares">
+      <mat-expansion-panel-header>
+        <mat-panel-title>{{site['sale']['position'] || 'Не определено'}}</mat-panel-title>
+        <mat-panel-description>{{site['sale']['positionBarcode'] || ''}} {{site['wares'] | reduce:0:'restCart'}} / {{site['wares'] | reduce:0:'rest'}} / {{site['wares'] | reduce:0:'replenish'}}</mat-panel-description>
+      </mat-expansion-panel-header>
+      <ng-container>
+        <table class="cells table table-bordered table-border-white" *ngIf="site['wares'].length > 0">
+          <tbody>
+          <ng-container *ngFor="let ware of site['wares']">
+            <tr [ngClass]="{
+              'custom-mat-background-primary': ware['quantity'] > 0,
+              'custom-mat-background-accent': ware['rest'] <= ware['replenish'] && ware['quantity'] > 0,
+              'custom-mat-background-yellow': ware['replenish'] > 0 && (ware['rest'] > ware['replenish'] || ware['rest'] === 0)
+            }">
+              <td rowspan="2">{{ware['restCart'] || 0}}</td>
+              <td colspan="4">{{ware['name']}}</td>
+            </tr>
+            <tr [ngClass]="{
+              'custom-mat-background-primary': ware['quantity'] > 0,
+              'custom-mat-background-accent': ware['rest'] <= ware['replenish'] && ware['quantity'] > 0,
+              'custom-mat-background-yellow': ware['replenish'] > 0 && (ware['rest'] > ware['replenish'] || ware['rest'] === 0)
+            }">
+              <td>{{ware['code']}}</td>
+              <td>{{ware['restPallet']}}</td>
+              <td>{{ware['rest']}} / {{!ware['cart'] ? ware['replenish'] : '0'}} {{ware['unit']['name'] || 'кг'}}</td>
+              <td>{{ware['dates'][0]['data'] | date:'dd.MM.yyyy'}}</td>
+            </tr>
+          </ng-container>
+          </tbody>
+        </table>
+      </ng-container>
+    </mat-expansion-panel>
+  </div>-->
+
+  <div *ngIf="arrWares">
+    <table class="cells table table-bordered">
+      <thead>
+      <tr>
+        <!--<th rowspan="2"></th>-->
+        <th rowspan="2"><mat-icon color="primary">shopping_cart</mat-icon></th>
+        <th colspan="4"><span style="color: yellow">Код товара</span> - Наименование</th>
+      </tr>
+      <tr>
+        <th>На паллете</th>
+        <th class="custom-mat-background-orange">Взять</th>
+        <th>Поп-нил</th>
+        <th>Дата</th>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="text-center" colspan="5">Задания</td>
+        </tr>
+        <ng-container *ngFor="let site of arrWares">
+          <ng-container *ngIf="site['rest'] > 0">
+            <tr class="custom-mat-background-grey">
+              <td colspan="5" class="text-center">{{site['sale']['position'] || 'Не определено'}} ({{site['sale']['positionBarcode'] || ''}})</td>
+            </tr>
+            <ng-container *ngFor="let ware of site['wares']">
+              <ng-container *ngIf="ware['quantity'] > 0 && !ware['action']">
+                <tr [ngClass]="trClasses(ware)" (click)="openWareActions(ware)">
+                  <td rowspan="2">{{ware['restCart'] || 0}}</td>
+                  <td colspan="4"><span style="color: yellow">{{ware['code']}}</span> - {{ware['name']}}</td>
+                </tr>
+                <tr [ngClass]="trClasses(ware)">
+                  <td (click)="openWareActions(ware)">{{ware['restPallet']}}</td>
+                  <td (click)="openWareActions(ware)" [ngClass]="{'custom-mat-background-orange': ware['rest'] > 0}">{{ware['rest']}} {{ware['unit']['name'] || 'кг'}}</td>
+                  <td (click)="openWareActions(ware)">{{!ware['cart'] ? ware['replenish'] : '0'}} {{ware['unit']['name'] || 'кг'}}</td>
+                  <td>
+                    {{ware['dates'][0]['data'] | date:'dd.MM.yyyy'}}
+                    <button mat-icon-button [matMenuTriggerFor]="menu" *ngIf="ware['dates'].length > 1">
+                      <mat-icon>add</mat-icon>
+                    </button>
+                  </td>
+                </tr>
+                <mat-menu #menu>
+                  <mat-list *ngIf="ware['dates'].length > 1">
+                    <mat-list-item *ngFor="let date of ware['dates']">{{date['data'] | date:'dd.MM.yyyy'}}</mat-list-item>
+                  </mat-list>
+                </mat-menu>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+
+        <tr>
+          <td colspan="5" class="text-center custom-mat-background-grey">Остальные товары</td>
+        </tr>
+        <ng-container *ngFor="let site of arrWares">
+          <ng-container *ngIf="site['rest'] === 0 || site['empty'] > 0">
+            <tr class="custom-mat-background-grey">
+              <td colspan="5" class="text-center">{{site['sale']['position'] || 'Не определено'}} ({{site['sale']['positionBarcode'] || ''}})</td>
+            </tr>
+            <ng-container *ngFor="let ware of site['wares']">
+              <ng-container *ngIf="ware['quantity'] === 0  || ware['action']">
+                <tr [ngClass]="trClasses(ware, 'other')">
+                  <td rowspan="2">{{ware['restCart'] || 0}}</td>
+                  <td colspan="4">
+                    <div class="flex">
+                      <span><span style="color: yellow">{{ware['code']}}</span> - {{ware['name']}}</span>
+                      <span style="flex: 1 1 auto"></span>
+                      <span>
+                        <button mat-icon-button *ngIf="ware['action'] === 'FULLSHELF'" (click)="handleMessage('Полка полная', 'info')"><mat-icon>grid_off</mat-icon></button>
+                        <button mat-icon-button  *ngIf="ware['action'] === 'EMPTYPALLET'" (click)="handleMessage('Нет товара', 'info')"><mat-icon>sentiment_very_dissatisfied</mat-icon></button>
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+                <tr [ngClass]="trClasses(ware, 'other')">
+                  <td>{{ware['restPallet']}}</td>
+                  <td [ngClass]="{'custom-mat-background-orange': ware['rest'] > 0}">{{ware['rest']}} {{ware['unit']['name'] || 'кг'}}</td>
+                  <td>{{!ware['cart'] ? ware['replenish'] : '0'}} {{ware['unit']['name'] || 'кг'}}</td>
+                  <td>
+                    {{ware['dates'][0]['data'] | date:'dd.MM.yyyy'}}
+                    <button mat-icon-button [matMenuTriggerFor]="menu" *ngIf="ware['dates'].length > 1">
+                      <mat-icon>add</mat-icon>
+                    </button>
+                  </td>
+                </tr>
+                <mat-menu #menu>
+                  <mat-list *ngIf="ware['dates'].length > 1">
+                    <mat-list-item *ngFor="let date of ware['dates']">{{date['data'] | date:'dd.MM.yyyy'}} : {{date['rest']}} / {{date['restPallet']}}</mat-list-item>
+                  </mat-list>
+                </mat-menu>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+
+</div>

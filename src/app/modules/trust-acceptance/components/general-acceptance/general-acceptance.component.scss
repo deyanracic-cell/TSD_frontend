@@ -1,0 +1,77 @@
+$border-thin: 1px solid #9E9E9E;
+.fixed-button {
+  //display: block;
+  position: fixed;
+  bottom: 5%;
+}
+.value {
+    text-align: center;
+    border-bottom: $border-thin;
+    padding: 5px 0;
+}
+.label{
+  opacity: 0.8;
+}
+.counters {
+  height: 100px;
+  width: 100%;
+  margin-top: 50px;
+  .btn-group {
+    margin: auto;
+    height: 100%;
+    width: 100%;
+    .btn {
+      height: 100%;
+      width: calc(100%/3);
+      padding: 0;
+      position: relative;
+      display: flex;
+      font-size: 20px;
+    }
+  }
+}
+.btn {
+  span {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    font-size: 12px;
+  }
+  div {
+    margin: auto;
+  }
+}
+.find {
+  margin-top: 15px;
+}
+//.confirm {
+//  @extend .fixed-button;
+//  right: 5%;
+//}
+//.add {
+//  @extend  .fixed-button;
+//}
+//.delete {
+//  @extend .fixed-button;
+//  left: 5%;
+//}
+.bottom-buts {
+  position: absolute;
+  bottom: 5%;
+  display: flex;
+  left: 0;
+  width: 100%;
+  button {
+    margin: auto;
+  }
+}
+.material-icons {
+  color: white;
+  display: table-cell;
+  vertical-align: middle;
+  text-align: center;
+}
+.container {
+  height: calc(100vh - 134px);
+  position: relative;
+}

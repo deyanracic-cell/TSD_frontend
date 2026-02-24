@@ -1,0 +1,54 @@
+<div class="max-height flex flex-column" *ngIf="calculator">
+  <app-modal-calculator-title [title]="data['code'] + ' ' + data['name']"></app-modal-calculator-title>
+  <div>
+    <div class="grid" style="grid-template-columns: 3fr 1fr; grid-gap: 5px" *ngIf="!boxWeight">
+      <ng-container *ngFor="let field of ['boxValue', 'value']">
+        <div (click)="switchMode(field)">
+          <app-modal-calculator-input
+            [appearance]="field === mode ? 'outline' : 'fill'"
+            [calculatorInput]="calculator[field]"></app-modal-calculator-input>
+        </div>
+        <div style="justify-self: center">
+          <ng-container *ngIf="field === 'boxValue'">
+            * {{calculator.ratio}} {{data['unit'] ? data['unit']['name'] : ''}}
+          </ng-container>
+          <ng-container *ngIf="field === 'value'">
+            <mat-slide-toggle [(ngModel)]="boxWeight"></mat-slide-toggle>
+          </ng-container>
+        </div>
+      </ng-container>
+    </div>
+    <ng-container *ngIf="boxWeight">
+      <div class="grid" style="grid-template-columns: repeat(2, 1fr); grid-gap: 5px">
+        <div *ngFor="let field of ['value', 'tareWeight']" (click)="switchMode(field)">
+          <app-modal-calculator-input
+            [appearance]="field === mode ? 'outline' : 'fill'"
+            [calculatorInput]="calculator[field]"></app-modal-calculator-input>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="grid" style="grid-template-columns: 3fr 3fr 2fr; grid-gap: 5px">
+          <div *ngFor="let field of ['tareQuantity', 'gross']" (click)="switchMode(field)">
+            <app-modal-calculator-input
+              [appearance]="field === mode ? 'outline' : 'fill'"
+              [calculatorInput]="calculator[field]"></app-modal-calculator-input>
+          </div>
+          <div style="justify-self: center">
+            <mat-slide-toggle [(ngModel)]="boxWeight"></mat-slide-toggle>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+
+  <div style="flex-basis: 100%">
+    <app-modal-calculator-keyboard
+      (calcInputValue)="calcInputValue($event)"
+      (calculateValue)="calculateInput()"
+      (clearInputValue)="clearInput()"
+      [float]="false"></app-modal-calculator-keyboard>
+  </div>
+  <div>
+    <app-modal-calculator-actions (closeCalculator)="closeCalculator()" [disabled]="!calculator.value.formControl.valid"></app-modal-calculator-actions>
+  </div>
+</div>

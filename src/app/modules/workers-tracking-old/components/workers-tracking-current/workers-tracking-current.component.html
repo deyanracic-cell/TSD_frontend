@@ -1,0 +1,61 @@
+<current-modal (changeOn)="changeOn($event)"></current-modal>
+
+<div class="container text-center">
+    <div class="alert alert-danger" role="alert" *ngIf="_errorMsg">
+          {{ _errorMsg }}
+    </div>
+    <div class="container text-center" *ngIf="_flagLoading" >
+       <b *ngIf="_maxcnt>0"> {{ _arrIndex + 1 }} / {{ _maxcnt }}  </b>
+      <preloader [maxcnt] = "_maxcnt"></preloader>
+    </div>
+
+
+    <ng-container *ngIf="!_flagLoading">
+      <div class="container">
+              <ul id="tabs" class="nav nav-pills" style="float: left" data-tabs="tabs">
+              <li>
+                <a href="#/employeesold/plan" data-toggle="tab">
+                  <!--<i class="material-icons">event</i>-->
+                   <span class="glyphicon glyphicon-time"></span>
+                </a>
+              </li>
+              <li>
+                <a href="#/employeesold/table" data-toggle="tab">
+                  <span class="glyphicon glyphicon-calendar"></span>
+                  <!--<i class="material-icons">check_circle</i>-->
+                </a>
+              </li>
+              <li class="active">
+                <a href="#/employeesold/current" data-toggle="tab">
+                    <span class="glyphicon glyphicon-map-marker"></span>
+                    <!--<i class="material-icons">location_searching</i>-->
+                </a>
+              </li>
+          </ul>
+        <button (click)="calculate()" class="btn btn-success btn-md" style="position: relative; float: right" >
+            <b>{{ _d }}</b>
+          </button>
+      </div>
+       <button class="btn btn-success btn-sm" (click)="openDirectionsList()" style="width:100%; text-align:center; background-color: inherit;">
+            <b>{{ _directionsService.streamName }}</b>
+      </button>
+
+
+      <div class="container-fluid"
+           style="height:100%; width: 100%; margin-top: -40px;">
+          <app-nvd3 [options]="options" [data]="data"></app-nvd3>
+      </div>
+
+      <div id = "table">
+          <table class="table table-bordered table-condensed wares"
+                 style="width: 100%; margin-bottom: 6px;">
+              <tr (click)="openModalWindow(x)" *ngFor="let x of _resTable">
+                  <td style="text-align: left" matTooltip="{{ x.fullName }}">{{ x.name }}</td>
+                  <td *ngIf="x.TDT">{{ x.TDT }}</td>
+                  <td>{{ x.timeStart }}</td>
+                  <td>{{ x.timeEnd }}</td>
+              </tr>
+          </table>
+      </div>
+    </ng-container>
+</div>

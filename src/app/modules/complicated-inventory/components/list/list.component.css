@@ -1,0 +1,16 @@
+.button_fixed {
+  bottom: 3%;
+  left: 7%;
+  position: fixed;
+}
+.delete {
+  color: #e74c3c;
+}
+.compound {
+  background: rgba(243, 156, 18, 0.5) !important;
+}
+.finish-task-only {
+  margin-top: 50%;
+  height: 4em;
+  font-size: 20px;
+}

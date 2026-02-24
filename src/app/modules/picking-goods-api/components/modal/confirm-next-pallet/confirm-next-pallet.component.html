@@ -1,0 +1,35 @@
+<div *ngIf="_showWindow" class="modal fade show in" id="myModal" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">{{ header }}</div>
+
+      <div class="modal-body text-center">
+        <p>Отобрано позиции меньше, чем отмечено в заказе и в данном маршруте отборки.</p>
+        <p>Вы уверены, что позиции</p>
+          <ul>
+            <ng-container *ngFor="let ware of wares">
+              <li *ngIf="!ware.done">
+                {{ ware.name }} <span *ngIf="messages[ware.action] && !wares.done; else problemElseBlock">{{ messages[ware.action] }}</span>
+                <ng-template #problemElseBlock>{{ messages['unknown'] }}</ng-template>
+              </li>
+            </ng-container>
+          </ul>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-primary"
+                color="accent"
+                (click)="confirm()">
+          {{ txtBtn1 }}
+        </button>
+        <button class="btn btn-primary"
+                color="primary"
+                (click)="close()">
+          {{ txtBtn2 }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

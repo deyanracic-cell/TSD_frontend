@@ -1,0 +1,320 @@
+.card_segment {
+    min-height: 84px;
+    background-color: #16161a;
+    padding: 0px 7px 0px 12px;
+    margin-bottom: 7px;
+}
+
+.assort_segment {
+    min-height: 60px;
+    background-color: #16161a;
+    padding: 0px 7px 0px 12px;
+    margin-bottom: 7px;
+}
+
+.head button {
+    margin-top: 13px;
+}
+
+/*.head p.card-title {
+    margin-top: 30px;
+}*/
+
+.head p.card-ext {
+    margin-top: 28px;
+    margin-right: 7px;
+}
+
+.card-title {
+    margin: 0px;
+}
+
+.card-ext {
+    background-color: #5cb85c;
+    text-align: center;
+    padding:  2px 7px;
+}
+
+.card-ext-gray {
+    background-color: #202125;
+    text-align: center;
+    padding:  2px 7px;
+}
+
+p.card-ext-gray {
+    font-size: 16px;
+    color: white;
+    font-weight: bold;
+    border-radius: 4px;
+    width: 65px;
+    margin-bottom: 0px;
+}
+
+.cover {
+    background-color: #202125;
+    margin-left: 0px;
+    margin-right: 0px;
+    margin-top: 0px;
+}
+
+p.card-ext {
+    font-size: 16px;
+    color: black;
+    font-weight: bold;
+    border-radius: 4px;
+    width: 65px;
+    margin-bottom: 0px;
+}
+
+.head {
+    height: 84px;
+    background-color: #1C1C1C;
+}
+
+
+.title {
+    font-size: 24px;
+    color: #5cb85c;
+}
+
+.card_el {
+    margin-top: 23px;
+    padding-left: 3px;
+    padding-right: 3px;
+}
+
+.sub_menu {
+    height: 65px;
+    background-color: #202125;
+}
+
+.sub_menu div {
+    text-align: center;
+    padding: 0px;
+}
+
+.sub_menu button {
+   height: 45px;
+   width: 100%;
+   text-align: center;
+   background-color: #222222;
+   border-color: transparent;
+   outline: 0px !important;
+}
+
+.sub_menu button:visited {
+    outline: 0px;
+    border-color: transparent;
+}
+
+.sub_menu button:active,
+.sub_menu button:hover,
+.sub_menu button:focus {
+   border-bottom: solid 1px #5cb85c
+}
+
+.menu_btn {
+    height: 45px;
+    background-color:  #222222;
+    text-align: center;
+    border-right: 2px solid #1C1C1C;
+    outline: 0px !important;
+}
+
+.menu_btn button:visited {
+    outline: 0px;
+    border-color: transparent;
+}
+
+.menu_btn button:active,
+.menu_btn button:hover,
+.menu_btn button:focus {
+   background-color: #5cb85c
+}
+
+.thrid1 {
+    height: 28px;
+    /*width: 67px;*/
+    /*background-image: url('../../../images/raiting-green/1g.png');*/
+    background-position-x: 50%;
+    background-repeat: no-repeat;
+}
+.thrid2 {
+    height: 28px;
+    /*width: 67px;*/
+    /*background-image: url('../../../images/raiting-green/2g.png');*/
+    background-repeat: no-repeat;
+    background-position-x: 50%;
+}
+.thrid3 {
+    height: 28px;
+    /*width: 67px;*/
+    /*background-image: url('../../../images/raiting-green/3g.png');*/
+    background-repeat: no-repeat;
+    background-position-x: 50%;
+}
+
+.thrid1-gray {
+    height: 28px;
+    /*width: 67px;*/
+    /*background-image: url('../../../images/raiting_white/1w.png');*/
+    background-repeat: no-repeat;
+    background-position-x: 50%;
+}
+.thrid2-gray {
+    height: 28px;
+    /*width: 67px;*/
+    /*background-image: url('../../../images/raiting_white/2w.png');*/
+    background-repeat: no-repeat;
+    background-position-x: 50%;
+}
+.thrid3-gray {
+    height: 28px;
+    width: 67px;
+    /*background-image: url('../../../images/raiting_white/3w.png');*/
+    background-repeat: no-repeat;
+    background-position-x: 50%;
+}
+
+#up {
+    width: 100%;
+    height: 100%;
+    /*background: url('../../../images/off/up_off.png') no-repeat center;*/
+    border-color: transparent;
+}
+
+#up:hover {
+    /*background: url('../../../images/on/up_on.png') no-repeat center;*/
+    background-color: #5cb85c;
+}
+
+#down {
+    width: 100%;
+    height: 100%;
+    /*background: url('../../../images/off/down_off.png') no-repeat center;*/
+    border-color: transparent;
+}
+
+#down:hover {
+    /*background: url('../../../images/on/down_on.png') no-repeat center;*/
+    background-color: #5cb85c;
+}
+
+#down:focus {
+    /*background: url('../../../images/on/down_on.png') no-repeat center;*/
+    background-color: #5cb85c;
+}
+
+#sum {
+    width: 100%;
+    height: 100%;
+    /*background: url('../../../images/off/sum_off.png') no-repeat center;*/
+    border-color: transparent;
+}
+
+#sum:hover {
+    /*background: url('../../../images/on/sum_on.png') no-repeat center;*/
+    background-color: #5cb85c;
+}
+
+#back {
+    /*background: url('../../../images/BACK.png') no-repeat center;*/
+    width: 23px;
+    height: 50px;
+    border-color: transparent;
+    top: 50%;
+}
+
+.menu-btn-lg {
+    height: 47px;
+    width: 100%;
+    /*background: url('../../../images/forward.png') no-repeat;*/
+    background-position-x: 95%;
+    background-position-y: 50%;
+    background-color:  #5cb85c;
+    text-align: center;
+    outline: 0px !important;
+    border-color: transparent;
+    border-radius: 25px;
+    margin: 10px 0px;
+    font-size: 14px;
+    color: black;
+    font-weight: 600;
+}
+
+.sub_card_segment {
+    height: 40px;
+    background-color: #16161a;
+    padding: 0px 7px 0px 0px;
+    border-top: solid 1px #222222;
+    border-left: solid 4px #5cb85c;
+    margin-top: -7px;
+    padding-top: 7px;
+}
+
+span {
+    color: #5cb85c;
+    font-size: 16px;
+}
+
+ .green {
+     text-align: center;
+    height: 30px;
+    width: 120px;
+    padding: 5px;
+    color: #5cb85c;
+    border: solid 1px #5cb85c;
+    border-radius: 4px;
+    background-color: transparent;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+.sub_menu_green {
+        text-align: center;
+        width: 67px;
+}
+
+.assort {
+  padding-left: 2px;
+  display: table;
+  width: 100%;
+  margin: 30px 0px;
+}
+
+.assort-plan {
+  display: table-cell;
+  text-align: center;
+  padding: 10px;
+  border: solid 1px #5cb85c;
+}
+
+.assort-plan p {
+  padding-top: 8px;
+}
+
+.thrid_el {
+  display: table-cell;
+  text-align: center;
+
+}
+
+.left {
+    background-color: yellowgreen;
+    color: black;
+    border-right: dotted 2px #000;
+    height: 50px;
+    padding-top: 16px;
+}
+
+.right {
+    background-color: yellowgreen;
+    color: black;
+    height: 50px;
+    padding-top: 16px;
+}
+
+.red {
+    color: red;
+}
+

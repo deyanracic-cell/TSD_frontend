@@ -1,0 +1,85 @@
+$border-thin: 1px solid #9E9E9E;
+.general-button {
+  position: fixed;
+  bottom: 3%;
+  width: 60px;
+  height: 45px;
+  z-index: 99999;
+  border-radius: 5px;
+  box-shadow: 0 3px 1px -2px rgba(0,0,0,.2), 0 2px 2px 0 rgba(0,0,0,.14), 0 1px 5px 0 rgba(0,0,0,.12);
+  transform: translate3d(0,0,0);
+  transition: background .4s cubic-bezier(.25,.8,.25,1),box-shadow 280ms cubic-bezier(.4,0,.2,1);
+}
+.contractors {
+  padding: 10px 16px;
+  position: relative;
+  .buttons {
+    width: 100%;
+    text-align: center;
+    margin-top: 0.5em;
+  }
+  .btn-group-vertical {
+    width: 100%;
+    max-width: 360px;
+
+    button {
+      margin-bottom: 0.3em;
+      border-radius: 3px;
+    }
+    button:last-child {
+      margin-bottom: 0;
+    }
+    .name {
+      width: 70%;
+      float: left;
+      text-align: left;
+      overflow: hidden;
+    }
+    .float-right {
+      width: 25%;
+      float: right;
+      text-align: right;
+    }
+    .code {
+      float: left;
+    }
+  }
+  .btn-group-vertical {
+    .btn {
+      width: 100%;
+    }
+  }
+  .header {
+    border-bottom: $border-thin;
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: 500;
+    font-family: 'Helvetica', 'Helvetica Neue', 'Roboto', 'Arial';
+  }
+  .search {
+    position: relative;
+    margin-top: 5%;
+  .input-params {
+      width: 100%;
+      padding: 10px 15px 10px 35px;
+      border-radius: 4px;
+    }
+  .search-icon {
+    position: absolute;
+    top: 9px;
+    left: 6px;
+    color: #999999;
+  }
+}
+  .material-icons {
+    color: white;
+  }
+  .confirm-button {
+    @extend .general-button;
+    right: 10%;
+  }
+  .return-button {
+    @extend .general-button;
+    left: 10%;
+  }
+}

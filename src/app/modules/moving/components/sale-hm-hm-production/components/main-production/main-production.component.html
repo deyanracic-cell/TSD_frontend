@@ -1,0 +1,14 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container">
+  <div class="mt-2">
+    <i class="fas fa-arrow-alt-left text-primary"
+       style="font-size: 34px"
+       (click)="back()">
+    </i>
+  </div>
+  <h2 class="text-center">Отсканируйте ШК товара для определения документа ВЗ</h2>
+  <div class="col">
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+  </div>
+</div>

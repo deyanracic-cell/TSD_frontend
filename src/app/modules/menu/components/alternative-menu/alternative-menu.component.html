@@ -1,0 +1,8 @@
+<div class="container-fluid" (swiperight)="swipe($event)">
+    <div *ngFor="let item of menuService.menuList"
+         class="col-md-4 col-xs-4 text-center height-130"
+         (click)="openMenuItem(item.typecode, item.name)">
+      <i class="material-icons md-48">{{ item.typecode | materialIcon: 'icon' }}</i>
+      <p>{{ item.typecode | materialIcon: 'title' }}</p>
+    </div>
+</div>

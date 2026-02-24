@@ -1,0 +1,15 @@
+<!-- Если это FontAwesome иконка -->
+<i *ngIf="isIcon()"
+   [class]="icon + ' text-primary'"
+   [style.font-size.px]="size"
+   (click)="goBack()"
+   style="cursor: pointer;"></i>
+
+<!-- Если это обычный текст -->
+<span *ngIf="!isIcon()"
+      [class]="color"
+      [style.font-size.px]="size"
+      (click)="goBack()"
+      style="cursor: pointer;">
+  {{ icon }}
+</span>

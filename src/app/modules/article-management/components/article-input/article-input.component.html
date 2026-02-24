@@ -1,0 +1,34 @@
+<!--<div class="input" *ngIf="route.component['name'] === 'ArticleListComponent'">-->
+  <!--<input [(ngModel)]= "_art_man_data.barcode" class="input-field"-->
+                <!--placeholder="{{placeholder}}" #searchBox id="input-field" name="input-field" (keypress)="clickEnter($event)">-->
+  <!--<span class="material-icons clear-ic" (click)="emitterLaunch('clear')">clear</span>-->
+  <!--<span class="material-icons photo-ic" (click)="emitterLaunch('startCamera')">camera</span>-->
+  <!--<span class="material-icons search" (click)="emitterLaunch('entered')">search</span>-->
+<!--</div>-->
+<!--<div class="input" *ngIf="route.component['name'] === 'ManageArticleComponent'">-->
+  <!--<input [(ngModel)]= "_art_man_data._artcode" class="input-field"-->
+                <!--placeholder="{{placeholder}}" #searchBox id="input-field" name="input-field" (keypress)="clickEnter($event)">-->
+  <!--<span class="material-icons clear-ic" (click)="emitterLaunch('clear')">clear</span>-->
+  <!--<span class="material-icons photo-ic" (click)="emitterLaunch('startCamera')">camera</span>-->
+  <!--<span class="material-icons search" (click)="emitterLaunch('entered')">search</span>-->
+<!--</div>-->
+ <div class="materialInput" *ngIf="route.component['name'] === 'ArticleListComponent'">
+      <mat-form-field class="materialInputContainer">
+        <input  matInput placeholder="{{placeholder}}" [(ngModel)]="_art_man_data.barcode" (keypress)="clickEnter($event)">
+        <div class="btnMaterialInput">
+          <span class="material-icons" (click)="emitterLaunch('clear')">clear</span>
+          <span class="material-icons" (click)="emitterLaunch('startCamera')">camera</span>
+          <span class="material-icons" (click)="emitterLaunch('entered')">search</span>
+        </div>
+      </mat-form-field>
+ </div>
+<div class="materialInput" *ngIf="route.component['name'] === 'ManageArticleComponent'">
+      <mat-form-field class="materialInputContainer">
+        <input  matInput placeholder="{{placeholder}}" [(ngModel)]="_art_man_data._artcode" (keypress)="clickEnter($event)">
+        <div class="btnMaterialInput">
+          <span class="material-icons" (click)="emitterLaunch('clear')">clear</span>
+          <span class="material-icons" (click)="emitterLaunch('startCamera')">camera</span>
+          <span class="material-icons" (click)="emitterLaunch('entered')">search</span>
+        </div>
+      </mat-form-field>
+ </div>

@@ -1,0 +1,16 @@
+<app-calc-common (changeOn)="handleCalcInput($event)" (cancelOn)="handleCalcCancel()"></app-calc-common>
+
+
+<find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+
+<app-replenishment-item
+  [calcAmount]="calcAmount"
+  [scannedPallet]="scannedPallet"
+  [scannedSite]="scannedSite"
+  [scannedWare]="scannedWare"
+  (nullify)="setNulls($event)"></app-replenishment-item>
+
+<app-replenishment-table
+  [arrWares]="wares"
+  [openWareActions]="openWareActions.bind(this)"
+  [handleMessage]="handleMessage.bind(this)"></app-replenishment-table>

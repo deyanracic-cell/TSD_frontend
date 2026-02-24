@@ -1,0 +1,73 @@
+.warningText {
+  color: red
+}
+
+.ware-image {
+  width: 200px;
+  height: 150px;
+  object-fit: fill;  /* обрезка лишнего, сохранение пропорций и заполняем контейнер */
+  margin: 0 auto;
+  display: block;  /* Убирает лишнее пространство снизу */
+}
+
+.container-row {
+  display: flex;
+  flex-wrap: nowrap; /* всё в одну строку */
+  gap: 16px;          /* расстояние между картинками */
+  align-items: center;
+}
+
+.scroll-button {
+  width: 30px;
+  height: 100px;
+  background-color: #007f5e;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  user-select: none;
+}
+
+.scroll-button.left {
+  margin-right: 8px;
+}
+
+.scroll-button.right {
+  margin-left: 8px;
+}
+
+.scroll-container {
+  display: flex;
+  overflow-x: hidden;
+  gap: 16px;
+  flex-grow: 1;
+  scroll-behavior: smooth;
+}
+
+.scroll-button:disabled,
+.scroll-button.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.tara-image-wrapper {
+  width: 100px;
+  height: 100px;
+  flex: 0 0 auto; /* Чтобы не растягивался */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.tara-fixed-image {
+  max-width: 100px;
+  max-height: 100px;
+  object-fit: fill;  /* обрезка лишнего, сохранение пропорций и заполняем контейнер */
+  cursor: pointer;
+  display: block;
+}
+
+.selectedImage {
+  border: 3px solid red;
+}

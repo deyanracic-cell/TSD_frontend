@@ -1,0 +1,16 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container text-center">
+
+  <h1 class="text-center">
+    <small>{{ header }}</small>
+    <br>
+  </h1>
+
+  <button class="btn btn-primary" *ngIf="showRenew" (click)="getActiveTask()">Запустить повторно</button>
+
+  <ng-container *ngIf="showFind">
+    <find [onScan]="onScan.bind(this)" (changeOn)="handleInput($event)"></find>
+  </ng-container>
+
+</div>

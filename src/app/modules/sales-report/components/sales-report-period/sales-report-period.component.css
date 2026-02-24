@@ -1,0 +1,171 @@
+.text-center {
+  text-align: center; }
+
+.table {
+  border: none; }
+
+.sales-report-concrete-info {
+  font-size: 0.85em;
+  width: 100%;
+  padding: 0 5px; }
+
+.table-width {
+  text-align: center;
+  padding: 5px;
+  width: 100%; }
+
+.first-colomn-width {
+  min-width: 25%;
+  max-width: 30%;
+  padding: 3px; }
+
+.container {
+  min-width: 300px;
+  width: 100%;
+  padding: 5px;
+  position: relative; }
+  .container .menu_sale_rep {
+    padding: 2px 5px 5px 4px; }
+
+.border-right {
+  border-right: 1px solid #999999; }
+
+.padding-text {
+  padding: 5px; }
+
+.btn-primary {
+  background-color: #00bc8c;
+  border-color: #00bc8c; }
+
+.button:focus {
+  background-color: #00bc8c; }
+
+.table {
+  background-color: #9c27b0; }
+
+.margin-table {
+  margin: 5px;
+  margin-top: 10px; }
+
+.border-bottom {
+  border-bottom: 1px solid #999999; }
+
+.border-top {
+  border-top: 1px solid #999999; }
+
+.left-floating {
+  float: left; }
+
+.colorRed {
+  color: red; }
+
+.colorGreen {
+  color: #4CAF50; }
+
+.max-height {
+  height: 100vh; }
+
+.max-width {
+  width: 100vw; }
+
+.text_main {
+  font-size: calc( (20vw - 10vw)/(1280 - 480) * (24 - 16) + 16px);
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  /*text-shadow: -1px -1px 1px red;*/ }
+
+.material-but {
+  padding: 7px 10px 4px 10px; }
+
+.material-but-word {
+  padding: 5px 12.5px 4px 12.5px; }
+
+.text-main-word {
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-size: 22.5px; }
+
+.ruble-img, .prcnt-img {
+  content: '';
+  background-size: cover;
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  width: 18px;
+  height: 18px; }
+
+table {
+  font-size: 14px; }
+  table tbody td {
+    padding: 2px;
+    position: relative; }
+
+tr th span {
+  font-size: 14px;
+  vertical-align: middle; }
+
+.ruble-img {
+  background-image: url("../../../../images/ruble-currency-sign.svg"); }
+
+.img-padding {
+  padding: 10px 13px 7px 13px; }
+
+.prcnt-img {
+  background-image: url("../../../../images/percentage-discount.svg"); }
+
+.shadow-icon {
+  text-shadow: 1px 1px 1px #424242; }
+
+.underlinedval {
+  text-decoration: underline;
+  font-weight: bold;
+  text-shadow: 1px 1px 1px #999999; }
+
+.border-thin {
+  border-top: 3px solid #999999; }
+
+.penetration .icons {
+  position: absolute;
+  top: 15%;
+  left: 0;
+  font-size: 17px;
+  color: #999999; }
+.penetration .penetr-val {
+  margin: 2px;
+  font-size: 16px;
+  font-weight: 600; }
+
+thead .border_bot_thin {
+  border-bottom: 3px solid #999999; }
+thead tr:first-child {
+  border-top: 0; }
+thead tr th {
+  border-right: 1px solid #999999; }
+thead tr th:last-child {
+  border-left: 1px solid #999999;
+  border-right: none; }
+thead .sum-by-segm {
+  border-bottom: 1px dotted #999999; }
+  thead .sum-by-segm th {
+    text-align: center; }
+thead .sum-by-shop {
+  border-bottom: 3px solid #999999; }
+  thead .sum-by-shop th {
+    text-align: center; }
+
+tfoot .border-dashed {
+  border-top: 1px dotted #999999; }
+
+.material-icons {
+  color: white; }
+
+.navigation-comp {
+  padding: 2px 5px 0 4px; }
+
+button {
+  border: 1px solid transparent;
+  border-radius: 4px; }
+
+.table-header {
+  text-align: center;
+  margin: 4% 2%; }
+
+/*# sourceMappingURL=sales-report-period.component.css.map */

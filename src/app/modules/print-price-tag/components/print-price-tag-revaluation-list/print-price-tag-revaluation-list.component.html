@@ -1,0 +1,153 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container py-2">
+  <div class="row mb-3">
+    <div class="col-5">
+      <button class="w-100"
+              mat-raised-button
+              color="primary"
+              (click)="back()">
+        <i class="fas fa-long-arrow-alt-left" style="font-size: 30px"></i>
+      </button>
+    </div>
+    <div class="col-7">
+      <button class="w-100"
+              mat-raised-button
+              color="primary"
+              (click)="openDirectionFilterModal()"
+              [disabled]="!!store.getSelectedSegments().length || !!store.getSelectedSites().length">
+        Направление
+      </button>
+      <div class="text-truncate">
+        <span *ngFor="let direction of store.getSelectedDirections(); let last = last">
+          {{direction.directionName}}
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <div class="col-6">
+      <button class="w-100"
+              mat-raised-button
+              color="primary"
+              (click)="openSegmentFilterModal()"
+              [disabled]="!!store.getSelectedSites().length">
+        Сегмент
+      </button>
+      <div class="text-truncate">
+        <span *ngFor="let segment of store.getSelectedSegments(); let last = last">
+          {{segment.segmentName | sliceStr:0:3}}<span *ngIf="!last">,</span>
+        </span>
+      </div>
+    </div>
+    <div class="col-6">
+      <button class="w-100"
+              mat-raised-button
+              color="primary" (click)="openSiteFilterModal()">
+        Место
+      </button>
+      <ng-container *ngIf="store.getSelectedSites().length">
+        <div class="text-truncate">
+          <span *ngFor="let site of store.getSelectedSites(); let last = last">
+            {{site.siteName}}<span *ngIf="!last">,</span>
+          </span>
+        </div>
+      </ng-container>
+    </div>
+    <div class="col-10" *ngIf="disabledCheckBox()">
+      <mat-form-field>
+        <mat-label>Вариант печати</mat-label>
+        <mat-select [(ngModel)]="store.reprintType" name="reprintType">
+          <mat-option *ngFor="let reprintType of reprintTypes" [value]="reprintType">
+            {{getPrintTypeTitle(reprintType)}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+  </div>
+  <div class="row justify-content-end mb-3">
+    <div class="col-6">
+      <button mat-raised-button
+              class="w-100 bg-warning-custom"
+              [disabled]="selection.selected.length !== 1"
+              (click)="openTemplateModal()">
+        Формат
+      </button>
+    </div>
+
+    <div class="col-6">
+      <button mat-raised-button
+              class="w-100 bg-success-custom"
+              [disabled]="!!!selection.selected.length"
+              (click)="print()">
+        Печать
+      </button>
+    </div>
+    <div *ngIf="store.futuretasks" class="col-12">
+      <button class="w-100 date-filter"
+              mat-raised-button
+              color="primary"
+              (click)="openDateFilterModal()">
+        Дата
+      </button>
+    </div>
+
+    <!-- <div class="d-flex flex-column" [className]="!store.futuretasks ? 'col-12' : 'col-6'">
+      <mat-form-field>
+        <mat-select [(ngModel)]="store.WaresFilters.filterByPrinted"
+                    >
+          <mat-option *ngFor="let filter of filterByPrinted"
+                      [value]="filter.en">
+            {{filter.ru}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div> -->
+  </div>
+
+
+  <div class="d-flex flex-column p-0">
+    <mat-card class="table-row d-flex p-2">
+      <div class="col-2 p-2">
+        <mat-checkbox (change)="$event ? masterToggle() : null"
+                      [checked]="selection.hasValue() && isAllSelected()"
+                      [indeterminate]="selection.hasValue() && !isAllSelected()"
+                      [disabled]="disabledCheckBox()">
+        </mat-checkbox>
+      </div>
+      <div class="col-6 p-2" style="font-size: 20px">Задание</div>
+      <div class="col-2 p-2">
+        <i class="fas fa-tag font"></i>
+      </div>
+      <div class="col-2 p-2">
+        <i class="fas fa-print"></i>
+      </div>
+    </mat-card>
+
+    <ng-container *ngIf="actions && selection">
+      <mat-card class="table-row d-flex p-2" style="border-radius: 0"
+
+                *ngFor="let action of actions; let last = last"
+                [ngClass]="last ? 'mt-2' : 'border-top'">
+        <div class="col-2 p-2" >
+          <mat-checkbox (click)="$event.stopPropagation()"
+                        (change)="$event ? selection.toggle(action) : null"
+                        [checked]="selection.isSelected(action)"
+                        [disabled]="disabledCheckBox()">
+          </mat-checkbox>
+        </div>
+        <div class="col-6 p-2"
+             (click)="revaluationWares(action)">
+          {{action.name}}
+        </div>
+        <div class="col-2 p-2">
+          {{action.quantity}}
+        </div>
+        <div class="col-2 p-2">
+          {{action.printed}}
+        </div>
+      </mat-card>
+    </ng-container>
+  </div>
+</div>

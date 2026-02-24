@@ -1,0 +1,12 @@
+<div class="trademark-menu">
+  <ng-container *ngFor="let but of menuBtns">
+    <button mat-raised-button *ngIf="but['icon'] !== 'ruble' && but['icon'] !== 'percent'" (click)="changeMode(but['mode'])"
+            [ngClass]="{'active-btn': but['mode'] === _trademarkData.mode, 'default-btn': but['mode'] !== _trademarkData.mode}">
+      <span class="material-icons">{{but['icon']}}</span>
+    </button>
+    <button mat-raised-button  *ngIf="but['icon'] === 'ruble' || but['icon'] === 'percent'" (click)="changeMode(but['mode'])"
+            [ngClass]="{'active-btn': but['mode'] === _trademarkData.mode, 'default-btn': but['mode'] !== _trademarkData.mode}">
+      <span [ngClass]="{'ruble-icon': but['icon'] === 'ruble', 'percent-icon': but['icon'] === 'percent'}" class="material-icons"></span>
+    </button>
+  </ng-container>
+</div>

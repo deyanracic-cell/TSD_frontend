@@ -1,0 +1,34 @@
+
+<div>
+    <ul id="tabs" class="nav nav-pills">
+          <li class="left-floating">
+            <div *ngIf="dateSelector === 'today'">
+              <button  class="btn-block text_main btn-success" (click)="setDateToday()">{{_curTime}}</button>
+            </div>
+             <div *ngIf="dateSelector !== 'today'">
+               <button class="btn-block text_main btn-default" (click)="setDateToday()">Сегодня</button>
+             </div>
+          </li>
+          <li class="left-floating">
+            <div >
+              <button *ngIf="dateSelector === 'yesterday'" class="btn-block text_main btn-success" (click)="setDateYesterday()">Вчера</button>
+            </div>
+            <div >
+              <button *ngIf="dateSelector !== 'yesterday'" class="btn-block text_main btn-default" (click)="setDateYesterday()">Вчера</button>
+            </div>
+          </li>
+          <li class="left-floating">
+            <div>
+              <button *ngIf="dateSelector === 'month'" class="btn-block text_main btn-success" (click)="setDateMonth()">Месяц</button>
+            </div>
+            <div>
+              <button *ngIf="dateSelector !== 'month'" class="btn-block text_main btn-default" (click)="setDateMonth()">Месяц</button>
+            </div>
+          </li>
+           <!--<li class="right-floating">-->
+            <!--<div>-->
+              <!--<button class="btn btn-block text_main btn-success" (click)="changedDateComp(_saleReportDataService.ddLfl)">{{_saleReportDataService.ddLfl}}</button>-->
+            <!--</div>-->
+          <!--</li>-->
+    </ul>
+</div>

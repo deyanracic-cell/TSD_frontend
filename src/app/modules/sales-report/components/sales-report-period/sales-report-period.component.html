@@ -1,0 +1,349 @@
+
+<!--<link href="https://fonts.googleapis.com/icon?family=Material+Icons"-->
+      <!--rel="stylesheet">-->
+<app-request-block-screen></app-request-block-screen>
+
+<div *ngIf="load === false" class="container max-height " (swipeleft)="swipe(idx, $event.type)" (swiperight)="swipe(idx, $event.type)"
+     (swipeup)="swipe(idx, $event.type)" (swipedown)="swipe(idx, $event.type)">
+<div class="container">
+  <div class="navigation-comp">
+    <!--<sales-report-nav (event)="handleEvent($event)"></sales-report-nav>-->
+    <sales-report-nav></sales-report-nav>
+  </div>
+
+  <div class="menu_sale_rep">
+      <ul class="nav nav-pills">
+        <li class="left-floating">
+          <div *ngIf="_saleReportDataService.mod=='Проникновение'">
+            <button class="btn-block btn-success material-but text_main" (click)="modeIsChanged('Проникновение')" >
+               <span class="shadow-icon material-icons">input</span>
+            </button>
+          </div>
+          <div *ngIf="_saleReportDataService.mod!=='Проникновение'">
+            <button class="btn-block btn-default material-but text_main" (click)="modeIsChanged('Проникновение')" >
+              <span class="shadow-icon material-icons">input</span>
+            </button>
+          </div>
+        </li>
+         <li class="left-floating">
+          <div *ngIf="_saleReportDataService.mod=='Клиенты'">
+            <button class="btn-block btn-success material-but text_main" (click)="modeIsChanged('Клиенты')" >
+               <span class="shadow-icon material-icons">group</span>
+            </button>
+          </div>
+          <div *ngIf="_saleReportDataService.mod!=='Клиенты'">
+            <button class="btn-block btn-default material-but text_main" (click)="modeIsChanged('Клиенты')" >
+              <span class="shadow-icon material-icons">group</span>
+            </button>
+          </div>
+        </li>
+        <li class="left-floating">
+          <div *ngIf="_saleReportDataService.mod=='ТО'">
+            <button class="btn-block btn-success img-padding text_main" (click)="modeIsChanged('ТО')" >
+              <span class="svg-shadow ruble-img" ></span>
+            </button>
+          </div>
+          <div *ngIf="_saleReportDataService.mod!=='ТО'">
+            <button class="btn-block btn-default img-padding text_main" (click)="modeIsChanged('ТО')" >
+              <span class="svg-shadow ruble-img"></span>
+            </button>
+          </div>
+        </li>
+        <li class="left-floating">
+          <div *ngIf="_saleReportDataService.mod=='Артикулы'">
+            <button class="btn-block btn-success material-but text_main" (click)="modeIsChanged('Артикулы')" >
+               <span class="shadow-icon material-icons">shop</span>
+            </button>
+          </div>
+          <div *ngIf="_saleReportDataService.mod!=='Артикулы'">
+            <button class="btn-block btn-default material-but text_main" (click)="modeIsChanged('Артикулы')" >
+              <span class="shadow-icon material-icons">shop</span>
+            </button>
+          </div>
+        </li>
+        <li class="left-floating">
+          <div *ngIf="_saleReportDataService.mod==='Маржа'">
+            <button class="btn-block btn-success img-padding text_main" (click)="modeIsChanged('Маржа')" >
+                <span class="svg-shadow prcnt-img"></span>
+            </button>
+          </div>
+          <div *ngIf="_saleReportDataService.mod!=='Маржа'">
+            <button class="btn-block btn-default img-padding text_main" (click)="modeIsChanged('Маржа')" >
+               <span class="svg-shadow prcnt-img"></span>
+            </button>
+          </div>
+        </li>
+        <li class="left-floating">
+          <div *ngIf="_saleReportDataService.mod==='Трудозатраты'">
+            <button class="btn-block btn-success material-but text_main" (click)="switchToLabor()" >
+                <span class="shadow-icon material-icons">build</span>
+            </button>
+          </div>
+          <div *ngIf="_saleReportDataService.mod!=='Трудозатраты'">
+            <button class="btn-block btn-default material-but text_main" (click)="switchToLabor()" >
+               <span class="shadow-icon material-icons">build</span>
+            </button>
+          </div>
+        </li>
+      </ul>
+    </div>
+</div>
+
+  <div class="table-header" (click)="chooseMainstream()" *ngIf="_saleReportDataService.mod !== 'Трудозатраты'">
+    <span>{{_saleReportDataService.chosenMainstream['streamName']}}</span>
+  </div>
+  <!--<div class="sales-report-concrete-info" *ngIf="dateSelector == 'month' && _saleReportDataService.mod == 'Проникновение'">-->
+    <!--<span>* Прог = % Прон 20{{currentYear}} - % Прон 20{{previouseYear}}</span>-->
+  <!--</div>-->
+
+  <div *ngIf="dateSelector !== 'today'" class="margin-table"  >
+      <table *ngIf="_saleReportDataService.mod !== 'Трудозатраты'" class="table-hover table-striped table-width">
+        <thead>
+        <!--Итого над таблицей для вкладки День-->
+          <!--<tr *ngIf="(_saleReportDataService.mod === 'ТО' || _saleReportDataService.mod === 'Артикулы') && dateSelector==='yesterday'" class='sum-by-segm'>-->
+            <!--<th>&#8721;</th>-->
+            <!--<th *ngIf="_saleReportDataService.mod === 'ТО'">{{_summa | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>-->
+            <!--<th *ngIf="_saleReportDataService.mod === 'ТО'"-->
+                <!--[ngClass]="{'colorRed': _summaTOPrc <= -3, 'colorGreen': _summaTOPrc >= 10}">{{_summaTOPrc | numFormat: 'toFixed2'}}</th>-->
+             <!--<th *ngIf="_saleReportDataService.mod === 'Артикулы'">{{_summaArtic | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>-->
+            <!--<th *ngIf="_saleReportDataService.mod === 'Артикулы'"-->
+                <!--[ngClass]="{'colorRed': _summaArticPrc <= -3, 'colorGreen': _summaArticPrc >= 10}">{{_summaArticPrc | numFormat: 'toFixed2'}}</th>-->
+          <!--</tr>-->
+          <!--<tr *ngIf="(_saleReportDataService.mod === 'ТО' || _saleReportDataService.mod === 'Артикулы') && dateSelector==='yesterday'" class="sum-by-shop">-->
+            <!--<th>C{{_saleReportDataService.shopName}}</th>-->
+            <!--<th *ngIf="_saleReportDataService.mod === 'ТО'">{{totData['summa'] | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>-->
+            <!--<th  *ngIf="_saleReportDataService.mod === 'ТО'" [ngClass]="{'colorRed': _summaTOPrc <= -3, 'colorGreen': _summaTOPrc >= 10}">-->
+              <!--{{ totData['sumToBfrPrc'] | numFormat: 'toFixed2'}}</th>-->
+            <!--<th *ngIf="_saleReportDataService.mod === 'Артикулы'">{{totData['quantity'] | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>-->
+            <!--<th *ngIf="_saleReportDataService.mod === 'Артикулы'" [ngClass]="{'colorRed': _summaTOPrc <= -3, 'colorGreen': _summaTOPrc >= 10}">-->
+              <!--{{ this.totData['sumArtBfrPrc'] | numFormat: 'toFixed2'}}</th>-->
+          <!--</tr>-->
+
+          <!--Итого над таблицей по вкладке Месяц-->
+          <tr *ngIf="(_saleReportDataService.mod === 'ТО' || _saleReportDataService.mod === 'Артикулы')" class='sum-by-segm'>
+            <th>&#8721;</th>
+            <th *ngIf="_saleReportDataService.mod === 'ТО'">{{_summa | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>
+            <th *ngIf="_saleReportDataService.mod === 'ТО'">{{sumPlan | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>
+            <th *ngIf="_saleReportDataService.mod === 'ТО'">{{_summaTOFct - 100 | numFormat: 'toFixed1' | numFormat: 'numSpace'}}</th>
+            <th *ngIf="_saleReportDataService.mod === 'ТО'"
+                [ngClass]="{'colorRed': _summaTOPrc <= -3, 'colorGreen': _summaTOPrc >= 10}">{{_summaTOPrc | numFormat: 'toFixed2'}}</th>
+             <th *ngIf="_saleReportDataService.mod === 'Артикулы'">{{_summaArtic | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>
+             <th *ngIf="_saleReportDataService.mod === 'Артикулы'">{{sumArt | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>
+             <th *ngIf="_saleReportDataService.mod === 'Артикулы'">{{_summaArticFct - 100 | numFormat: 'toFixed1' | numFormat: 'numSpace'}}</th>
+            <th *ngIf="_saleReportDataService.mod === 'Артикулы'"
+                [ngClass]="{'colorRed': _summaArticPrc <= -3, 'colorGreen': _summaArticPrc >= 10}">{{_summaArticPrc | numFormat: 'toFixed2'}}</th>
+          </tr>
+          <tr *ngIf="(_saleReportDataService.mod === 'ТО' || _saleReportDataService.mod === 'Артикулы')" class="sum-by-shop">
+            <th>C{{_saleReportDataService.shopName}}</th>
+            <th *ngIf="_saleReportDataService.mod === 'ТО'">{{totData['summa'] | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>
+            <th *ngIf="_saleReportDataService.mod === 'ТО'">{{totData['planSum'] | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>
+            <th *ngIf="_saleReportDataService.mod === 'ТО'">{{totData['summaPrcFct'] - 100 | numFormat: 'toFixed1' | numFormat: 'numSpace'}}</th>
+            <th  *ngIf="_saleReportDataService.mod === 'ТО'" [ngClass]="{'colorRed': _summaTOPrc <= -3, 'colorGreen': _summaTOPrc >= 10}">
+              {{ totData['sumToBfrPrc'] | numFormat: 'toFixed2'}}</th>
+            <th *ngIf="_saleReportDataService.mod === 'Артикулы'">{{totData['quantity'] | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>
+            <th *ngIf="_saleReportDataService.mod === 'Артикулы'">{{totData['planArt'] | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>
+            <th *ngIf="_saleReportDataService.mod === 'Артикулы'">{{totData['summaArtPrcFct'] - 100 | numFormat: 'toFixed1' | numFormat: 'numSpace'}}</th>
+            <th *ngIf="_saleReportDataService.mod === 'Артикулы'" [ngClass]="{'colorRed': _summaTOPrc <= -3, 'colorGreen': _summaTOPrc >= 10}">
+              {{ this.totData['sumArtBfrPrc'] | numFormat: 'toFixed2'}}</th>
+          </tr>
+          <!--Общий для всех хедер-->
+        <tr class="border-bottom border-bottom" [ngClass]="{'border_bot_thin': _saleReportDataService.mod === 'ТО' || _saleReportDataService.mod === 'Артикулы'}">
+          <th class=" first-colomn-width border-right text-center padding-text" (click)="sortByValues('segment')">Сег
+            <span *ngIf="sortTable=='first' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+            <span *ngIf="sortTable=='first' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+          <th class="border-right text-center padding-text" (click)="sortByValues(_saleReportDataService.mod)">{{_saleReportDataService.mod}}
+            <span *ngIf="sortTable=='second' && sortCounter == true" class="material-icons" >keyboard_arrow_down</span>
+            <span *ngIf="sortTable=='second' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+          <th *ngIf="(dateSelector == 'month')
+          || (dateSelector == 'yesterday' && _saleReportDataService.mod !== 'Проникновение')"
+              class="border-right text-center padding-text" (click)="sortByValues('Plan')">План
+            <span *ngIf="sortTable=='plan' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+            <span *ngIf="sortTable=='plan' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+          <th *ngIf="(dateSelector == 'month') || (dateSelector == 'yesterday' && _saleReportDataService.mod !== 'Проникновение')"
+              class="border-right text-center padding-text" (click)="sortByValues('Fact')">Ф/Пл
+            <span *ngIf="sortTable=='third' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+            <span *ngIf="sortTable=='third' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+          <!--<th *ngIf="_saleReportDataService.ddLfl === 'LFL'" class="text-center padding-text" (click)="sortByValues('DDLFL')">LFL %-->
+            <!--<span *ngIf="sortTable=='fourth' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>-->
+            <!--<span *ngIf="sortTable=='fourth' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>-->
+          <!--</th>-->
+          <th class="text-center padding-text" (click)="sortByValues('DDLFL')">
+            <span [matTooltip]="showProgressionTooltip()" matTooltipPosition="above">Прог</span>
+              <!--(mouseenter)="showProgressionTooltip($event)"-->
+              <!--(mouseout)="showProgressionTooltip($event, true)"-->
+            <span *ngIf="dateSelector == 'month' && _saleReportDataService.mod == 'Проникновение'">*</span>
+            <span *ngIf="sortTable=='fourth' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+            <span *ngIf="sortTable=='fourth' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+          </tr>
+        </thead>
+
+        <tbody *ngIf="_saleReportDataService.mod == 'Проникновение'" >
+          <tr class="text-center border-top penetration" *ngFor="let item of summaryData; let i = index" >
+            <td (click)="showTooltip($event, item['segmentname'])" class="border-right">{{item['segmentname'] | strformat: "getInt"}}</td>
+            <!--Penetration Fact -->
+            <td *ngIf="dateSelector=='yesterday'" class="border-right"
+                (click)="getSegmentRating(item['segment_code'])"><span class="penetr-val">{{item['customer_part'] | numFormat: "toFixed2"}}</span>
+              <span class="shadow-icon material-icons icons">arrow_forward</span></td>
+            <td *ngIf="dateSelector=='month'" class="border-right"
+                (click)="getSegmentDinamics(item['segment_code'])"><span class="penetr-val">{{item['customer_part'] | numFormat: "toFixed2"}}</span>
+              <span class="shadow-icon material-icons icons">arrow_forward</span></td>
+            <td *ngIf="dateSelector == 'month'" class="border-right">
+              <span *ngIf="item['customer_part_plan']!==null">{{(item['customer_part_plan'] || 0)  | numFormat: "toFixed2"}}</span></td>
+            <td *ngIf="dateSelector == 'month'" class="border-right">
+              <span *ngIf="item['customer_part_plan']!==null">{{(item['customer_part_plan_fact'] || 0) | numFormat: "toFixed2"}}</span></td>
+            <td class="">
+              <span [ngClass]="{'colorRed': item['penetration_this_previous_year'] <= -3, 'colorGreen': item['penetration_this_previous_year'] >= 10}">
+                <!--{{item['customer_part_prog'] | numFormat: "toFixed2"}}-->
+                {{item['penetration_this_previous_year'] | numFormat: "toFixed2"}}
+              </span>
+            </td>
+          </tr>
+          </tbody>
+
+          <tbody *ngIf="_saleReportDataService.mod == 'Клиенты'">
+          <tr class="text-center border-top" *ngFor="let item of summaryData; let i = index">
+            <td (click)="showTooltip($event, item['segmentname'] )" class="border-right">{{item['segmentname'] | strformat: "getInt"}}</td>
+            <!--Clients Fact-->
+            <td class="border-right">{{item['customer'] | numFormat: "toFixed0"}}</td>
+            <td class="border-right">{{item['customer'] / item['customer_plan'] * 100  | numFormat: "toFixed0"}}</td>
+            <td  *ngIf="dateSelector == 'month' || _saleReportDataService.mod === 'Клиенты'" class="border-right">
+              <span *ngIf="item['customer_plan']==null">-</span>
+              <span *ngIf="item['customer_plan']!==null">{{item['customer_plan'] - 100 | numFormat: "toFixed1"}}</span>
+            </td>
+            <td class="">
+              <span *ngIf="item['customer_prog'] <= -3" class="colorRed">{{item['customer_prog'] | numFormat: "toFixed2"}}</span>
+              <span *ngIf="item['customer_prog'] >= 10" class="colorGreen">{{item['customer_prog'] | numFormat: "toFixed2"}}</span>
+              <span *ngIf="item['customer_prog'] > -3 && item['customer_prog'] < 10">{{item['customer_prog'] | numFormat: "toFixed2"}}</span>
+            </td>
+          </tr>
+        </tbody>
+
+        <tbody *ngIf="_saleReportDataService.mod == 'ТО'">
+          <tr class="text-center border-top" *ngFor="let item of summaryData; let i = index">
+            <td (click)="showTooltip($event, item['segmentname'])" class="border-right">{{item['segmentname'] | strformat: "getInt"}}</td>
+            <td class="border-right">{{item['summa']| numFormat: "toFixed0" | numFormat: 'numSpace'}}</td>
+            <td class="border-right" *ngIf="dateSelector == 'month' || (dateSelector == 'yesterday' &&  _saleReportDataService.mod !== 'Проникновение')">
+              <span *ngIf="item['planSum']!==null">{{item['planSum'] | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</span>
+              <span *ngIf="item['planSum']==null">-</span>
+            </td>
+            <td *ngIf="dateSelector == 'month' || (dateSelector == 'yesterday' &&  _saleReportDataService.mod !== 'Проникновение')" class="border-right">
+              <span *ngIf="item['summa_plan']==null">-</span>
+              <span *ngIf="item['summa_plan']!==null">{{item['summa_plan'] - 100 | numFormat: "toFixed1"}}</span></td>
+            <td class="">
+              <span *ngIf="item['summa_prog'] <= -3" class="colorRed">{{item['summa_prog'] | numFormat: "toFixed2"}}</span>
+              <span *ngIf="item['summa_prog'] >= 10" class="colorGreen">{{item['summa_prog']| numFormat: "toFixed2"}}</span>
+              <span *ngIf="item['summa_prog'] > -3 && item['summa_prog'] < 10">{{item['summa_prog']| numFormat: "toFixed2"}}</span>
+            </td>
+          </tr>
+        </tbody>
+
+        <tbody *ngIf="_saleReportDataService.mod == 'Артикулы'">
+          <tr class="text-center border-top" *ngFor="let item of summaryData; let i = index">
+            <td (click)="showTooltip($event, item['segmentname'])" class="border-right">{{item['segmentname'] | strformat: "getInt"}}</td>
+            <td class="border-right">{{item['quantity'] | numFormat: "toFixed0" | numFormat: "numSpace"}}</td>
+            <td class="border-right" *ngIf="dateSelector == 'month' || (dateSelector == 'yesterday' &&  _saleReportDataService.mod !== 'Проникновение')">
+              {{item['planArt'] | numFormat: 'toFixed0' | numFormat: 'numSpace'}}
+            </td>
+            <td *ngIf="dateSelector == 'month' || (dateSelector == 'yesterday' &&  _saleReportDataService.mod !== 'Проникновение')" class="border-right">
+              <span *ngIf="item['quantity_plan']==null">-</span>
+              <span  *ngIf="item['quantity_plan']!==null">{{item['quantity_plan'] - 100| numFormat: "toFixed1"}}</span></td>
+            <td class="">
+              <span *ngIf="item['quantity_prog'] <= -3" class="colorRed">{{item['quantity_prog'] | numFormat: "toFixed2"}}</span>
+              <span *ngIf="item['quantity_prog'] >= 10" class="colorGreen">{{item['quantity_prog'] | numFormat: "toFixed2"}}</span>
+              <span *ngIf="item['quantity_prog'] > -3 && item['quantity_prog'] < 10">{{item['quantity_prog'] | numFormat: "toFixed2"}}</span>
+            </td>
+          </tr>
+        </tbody>
+
+        <tbody *ngIf="_saleReportDataService.mod == 'Маржа'">
+          <tr class="text-center border-top" *ngFor="let item of summaryData; let i = index">
+            <td (click)="showTooltip($event, item['segmentname'])" class="border-right">{{item['segmentname'] | strformat: "getInt"}}</td>
+            <td class="border-right">{{item['margin'] | numFormat: "toFixed2"}}</td>
+            <td class="border-right">{{item['gross_margin_plan'] | numFormat: "toFixed2"}}</td>
+            <td class="border-right">{{item['margin_plan_fact'] | numFormat: "toFixed2"}}</td>
+            <td class="">
+              <span *ngIf="item['margin_prog'] <= -3" class="colorRed">{{item['margin_prog'] | numFormat: "toFixed2"}}</span>
+              <span *ngIf="item['margin_prog'] >= 10" class="colorGreen">{{item['margin_prog'] | numFormat: "toFixed2"}}</span>
+              <span *ngIf="item['margin_prog'] > -3 && item['margin_prog'] < 10">{{item['margin_prog'] | numFormat: "toFixed2"}}</span>
+            </td>
+          </tr>
+        </tbody>
+
+        <!--<tfoot *ngIf="_saleReportDataService.mod == 'ТО'" class="table-width ">-->
+          <!--<tr class="border-thin">-->
+            <!--<th class="text-center border-right">Итого</th>-->
+            <!--<th class="text-center border-right">{{_summa | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>-->
+            <!--<th *ngIf="dateSelector == 'month'" class="text-center border-right">{{sumPlan | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>-->
+            <!--<th *ngIf="dateSelector == 'month'" class="text-center border-right">{{_summaTOFct | numFormat: 'toFixed1' | numFormat: 'numSpace'}}</th>-->
+            <!--<th class="text-center">-->
+              <!--<span *ngIf="_summaTOPrc <= -3" class="colorRed">{{_summaTOPrc | numFormat: 'toFixed2'}}</span>-->
+              <!--<span *ngIf="_summaTOPrc >= 10" class="colorGreen">{{_summaTOPrc | numFormat: 'toFixed2'}}</span>-->
+              <!--<span *ngIf="_summaTOPrc > -3 && _summaTOPrc < 10">{{_summaTOPrc | numFormat: 'toFixed2'}}</span>-->
+            <!--</th>-->
+          <!--</tr>-->
+          <!--<tr class="border-dashed">-->
+            <!--<th class="text-center border-right">С{{_saleReportDataService.shopName}}</th>-->
+            <!--<th class="text-center border-right">{{totData['summa'] | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>-->
+            <!--<th *ngIf="dateSelector == 'month'" class="text-center border-right">{{totData['planSum'] | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>-->
+            <!--<th *ngIf="dateSelector == 'month'" class="text-center border-right">{{totData['summaPrcFct'] | numFormat: 'toFixed1' | numFormat: 'numSpace'}}</th>-->
+             <!--<th class="text-center">-->
+              <!--<span *ngIf="totData['sumToBfrPrc'] <= -3" class="colorRed">{{ totData['sumToBfrPrc'] | numFormat: 'toFixed2'}}</span>-->
+              <!--<span *ngIf=" totData['sumToBfrPrc'] >= 10" class="colorGreen">{{ totData['sumToBfrPrc'] | numFormat: 'toFixed2'}}</span>-->
+              <!--<span *ngIf=" totData['sumToBfrPrc'] > -3 && _summaTOPrc < 10">{{ totData['sumToBfrPrc'] | numFormat: 'toFixed2'}}</span>-->
+            <!--</th>-->
+          <!--</tr>-->
+        <!--</tfoot>-->
+        <!--<tfoot *ngIf="_mode == 'Клиенты'" class="table-width ">-->
+          <!--<tr class="border-top">-->
+            <!--<th class="text-center border-right">{{ summaryData.length }}</th>-->
+            <!--<th class="text-center border-right">{{_summaClnts}}</th>-->
+            <!--<th *ngIf="dateSelector == 'month'" class="text-center border-right">{{_summaClntsFct}}</th>-->
+            <!--<th class="text-center">-->
+              <!--<span *ngIf="_summaClntsPrc <= -3" class="colorRed">{{_summaClntsPrc}}</span>-->
+              <!--<span *ngIf="_summaClntsPrc >= 10" class="colorGreen">{{_summaClntsPrc}}</span>-->
+              <!--<span *ngIf="_summaClntsPrc > -3 && _summaClntsPrc < 10">{{_summaClntsPrc}}</span>-->
+            <!--</th>-->
+          <!--</tr>-->
+        <!--</tfoot>-->
+        <!--<tfoot *ngIf="_saleReportDataService.mod == 'Артикулы'" class="table-width ">-->
+          <!--<tr class="border-thin">-->
+            <!--<th class="text-center border-right">Итого</th>-->
+            <!--<th class="text-center border-right">{{_summaArtic | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>-->
+            <!--<th *ngIf="dateSelector == 'month'" class="text-center border-right">{{sumArt | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>-->
+            <!--<th *ngIf="dateSelector == 'month'" class="text-center border-right">{{_summaArticFct | numFormat: 'toFixed1' | numFormat: 'numSpace'}}</th>-->
+            <!--<th class="text-center">-->
+              <!--<span *ngIf="_summaArticPrc <= -3" class="colorRed">{{_summaArticPrc | numFormat: 'toFixed2'}}</span>-->
+              <!--<span *ngIf="_summaArticPrc >= 10" class="colorGreen">{{_summaArticPrc | numFormat: 'toFixed2'}}</span>-->
+              <!--<span *ngIf="_summaArticPrc > -3 && _summaArticPrc < 10">{{_summaArticPrc | numFormat: 'toFixed2'}}</span>-->
+            <!--</th>-->
+          <!--</tr>-->
+          <!--<tr class="border-dashed">-->
+            <!--<th class="text-center border-right ">С{{_saleReportDataService.shopName}}</th>-->
+            <!--<th class="text-center border-right">{{totData['quantity'] | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>-->
+            <!--<th *ngIf="dateSelector == 'month'" class="text-center border-right">{{totData['planArt'] | numFormat: 'toFixed0' | numFormat: 'numSpace'}}</th>-->
+            <!--<th *ngIf="dateSelector == 'month'" class="text-center border-right">{{totData['summaArtPrcFct'] | numFormat: 'toFixed1' | numFormat: 'numSpace'}}</th>-->
+             <!--<th class="text-center">-->
+              <!--<span *ngIf=" this.totData['sumArtBfrPrc'] <= -3" class="colorRed">{{ this.totData['sumArtBfrPrc'] | numFormat: 'toFixed2'}}</span>-->
+              <!--<span *ngIf=" this.totData['sumArtBfrPrc'] >= 10" class="colorGreen">{{ this.totData['sumArtBfrPrc'] | numFormat: 'toFixed2'}}</span>-->
+              <!--<span *ngIf=" this.totData['sumArtBfrPrc'] > -3 && _summaTOPrc < 10">{{ this.totData['sumArtBfrPrc'] | numFormat: 'toFixed2'}}</span>-->
+            <!--</th>-->
+          <!--</tr>-->
+        <!--</tfoot>-->
+      </table>
+    <div *ngIf="_saleReportDataService.mod == 'Трудозатраты' && dateSelector == 'yesterday'">
+      <app-labor-rating></app-labor-rating>
+    </div>
+    <div *ngIf="_saleReportDataService.mod == 'Трудозатраты' && dateSelector == 'month'">
+      <app-labor-rating></app-labor-rating>
+    </div>
+  </div>
+
+  <!--<span [ngStyle]="{left: penetrationTooltip.leftPos, top: penetrationTooltip.topPos, opacity: penetrationTooltip.opacity}" class="ngtooltip">{{penetrationTooltip['text']}}</span>-->
+   <span [ngStyle]="{left: tooltip.posLeft, top: tooltip.posTop, opacity: tooltip.opacity}" class="ngtooltip">{{ tooltip.title }}</span>
+  <!--<p shared-tooltip [tooltipTitle]="tooltipTitle">Tooltip</p>-->
+</div>

@@ -1,0 +1,29 @@
+<button class="btn btn-primary" (click)="close()"><i class="fas fa-arrow-left"></i></button>
+
+<h4 class="text-center">Аналоги</h4>
+<div class="d-flex justify-content-center">
+  <table class="table-dark table-bordered table-condensed text-center small table-analog-list w-100">
+    <thead>
+      <tr>
+        <th class="text-center">Фото</th>
+        <th class="text-center">Код</th>
+        <th class="text-center">Наименование</th>
+        <th class="text-center">Цена</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <ng-container *ngFor="let item of analogs">
+        <tr>
+          <td><img src="{{ store.getImageUrl(item) }}" class="img-responsive img-rounded center-block" /></td>
+          <td>{{item.ware.code}}</td>
+          <td>{{item.ware.name}}</td>
+          <td>{{item.price}}</td>
+        </tr>
+      </ng-container>
+
+    </tbody>
+  </table>
+</div>
+

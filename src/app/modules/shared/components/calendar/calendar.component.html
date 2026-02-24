@@ -1,0 +1,41 @@
+<div *ngIf="_showWindow" class="modal fade show in">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-body">
+        <mat-form-field appearance="fill">
+          <mat-label>Выберите дату изготовления</mat-label>
+          <input
+            matInput
+            type="text"
+            [attr.autocorrect]="'off'"
+            autocomplete="off"
+            (input)="onManualInput($event)"
+            (keydown)="restrictInput($event)"
+            (blur)="completeDate()"
+            (dateInput)="dateEvent($event)"
+            [matDatepicker]="picker"
+            [formControl]="isInvalid">
+          <mat-hint>ДД.ММ.ГГГГ</mat-hint>
+          <div class="icon-container" matSuffix>
+            <mat-icon class="custom-icon" [class.clicked]="clearClicked" (click)="clearDate($event)">clear</mat-icon>
+            <mat-datepicker-toggle matSuffix [for]="picker" (click)="openCalendar()"></mat-datepicker-toggle>
+          </div>
+          <mat-datepicker #picker (opened)="openCalendar()"></mat-datepicker>
+          <mat-error *ngIf="isInvalid.hasError('invalidDate')">
+            {{errorMes}}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="modal-footer">
+        <button
+          class="btn btn-primary"
+          type="button"
+          (click)="ok()"
+          [disabled]="isInvalid.hasError('invalidDate')">
+          Подтверждение</button>
+        <button class="btn btn-warning" type="button" (click)="cancel()">Отмена</button>
+      </div>
+    </div>
+  </div>
+</div>

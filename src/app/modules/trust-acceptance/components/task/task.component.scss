@@ -1,0 +1,107 @@
+$border-thin: 1px solid #9E9E9E;
+$dark-color: #9E9E9E;
+$margin-main: 15px;
+$warning-color: #f39c12;
+$danger-color: #e74c3c;
+$success-color: #00bc8c;
+.task-component {
+  .goods-list {
+    padding: 0 16px 16px 16px;
+    .actions {
+      float: right;
+      height: 100%;
+    }
+    .goods-list-buttons {
+      height: 43px;
+    }
+    button {
+      height: 100%;
+      display: table-cell;
+      vertical-align: middle;
+    }
+    .slider {
+      display: inline-block;
+      padding-top: 0.75em;
+      padding-left: 5px;
+    }
+  }
+  .goods-block {
+    margin-top: 10px;
+    .good-card {
+      width: 100%;
+    }
+    .good-code-amount {
+      height: 1.5em;
+      margin-top: 5px;
+    }
+    .good-code {
+    }
+    .good-amount {
+      float: right;
+      font-weight: 600;
+    }
+    .good-name {
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+      width: 85%;
+      display: inline-block;
+    }
+     .danger {
+      color: $danger-color
+    }
+    .warning {
+      color: $warning-color
+    }
+    .success {
+      color: $success-color;
+    }
+    .bar {
+      border: $border-thin;
+      padding: 5px;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+    .info {
+      border: $border-thin;
+      border-radius: 5px;
+      padding: 5px;
+      margin-top: 10px;
+      position: relative;
+    }
+    .info::before {
+      content: '';
+      border: 12px solid transparent;
+      border-bottom: 12px solid #9E9E9E;
+      position: absolute;
+      left: 10%;
+      width: 0;
+      top: -24px;
+      display: block;
+      z-index: 8;
+    }
+    .info::after{
+      content: "";
+      display: block;
+      position: absolute;
+      border: 12px solid transparent;
+      border-bottom: 13px solid #222222;
+      top: -23px;
+      left: 10%;
+      z-index: 9;
+    }
+    .delete-button {
+      position: absolute;
+      right: 0.5em;
+      bottom: 0.5em;
+      height: 2.5em;
+      display: table-cell;
+      padding: 0;
+      width: 3em;
+    }
+  }
+  .material-icons {
+    color: white;
+    vertical-align: middle;
+  }
+}

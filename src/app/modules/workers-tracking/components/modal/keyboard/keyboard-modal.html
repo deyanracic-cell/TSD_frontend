@@ -1,0 +1,159 @@
+<div *ngIf="showWindow" class="modal fade show in" id="myModal" role="dialog">
+  <div class="modal-dialog , container-fluid">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="col-xs-10">
+          <h4 class="modal-title"> {{ this.employeeName }} </h4>
+          <h5 class="modal-title"> {{ this.direction }} </h5>
+        </div>
+        <div class="col-sx-2">
+          <button  style="position: relative; z-index: 2; float: right" class="btn btn-default" type="button"  (click)="cancel()">
+            <span class="glyphicon glyphicon-remove"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <table class="table table-bordered table-condensed table-color-text">
+          <tr>
+            <td>План</td>
+            <td>
+              <ng-container *ngIf="data; else elseBlock">
+                <ng-container>{{data.timestart ? (data.timestart | date : 'HH:mm'): (data.timeStart | date : 'HH:mm')}}
+                  - {{data.timeend ? (data.timeend | date : 'HH:mm'): (data.timeEnd | date : 'HH:mm')}}</ng-container>
+              </ng-container>
+              <ng-template #elseBlock>0 - 0</ng-template>
+            </td>
+          </tr>
+        </table>
+        <div class="row" style="display: flex; align-items: center; gap: 15px;">
+          <div class="col-xs-3">
+            <div class="row">
+              <select class="form-control select-class-custom mt-5" #t [(ngModel)]="typeCurrent"
+                      (change)="onChangeType($event.target.value)" *ngIf="_timeTypeService.timeTypesPart_Time">
+                <option *ngFor="let item of _timeTypeService.timeTypesPart_Time"
+                        [value]="item.LetterKey">{{ item.Name }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-xs-8" *ngIf="data.externalMarket">
+            <div class="inputs-container d-flex flex-column">
+              <div class="d-flex">
+                <div class="flex-fill text-center">
+                  <label for="exampleInputAmount" class="d-block">Введите время</label>
+                  <input type="text"
+                         class="form-control"
+                         id="exampleInputAmount"
+                         (input)="onNumberInput($event, data.externalMarket)"
+                         [disabled]="typeCurrent !== turnoutCode"
+                         [(ngModel)]="amount"
+                         (focus)="setActiveInput('add')"
+                         [ngClass]="{'is-invalid': checkInput(amount)}">
+                  <div *ngIf="checkInput(amount)" class="invalid-feedback">
+                    {{ errorMes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-8" *ngIf="!data.externalMarket">
+            <div class="inputs-container d-flex flex-column">
+              <div class="d-flex">
+                <div class="flex-fill text-center mr-2">
+                  <label for="day" class="d-block">Время</label>
+                  <input type="text"
+                         #cursorInput
+                         class="form-control"
+                         id="day"
+                         (input)="onNumberInput($event, data.externalMarket)"
+                         [disabled]="typeCurrent !== turnoutCode"
+                         [(ngModel)]="dayNumber"
+                         (focus)="setActiveInput('day')"
+                         (click)="updateCaretPosition(cursorInput)"
+                         [ngClass]="{'is-invalid': checkInput(dayNumber)}">
+                  <div *ngIf="checkInput(dayNumber)" class="invalid-feedback">
+                    {{ errorMes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-2">
+          </div>
+        </div>
+        <div class="star-rating" [class.disabled]="disabled">
+          <label class="mt-5 d-block" for="star">Оценка:</label>
+          <mat-icon *ngFor="let star of stars; let i = index"
+                    (click)="rate(i + 1)"
+                    (mouseenter)="highlight(i + 1)"
+                    (mouseleave)="resetHighlight()"
+                    class="star"
+                    id="star"
+                    [class.disabled]="disabled"
+                    [color]="i < rating || i < highlightedRating ? 'accent' : ''">
+            {{i < rating || i < highlightedRating ? 'star' : 'star_border'}}
+          </mat-icon>
+        </div>
+        <hr>
+        <!-- клавиатура -->
+        <div  class="container-fluid text-center keyboard-grid">
+          <div class="grid-container">
+            <button type='submit'
+                    class='btn  btn-default btn-sm'
+                    *ngFor="let x of ['7','8','9']"
+                    [disabled]="(typeCurrent !== turnoutCode) || this.activeInput == ''"
+                    (click)="commandToDirection(x, 'add')">
+              <h4>{{ x }}</h4>
+            </button>
+            <button type='submit'
+                    class='btn btn-sm btn-warning'
+                    [disabled]="checkInputFull() || (typeCurrent !== turnoutCode) || this.activeInput == ''"
+                    (click)="commandToDirection('0', 'clear')">
+              <span class="glyphicon glyphicon-trash"></span>
+            </button>
+          </div>
+          <div class="grid-container">
+            <button type='submit'
+                    class='btn  btn-default btn-sm'
+                    *ngFor="let x of ['4','5','6']"
+                    [disabled]="(typeCurrent !== turnoutCode) || this.activeInput == ''"
+                    (click)="commandToDirection(x, 'add')">
+              <h4>{{ x }}</h4>
+            </button>
+          </div>
+          <div class="grid-container">
+            <button type='submit'
+                    class='btn  btn-default btn-sm'
+                    *ngFor="let x of ['1','2','3']"
+                    [disabled]="(typeCurrent !== turnoutCode) || this.activeInput == ''"
+                    (click)="commandToDirection(x, 'add')">
+              <h4>{{x}}</h4>
+            </button>
+          </div>
+          <div class="grid-container"
+               style="font-size: 0">
+            <button type='submit'
+                    style="background-color: #00a379"
+                    class='btn btn-sm btn-default'
+                    [disabled]="checkSetTime()"
+                    (click)="setTime()">
+              <span class="glyphicon glyphicon-ok"></span>
+            </button>
+            <button type='submit'
+                    class='btn btn-sm btn-default'
+                    [disabled]="(typeCurrent !== turnoutCode) || this.activeInput == ''"
+                    (click)="commandToDirection('0', 'add')">
+              <h4>0</h4>
+            </button>
+            <button type='submit'
+                    class='btn btn-sm btn-default'
+                    [disabled]="(typeCurrent !== turnoutCode) || this.activeInput == ''"
+                    (click)="commandToDirection('.', 'add')">
+              <h4>.</h4>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

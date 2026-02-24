@@ -1,0 +1,36 @@
+<mat-accordion>
+  <mat-expansion-panel *ngFor="let templateGroup of templates">
+    <mat-expansion-panel-header>
+      <mat-panel-title>
+        {{templateGroup.name}}
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+    <div *ngFor="let template of templateGroup.rows">
+
+      <ng-container *ngIf="!template.isGroup">
+        <div class="template">
+          <mat-checkbox (click)="$event.stopPropagation()" labelPosition="after" [value]="template"
+            (change)="toggle(template)" [checked]="selection.isSelected(template)">
+            {{template.name}}
+          </mat-checkbox>
+          <p *ngIf="isViewCount" (click)="setCount(template)">{{template.count ? template.count : '1'}}</p>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="template.isGroup">
+        <mat-expansion-panel *ngFor="let templateSubgroup of template.rows">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              {{template.name}}
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <ng-container *ngIf="!templateSubgroup.isGroup">
+            <mat-checkbox (click)="$event.stopPropagation()" labelPosition="after" [value]="templateSubgroup"
+              (change)="toggle(templateSubgroup)" [checked]="selection.isSelected(templateSubgroup)">
+              {{templateSubgroup.name}}
+            </mat-checkbox>
+          </ng-container>
+        </mat-expansion-panel>
+      </ng-container>
+    </div>
+  </mat-expansion-panel>
+</mat-accordion>

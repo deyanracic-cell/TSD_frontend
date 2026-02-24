@@ -1,0 +1,9 @@
+.main-div{
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.сancel-botton{
+    margin-top: 20px;
+}

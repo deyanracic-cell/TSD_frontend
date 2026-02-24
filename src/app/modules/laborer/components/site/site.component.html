@@ -1,0 +1,13 @@
+<app-query-progress-bar></app-query-progress-bar>
+
+<div class="container text-center">
+
+    <div class="page-header text-center">
+        <h1>
+            <small>{{ header }}</small>
+        </h1>
+    </div>
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+</div>

@@ -1,0 +1,9 @@
+<div class="container">
+  <mat-nav-list *ngIf="directions" class="margin-top-10">
+    <h2 matSubheader>Выберите направление</h2>
+    <ng-container *ngFor="let direction of directions; let l = last">
+      <a mat-list-item (click)="pickDirection(direction)" class="custom-mat-background-accent">{{direction.name}}</a>
+      <mat-divider *ngIf="!l"></mat-divider>
+    </ng-container>
+  </mat-nav-list>
+</div>

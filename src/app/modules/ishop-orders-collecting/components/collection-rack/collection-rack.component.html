@@ -1,0 +1,79 @@
+<div class="container text-center">
+
+  <h4 *ngIf="store.selectedRack">
+    Стеллаж: {{store.selectedRack.name}}
+  </h4>
+
+  <h4 *ngIf="!store.selectedRack">
+    Зона: {{ store.selectedZone?.name }}
+  </h4>
+
+  <div *ngIf="!hideFind">
+    <find [onScan]="onScan.bind(this)" (changeOn)="handleInput($event)" [_placeholder]="placeholder"></find>
+  </div>
+
+  <div class="flex justify-around" style="margin: 20px auto">
+    <button class="btn btn-info" (click)="back()">Назад</button>
+  </div>
+
+  <div class="text-right">
+    <mat-slide-toggle [(ngModel)]="replacementMode">Режим замены</mat-slide-toggle>
+  </div>
+
+  <div class="text-center" *ngIf="replacementMode">
+    <h4><small>Отметьте заменяемую позицию в списке</small></h4>
+  </div>
+
+  <div class="text-center margin-top-10">
+    <strong>Заказ: {{ store.picking.orders[0]?.number }}</strong>
+  </div>
+
+  <div class="table-responsive margin-top-10">
+    <table class="table table-bordered table-condensed text-center">
+        <colgroup>
+            <col style="width:25%">  <!-- Фото -->
+            <col style="width:40%">  <!-- Наименование -->
+            <col style="width:20%">  <!-- Количество -->
+            <col style="width:15%">  <!-- Цена -->
+        </colgroup>
+      <thead>
+      <tr>
+        <th>Фото</th>
+        <th>Наименование</th>
+        <th>Количество</th>
+        <th>Цена</th>
+      </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let ware of wares; let i = index">
+
+          <tr (click)="wareClick(ware)" [ngClass]="getTableRowClassByWare(ware)">
+            <td><img src="{{ store.getImageUrl(ware) }}" class="img-responsive img-rounded" /></td>
+            <td class="text-break">
+              <i *ngIf="replacementMode && getWareAnalogs(ware).length" class="fa fa-refresh text-warning" (click)="openAnalogList(ware, $event)"></i>
+              <i *ngIf="ware.ware.required" class="fa fa-asterisk text-danger"
+                matTooltip="Это обязательный товар">
+              </i>
+              {{ware.ware.name}}
+            </td>
+            <td>{{ware.ware.order|number:'1.0-2'}} / {{ware.ware.quantity}} {{ware.ware.measure}}</td>
+            <td>{{ware.ware.price}}</td>
+          </tr>
+
+          <!-- Замены товара -->
+          <ng-container *ngIf="hasReplacements(ware)">
+            <ng-container *ngFor="let pickedWareData of ware.ware.warePickings">
+              <tr class="bg-secondary">
+                <td colspan="2"><small>{{pickedWareData.ware.name}}</small></td>
+                <td>{{pickedWareData.quantity}}</td>
+                <td>{{ ware.number }}</td>
+              </tr>
+            </ng-container>
+          </ng-container>
+
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+
+</div>

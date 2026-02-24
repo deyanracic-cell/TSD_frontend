@@ -1,0 +1,49 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container">
+
+  <div class="page-header text-center">
+    <h1>Вход в систему <br/>
+      <small>{{textWhereMes}}</small>
+    </h1>
+    <div class="alert alert-danger" role="alert" *ngIf="_errorMsg">
+      {{ msgServ.systemErrorMessage }}
+    </div>
+  </div>
+
+  <div class="text-center" >
+    <div *ngIf="!twoFAIsHere">
+      <button type="button"
+              class="btn btn-primary btn-lg"
+              (click)="clickScanBarcode()"
+              *ngIf="!_isDesktop">
+        <span class="glyphicon glyphicon-camera"></span> Распознать
+      </button>
+      <find [onScan]="requestAuth.bind(this)" (changeOn)="handleFind($event)" [hidden]="!_isDesktop"></find>
+    </div>
+    <div *ngIf="twoFAIsHere">
+      <!--<find (changeOn)="handleTwoFA($event)"></find>-->
+      <div class="input_div">
+      <input [(ngModel)]= "otp"
+                placeholder="Введите ключ доступа" #searchBox id="auth" name="2FA" class="twoFA"
+             (keypress)="onAuthKeyPress($event)" type="number">
+      </div>
+
+      <div class="input-but">
+        <button class="btn btn-block text_main btn-success twoFABut" (click)="clickToGetMessage()">
+          <span class="material-icons shadow-icon">mail_outline</span>
+        </button>
+        <button class="btn btn-block text_main btn-success twoFABut" (click)="clickEnter()">
+          <span class="material-icons shadow-icon">done</span>
+        </button>
+      </div>
+      </div>
+
+    <h1 class="navbar-fixed-bottom"
+        style="padding-bottom: 10px">
+      <small *ngIf="loginService.shop">{{ loginService.shop.name }}</small>
+      <p class="text-center version">{{currentApplicationVersion}}</p>
+    </h1>
+
+  </div>
+</div>

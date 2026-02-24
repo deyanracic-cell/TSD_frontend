@@ -1,0 +1,94 @@
+<calculator-for-piece (changeOn)="onInputCalculator($event)"></calculator-for-piece>
+
+<div class="container">
+    <div class="row" style="margin: 10px 0">
+      <find [onScan]="onScan" (changeOn)="changeOn($event)"></find>
+    </div>
+    <div style="display: flex;flex-direction: row; justify-content: space-between; padding-bottom: 10px">
+      <p>{{ activeTask?.num }}</p>
+      <div *ngIf="activePallet" class="text-right">
+        <mat-slide-toggle [(ngModel)]="deleteMode" [labelPosition]="'before'">Режим удаления</mat-slide-toggle>
+      </div>
+    </div>
+    <div>
+      <div class="action-info-block">
+        <div>
+          <span *ngIf="activePallet"><b>Активный паллет:</b> {{ activePallet }}</span>
+          <span *ngIf="!activePallet" style="color: rgb(241, 48, 48)" >Отсканируйте паллет</span>
+        </div>
+        <!-- <div *ngIf="activeBox">
+          <span><b>Коробка:</b> {{ activeBox }}</span>
+        </div> -->
+        <div *ngIf="activeTask?.activeWare">
+          <span><b>Активны товар: </b></span><br>
+          <span>[{{ activeTask.activeWare.waresCode }}] {{ activeTask.activeWare.waresName }} ({{ activeTask.activeWare.unitCount }}/{{ activeTask.activeWare.expectedCount }})</span><br>
+          <span *ngIf="!activeTask.activeWare.compoundAlcohol"><b>Дата розлива: </b> {{ (activeTask.activeWare.getDate() | dateformat:'date') || 'N/A' }}</span>
+          <div>
+            <div *ngIf="activeTask.activeWare.compoundAlcohol">
+              <b>Состав: </b>
+              <div 
+                [ngStyle]="{
+                  'background': ware.complete? '#43a047': ware.seleted? '#1a959e':'transparent'
+                }"
+                style="display: flex;padding: 2px 10px;" 
+                *ngFor="let ware of activeTask.activeWare.getCompound()">
+
+                <span class="text-ellipsis">
+                  <span>[{{ ware.code }}] {{ ware.name }}</span> 
+                </span>
+
+                <span style="white-space: nowrap">{{ ware.dateOfManufacture | dateformat:'date' }}</span>
+                <!-- <span style="white-space: nowrap">({{ ware.alcoMarks.length}}/{{ware.count }})</span> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row scroll-block-wrapper">
+      <mat-list class="scroll-block">
+        <mat-nav-list style="justify-content: space-between;">
+          <mat-list-item 
+            [ngStyle]="{'background': !ware.difference ? '#43a047' :activeTask.activeWare?.waresCode === ware.waresCode ? '#757575': 'inherit'}"
+            style="font-size: 14px;"
+            *ngFor="let ware of activeTask?.wares"
+          >
+            <span class="text-ellipsis">[{{ ware.waresCode }}]  {{ ware.waresName }}</span>
+            <span style="white-space:nowrap">({{ ware.unitCount }}/{{ ware.expectedCount }})</span>
+            <!-- <button [disabled]="ware.unitCount === 0" (click)="deletePosition(ware)" mat-icon-button color="warn">
+              <mat-icon [ngStyle]="{'color': ware.unitCount === 0 ? 'gray' : 'red'}" aria-label="Example icon-button with a heart icon">delete</mat-icon>
+            </button> -->
+            <mat-divider></mat-divider>
+          </mat-list-item>
+        </mat-nav-list>
+      </mat-list>
+    </div>
+    <div class="button-control">
+      
+      <div>
+          <button *ngIf="tasksLength > 1" class="btn btn-success" routerLink="/shipmentcontrol/tasks">
+            <span class="glyphicon glyphicon-arrow-left"></span>
+          </button>
+      </div>
+      
+      <div class="btm-block-left">
+          <button 
+          *ngIf="tasksLength > 1"
+          (click)="taskToggleStatus()"
+          class="btn" 
+          [ngClass]="{
+            'btn-warning': activeTask?.status === statuses.performed,
+            'btn-primary': activeTask?.status === statuses.suspended
+          }">
+            <span class="glyphicon" [ngClass]="{
+              'glyphicon-pause': activeTask?.status === statuses.performed,
+              'glyphicon-play': activeTask?.status === statuses.suspended
+            }">
+          </span>
+          </button>
+          <button (click)="closeTask()" class="btn btn-success">
+            <span class="glyphicon glyphicon-check"></span>
+          </button>
+      </div>
+    </div>
+  </div>

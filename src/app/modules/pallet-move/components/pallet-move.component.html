@@ -1,0 +1,105 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container text-left flex flex-column" style="height: 100vh" xmlns="http://www.w3.org/1999/html">
+
+    <div class="page-header text-center"
+         style="margin-top: 0 !important; margin-bottom: 0 !important;">
+        <div class="alert alert-danger"
+             role="alert"
+             *ngIf="_headerAlerts.errorMsg">
+            {{ _headerAlerts.errorMsg }}
+        </div>
+        <div class="alert alert-success"
+             role="alert"
+             *ngIf="_headerAlerts.successMsg">
+            {{ _headerAlerts.successMsg }}
+        </div>
+    </div>
+
+    <div class="page-header text-center no_margin">
+        <h1>
+            <small id="header no_margin">{{ header }}</small>
+        </h1>
+    </div>
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+    <div class="text-left" *ngIf="_palletInfoVisible">
+        <div class="text-center">
+            <button class="btn btn-block btn-lg btn-info"
+                    (click)="getInfoAboutPallet()">
+                {{ _pallet.barcode }}
+                <br>({{ _pallet.selectedMp.code }})
+            </button>
+        </div>
+
+        <br/>
+
+
+        <table class="cells table-bordered pallet-moving-consist-table table-striped" *ngIf="_palletInfoViewState">
+            <thead>
+                <tr>
+                    <th class="text-center">#</th>
+                    <th class="text-center">Код</th>
+                    <th class="text-center">Название</th>
+                    <th class="text-center">Дата</th>
+                    <th class="text-center">Кол-во</th>
+                    <th class="text-center">
+                        <span class="glyphicon glyphicon-download-alt" tooltip="Задание на пополнение"></span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let w of _pallet.waresSet; let item = index">
+                    <td class="text-center">{{ item + 1 }}</td>
+                    <td class="text-left">{{ w.waresCode }}</td>
+                    <td class="text-left">{{ w.waresName }}</td>
+                    <td class="text-center">{{ w.bestbeforedate | dateToString: 'dots' }}</td>
+                    <td class="text-center">{{ w.quantity }}</td>
+                    <td class="text-center">{{ w.refillTask.quantity }}</td>
+                </tr>
+            </tbody>
+         </table>
+
+
+
+    </div>
+    <div *ngIf="!load && !_palletInfoViewState" class="pallet-moving-tasks-table max-width flex flex-column" style="height: 100%">
+      <div class="text-center chosen-pallet-status" *ngIf="chosenPalletFromActive">
+        {{chosenPalletFromActive['type']}}
+      </div>
+      <table class="cells table-bordered text-center max-width">
+        <thead>
+          <tr>
+            <th class="text-center">Паллет</th>
+            <th class="text-center">Элемент</th>
+            <th class="text-center">Место</th>
+            <th class="text-center">Действие</th>
+          </tr>
+        </thead>
+      </table>
+      <div style="overflow: auto;height: 85%;">
+        <ng-container *ngFor="let site of object_keys(pallet_moving_tasks)">
+          <table class="cells table-bordered text-center max-width">
+            <tbody>
+            <tr class="row-primary">
+              <td colspan="4">{{pallet_moving_tasks[site]['site']}}</td>
+            </tr>
+            <ng-container *ngFor="let task of pallet_moving_tasks[site]['tasks']" class="table-body">
+              <tr class="table-row" [ngClass]="{'active-row': chosenPalletFromActive && (chosenPalletFromActive['object'] === task['object'])}">
+                <td>{{task['object']}}</td>
+                <td>{{task['element']}}</td>
+                <td>{{task['place']}}</td>
+                <td>{{task['type']}}</td>
+              </tr>
+            </ng-container>
+            </tbody>
+          </table>
+        </ng-container>
+      </div>
+
+      <div class="flex justify-around" style="margin-top: auto;padding-bottom: 10px;padding-top: 10px;">
+        <button mat-raised-button color="primary" (click)="refresh()" style="height: 100%">Обновить</button>
+      </div>
+    </div>
+</div>

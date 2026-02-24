@@ -1,0 +1,8 @@
+<mat-nav-list *ngIf="data">
+  <h3 matSubheader>{{data['name']}}</h3>
+  <ng-container *ngFor="let action of (data['action_buttons'] || actions)">
+    <a mat-list-item class="mat-list-item {{action['class']}}" (click)="close(action['action'])">{{action['name']}}</a>
+    <mat-divider></mat-divider>
+  </ng-container>
+  <mat-list-item (click)="close(null)">Закрыть</mat-list-item>
+</mat-nav-list>

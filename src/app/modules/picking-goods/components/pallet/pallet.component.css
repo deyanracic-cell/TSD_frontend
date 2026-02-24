@@ -1,0 +1,9 @@
+.green {
+    color: #00bc8c;
+    background-color: #222222;
+}
+
+.label {
+    vertical-align: top;
+    margin-top: 25px;
+}

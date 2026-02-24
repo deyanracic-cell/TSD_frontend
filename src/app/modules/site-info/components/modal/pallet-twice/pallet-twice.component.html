@@ -1,0 +1,19 @@
+<div *ngIf="_showWindow" class="modal fade show in" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">Повторное сканирование</div>
+
+            <div class="modal-body">
+              <p>Паллет {{ pallet.barcode }} уже был отсканирован!</p>
+              <p>Начать сканирование ряда заново?</p>
+            </div>
+
+            <div class="modal-footer">
+              <button class="btn btn-warning" (click)="handleClick('restart')">Начать заново</button>
+              <button class="btn btn-primary" (click)="handleClick('cancel')">Отмена</button>
+            </div>
+
+        </div>
+    </div>
+</div>

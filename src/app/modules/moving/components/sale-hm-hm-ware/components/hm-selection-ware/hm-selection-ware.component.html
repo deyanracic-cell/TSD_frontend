@@ -1,0 +1,12 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container">
+  <h3>Выберите на какой ГМ оформляется перемещение</h3>
+  <div *ngIf="shops.length">
+    <div *ngFor="let shop of shops"
+         (click)="createDocument(shop)"
+        class="p-3 bg-secondary mb-2" style="border-radius: 2px">
+      {{shop.name}}
+    </div>
+  </div>
+</div>

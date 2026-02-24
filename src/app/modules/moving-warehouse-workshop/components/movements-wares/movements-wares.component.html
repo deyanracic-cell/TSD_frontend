@@ -1,0 +1,48 @@
+<app-request-block-screen></app-request-block-screen>
+<app-calc-common  (changeOn)="changeOnCalc($event)"></app-calc-common>
+<div class="container">
+  <h4 class="text-center">Сканируйте шк товара</h4>
+
+  <div class="head-box">
+    <i class="fas fa-arrow-alt-left text-primary" style="font-size: 34px" 
+      (click)="redirectToFinishMoveFromWarehouse()"></i>
+    <button type="button" class="btn mode-button" [ngClass]="{'btn-success': this.store.isFlow, 
+    'btn-default': !this.store.isFlow }" 
+    (click)="setIsFlow()" id="btn">
+      <div>{{this.store.isFlow ? 'Поточный ' : 'Не поточный '}}</div>
+    </button>
+  </div>
+  <find [onScan]="onScan.bind(this)" (changeOn)="scanWare($event)"></find>
+  <p>Сырье к выдаче в {{this.store.selectedWorckshop.name.toLowerCase()}}</p>
+  <table  class="text-center cells table table-bordered">
+    <thead class="table-head" >
+      <tr class="text-left" >
+        <th colspan="5">Код - наименование</th>
+      </tr>
+      <th class="text-center" scope="col">Ед. изм.</th>
+      <th class="text-center" scope="col">Остаток</th>
+      <th class="text-center bg-warning text-dark" scope="col">План</th>
+      <th class="text-center" scope="col">Факт</th>
+      <th class="text-center" scope="col"></th>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let ware of this.store.warehouseRequirementWares" >
+        <tr class="text-left" [ngClass]="isWareSelected(ware.fact, ware.plan)">
+          <td colspan="5">{{ware.code}} - {{ware.name}}</td>
+        </tr>
+        <tr class="line-table-ware" [ngClass]="isWareSelected(ware.fact, ware.plan)">
+          <td >{{ware.unitName}}</td>
+          <td>{{ware.rest}}</td>
+          <td >{{ware.plan}}</td>
+          <td>{{ware.fact}}</td>
+          <td (click)="startDialog(ware)">
+            <p class="glyphicon glyphicon-remove"></p>
+          </td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+
+
+</div>  
+

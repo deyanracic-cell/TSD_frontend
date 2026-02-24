@@ -1,0 +1,30 @@
+.main_block {
+  width: 100vw;
+  height: 100vh;
+  text-align: center;
+  vertical-align: middle;
+  display: inline-block; }
+  .main_block .text_not_found {
+    text-align: center;
+    vertical-align: middle;
+    display: inline-block;
+    margin-top: 30%;
+    font-size: 30px;
+    height: 40%;
+    padding: 2%;
+    padding-top: 6%;
+    border-radius: 10px; }
+  .main_block .text_2 {
+    font-size: 20px; }
+  .main_block .menu_button {
+    margin-top: 5%; }
+
+.btn-block {
+  display: inline-block;
+  width: auto;
+  float: right;
+  margin-right: 0;
+  font-size: 18px;
+  box-shadow: 0px 0px 7px 0px #064636; }
+
+/*# sourceMappingURL=page-not-found.component.css.map */

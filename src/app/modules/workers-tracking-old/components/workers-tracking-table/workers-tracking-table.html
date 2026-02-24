@@ -1,0 +1,131 @@
+<!--<table-modal (changeOn)="changeOn($event)"></table-modal> -->
+<app-night-modal (changeOn)="changeOnNight($event)"></app-night-modal>
+<app-presence-modal (changeOn)="changeOnPresence($event)"></app-presence-modal>
+<app-details-modal (changeOn)="changeOn($event)"></app-details-modal>
+<app-date-modal (changeOn)="changeOnDate($event)"></app-date-modal>
+<app-reasons-modal (changeOn)="changeOn($event)"></app-reasons-modal>
+<app-plan-modal (changeOn)="changeOnPlan($event)"></app-plan-modal>
+<are-you-sure (event)="handleAreYouSure($event)"></are-you-sure>
+
+<mat-form-field class="hidden">
+  <input matInput [matDatepicker]="myDatepicker" (dateChange)="changeDateEvent($event)" (dateInput)="myDatepicker.close()" [value]="pickerDate">
+  <mat-datepicker-toggle matSuffix [for]="myDatepicker"></mat-datepicker-toggle>
+  <mat-datepicker touchUi="true" disabled="false" #myDatepicker></mat-datepicker>
+</mat-form-field>
+
+<!--<div class="container text-center" *ngIf="_loadcnt < (_maxcnt-1)" >-->
+<div class="container text-center" *ngIf="_flagLoading" >
+  <b *ngIf="_maxcnt > 0"> {{ _arrIndex + 1 }} / {{ _maxcnt }}  </b>
+  <preloader></preloader>
+</div>
+
+<!--<div class="container text-center" *ngIf="_loadcnt == (_maxcnt-1) && _maxcnt != 1">-->
+<div class="container text-center" *ngIf="!_flagLoading">
+  <div class="container" style="margin-bottom: 2px">
+      <ul id="tabs" class="nav nav-pills" style="float: left" data-tabs="tabs">
+          <li>
+            <a href="#/employeesold/plan" data-toggle="tab">
+              <!--<i class="material-icons">event</i>-->
+               <span class="glyphicon glyphicon-time"></span>
+            </a>
+          </li>
+          <li class="active">
+            <a href="#/employeesold/table" data-toggle="tab">
+              <span class="glyphicon glyphicon-calendar"></span>
+              <!--<i class="material-icons">check_circle</i>-->
+            </a>
+          </li>
+          <li>
+            <a href="#/employeesold/current" data-toggle="tab">
+                <span class="glyphicon glyphicon-map-marker"></span>
+                <!--<i class="material-icons">location_searching</i>-->
+            </a>
+          </li>
+       </ul>
+      <div class="btn-group" style="float: right; position: relative">
+        <button [ngClass]="{'btn-success': _edit, 'btn-danger': !_edit}" class="btn btn-success" type="button" (click)="changeDate(-1)">❮</button>
+        <button [ngClass]="{'btn-success': _edit, 'btn-danger': !_edit}" class="btn btn-success" type="button" (click)="myDatepicker.open()"  >
+          {{ _dysplayDate }}
+        </button>
+        <button [ngClass]="{'btn-success': _edit, 'btn-danger': !_edit}" class="btn btn-success" type="button" (click)="changeDate(1)">❯</button>
+      </div>
+    </div>
+    <button class="btn btn-success btn-sm" (click)="openDirectionsList()" style="width:100%; text-align:center; background-color: inherit;">
+          <b>{{ _directionsService.streamName }}</b>
+    </button>
+  <div class="text-left">
+    <table class="table table-bordered table-condensed wares " style="width: 100%; margin-bottom: 6px;" >
+            <tbody>
+            <ng-container *ngFor="let x of _tableData">
+              <tr>
+                <td (click)="openPresenceWindow(x)">
+                  <span *ngIf= "x.checkSKUD === 'ok'" style="color: #00bc8c;" class="glyphicon glyphicon-ok-circle"></span>
+                  <span *ngIf= "x.checkSKUD === 'err'" style="color: red;" class="glyphicon glyphicon-remove-circle"></span>
+                  <span *ngIf= "x.checkSKUD === 'null'" class="glyphicon glyphicon-ban-circle"></span>
+                  <span *ngIf= "x.checkSKUD === 'att'" style="color: yellow" class="glyphicon glyphicon-exclamation-sign"></span>
+                </td>
+                <td (click)="openPresenceWindow(x)">
+                  <b style="color: #00bc8c" matTooltip="{{ x.full_name }}"> {{ x.name }} </b>
+                  <br>
+                  <small>{{ x.post }}</small>
+                </td>
+                <ng-container *ngIf="presence(x); else elseBlock">
+                  <td  style="vertical-align: middle;" (click)="openPresenceWindow(x)" [style.color]="x.TimeEdit !== _dateTimeEmpty ? '#00a379' : ''">
+                    <b> {{ x['presence'] }} {{ x.presence_view }} </b>
+                  </td>
+                  <td style="vertical-align: middle" (click)="openNightWindow(x)">
+                    <b> {{ x.night }} Н </b>
+                  </td>
+                </ng-container>
+                <ng-template #elseBlock>
+                  <td style="vertical-align: middle"  colspan="2" (click)="openPlanWindow(x)">
+                    <small> {{ x.presence_view | fullName}} </small>
+                  </td>
+                </ng-template>
+              </tr>
+            </ng-container>
+              <!--<ng-container *ngFor="let x of _tableData">
+                <tr *ngIf= "(x.presence !=0 || x.night !=0) && ['Р', 'ОЖ'].indexOf(x.presence_view) === -1">
+                  <td (click)="openPresenceWindow(x)">
+                      <span *ngIf= "x.checkSKUD === 'ok'" style="color: #00bc8c;" class="glyphicon glyphicon-ok-circle"></span>
+                      <span *ngIf= "x.checkSKUD === 'err'" style="color: red;" class="glyphicon glyphicon-remove-circle"></span>
+                      <span *ngIf= "x.checkSKUD === 'null'" class="glyphicon glyphicon-ban-circle"></span>
+                      <span *ngIf= "x.checkSKUD === 'att'" style="color: yellow" class="glyphicon glyphicon-exclamation-sign"></span>
+                  </td>
+                  <td (click)="openPresenceWindow(x)">
+                      <b style="color: #00bc8c" matTooltip="{{ x.full_name }}"> {{ x.name }} </b>
+                      <br>
+                      <small>{{ x.post }}</small>
+                  </td>
+                  <td  style="vertical-align: middle;" (click)="openPresenceWindow(x)" [style.color]="x.TimeEdit !== _dateTimeEmpty ? '#00a379' : ''">
+                      <b> {{ x['_presence'] }} {{ x.presence_view }} </b>
+                  </td>
+
+                  <td style="vertical-align: middle" (click)="openNightWindow(x)">
+                      <b> {{ x.night }} Н </b>
+                  </td>
+                </tr>
+              </ng-container>
+              <ng-container *ngFor="let x of _tableData">
+                  <tr *ngIf= "x.presence ==0 && x.night ==0 && ['Р', 'ОЖ'].indexOf(x.presence_view) === -1" >
+                     <td>
+                       <span *ngIf= "x.checkSKUD === 'ok'" style="color: #00bc8c;" class="glyphicon glyphicon-ok-circle"></span>
+                       <span *ngIf= "x.checkSKUD === 'err'" style="color: red;" class="glyphicon glyphicon-remove-circle"></span>
+                       <span *ngIf= "x.checkSKUD === 'errdev'" style="color: red;" class="glyphicon glyphicon-remove-circle"></span>
+                       <span *ngIf= "x.checkSKUD === 'null'" class="glyphicon glyphicon-ban-circle"></span>
+                       <span *ngIf= "x.checkSKUD === 'att'" style="color: yellow" class="glyphicon glyphicon-exclamation-sign"></span>
+                     </td>
+                     <td (click)="openPresenceWindow(x)">
+                        <b style="color: #00bc8c" matTooltip="{{ x.full_name }}"> {{ x.name }} </b>
+                        <br>
+                        <small>{{ x.post }}</small>
+                     </td>
+                     <td style="vertical-align: middle"  colspan="2" (click)="openPlanWindow(x)">
+                         <small> {{ x.presence_view | fullName}} </small>
+                     </td>
+                 </tr>
+               </ng-container>-->
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="trademark">
+  <div class="menu">
+    <app-trademark-datapicker></app-trademark-datapicker>
+  </div>
+  <div class="menu">
+    <app-trademark-menu></app-trademark-menu>
+  </div>
+  <div class="table-trademark" *ngIf="!load && _trademarkData.displayView === 'table'">
+    <table class="table-striped table-hover">
+      <thead>
+        <ng-container *ngFor="let head of _trademarkData.tableHeaders">
+          <tr *ngIf="head['mode'] === _trademarkData['mode']">
+            <ng-container *ngFor="let val of head['head']">
+              <th>
+                {{val}}
+              </th>
+            </ng-container>
+          </tr>
+        </ng-container>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let mode of _trademarkData.tableVals">
+          <tr *ngFor="let data of _trademarkData.trademarkDataVal">
+            <ng-container *ngIf="mode['mode'] === _trademarkData['mode']">
+              <td *ngFor="let cell of mode['vals']" (click)="clickCell(cell, data[cell])" [ngClass]="{'click-cell': cell === 'name'}">
+                <span>{{data[cell]}}</span><span *ngIf="cell === 'name'" class="material-icons">*</span>
+              </td>
+            </ng-container>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="!load && _trademarkData.displayView === 'chart'">
+    <app-trademark-dynamics></app-trademark-dynamics>
+  </div>
+</div>

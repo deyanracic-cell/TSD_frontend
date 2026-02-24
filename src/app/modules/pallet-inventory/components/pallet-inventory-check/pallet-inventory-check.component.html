@@ -1,0 +1,62 @@
+<app-query-progress-bar></app-query-progress-bar>
+
+<app-calc-common (changeOn)="handleCalcInput($event)"></app-calc-common>
+
+<are-you-sure (event)="handleAreYouSure($event)"></are-you-sure>
+
+<div class="container text-center">
+  <div class="alert alert-danger" *ngIf="errorMsg">{{ errorMsg }}</div>
+  <div class="alert alert-success" *ngIf="successMsg">{{ successMsg }}</div>
+
+  <h1>
+    <small>Отсканируйте товар</small>
+  </h1>
+
+  <button class="btn btn-block btn-warning" (click)="tryToCompleteCheckPallet()">
+    Завершить
+  </button>
+
+  <br>
+
+  <button class="btn btn-block" [ngClass]="switcher | switcherPipe" (click)="switch()" id='btn'>
+    <div *ngIf="!switcher">Не поточный режим</div>
+    <div *ngIf="switcher">Поточный режим</div>
+  </button>
+
+  <div class="pull-left">
+    <h1>
+      <small>{{ taskService.tasknumber | removePreZeros }}</small>
+    </h1>
+  </div>
+
+  <div class="pull-right">
+    <h1>
+      <small>{{ localService.pallet['barcode'] }}</small>
+    </h1>
+  </div>
+
+  <br><br><br><br>
+
+  <find (changeOn)="handleFind($event)" [onScan]="onScan.bind(this)"></find>
+
+  <table class="cells table-bordered">
+    <thead>
+    <tr>
+      <td>#</td>
+      <td>Наименование</td>
+      <td>Факт</td>
+    </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let item of waresArray; let idx = index">
+        <tr *ngIf="item['actually'] > 0"
+            (click)="tryToDeleteItem(item)">
+          <td>{{ idx+1 }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.actually }}</td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+
+</div>

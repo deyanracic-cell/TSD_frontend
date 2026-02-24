@@ -1,0 +1,85 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container mt-2 align-items-center application-add">
+  <div class="row align-middle">
+    <div class="col-auto mr-auto">
+      <app-back></app-back>
+    </div>
+    <div class="col-auto align-middle">
+      <button mat-raised-button matTooltip="Остаток банка часов на выбранный месяц"
+        aria-label="Button that displays a tooltip when focused or hovered over"
+        class="btn btn-block btn-secondary  btn-sm">
+        {{this.store.bankOfHours.rest}} ч
+      </button>
+    </div>
+  </div>
+
+  <h4 class="text-info mt-2 text-center">
+    Заявка найма аутсорсинга <br /> "{{this.store.direction.streamName}}"
+    <br /> {{this.store.month.name}}
+  </h4>
+
+
+  <form [formGroup]="formGroup" (ngSubmit)="submit($event)">
+    <mat-form-field class="mb-1" appearance="outline">
+      <mat-label>Вид услуг</mat-label>
+      <mat-select formControlName="typeWorkFormControl">
+        <mat-option *ngFor="let option of store.typeWork" [value]="option.guid">
+          {{option.name}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Количество чел.</mat-label>
+      <input matInput type="number" formControlName="quantityFormControl">
+    </mat-form-field>
+    <mat-radio-group formControlName="genderFormControl" aria-label="Выберите пол">
+      <mat-radio-button value="М">Муж</mat-radio-button>
+      <mat-radio-button value="Ж">Жен</mat-radio-button>
+    </mat-radio-group>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Дата начала</mat-label>
+      <input formControlName="startDateFormControl" [min]="minDate" [max]="maxDate" matInput readonly="true"
+        [matDatepicker]="pickerStart">
+      <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
+      <mat-datepicker #pickerStart disabled="false"></mat-datepicker>
+    </mat-form-field>
+
+
+    <mat-form-field appearance="fill">
+      <mat-label>Дата окончания</mat-label>
+      <input formControlName="endDateFormControl" [min]="minDate" [max]="maxDate" matInput [matDatepicker]="pickerEnd"
+        readonly="true">
+      <mat-datepicker-toggle matSuffix [for]="pickerEnd"></mat-datepicker-toggle>
+      <mat-datepicker #pickerEnd disabled="false"></mat-datepicker>
+      <!-- mat-error е отображается, так как общий валидатор на форму, а не конкретное поле -->
+      <mat-hint [ngStyle]="{color: 'red'}"
+        *ngIf="formGroup.hasError('startDateMoreEndDate') && (formGroup.touched || formGroup.dirty)">
+        Дата окончания должна быть больше даты начала
+      </mat-hint>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>График</mat-label>
+      <mat-select formControlName="scheduleFormControl">
+        <mat-option *ngFor="let option of store.schedule" [value]="option.guid">
+          {{option.name}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Комментарий</mat-label>
+      <input matInput formControlName="commentFormControl">
+    </mat-form-field>
+
+    <div class="button-block">
+      <button class="btn btn-block btn-primary" type="submit" mat-raised-button>
+        Добавить
+      </button>
+    </div>
+  </form>
+
+
+
+</div>

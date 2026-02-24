@@ -1,0 +1,28 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="margin-main">
+   <div class="text-center text_main margin-main height-head">{{ segmentName }}</div>
+  <div *ngIf="dateSelector === 'month' && dateFromP" class="text-center text_main height-head">
+    ({{dateFromP}} - {{dateToP}})
+  </div>
+  <div class="height-chart max-width">
+     <app-nvd3 [options]="options" [data]="data"></app-nvd3>
+  </div>
+</div>
+
+<div *ngIf="dateSelector === 'yesterday'">
+  <div class="bottom-buts">
+    <button (click)="returnButton()" class="btn-default text_main fixed-button padding-button">
+      <span class="glyphicon glyphicon-arrow-left"></span>
+      <span class="glyphicon glyphicon-list-alt"></span>
+    </button>
+    <button class="division text_main" [ngClass]="{'btn-success padding-letter': _salesReportDataService._showByDiv ,
+    'btn-default': !_salesReportDataService._showByDiv}" (click)="showByDivision()">
+      <span class="material-icons" *ngIf="!_salesReportDataService._showByDiv">room</span>
+      <span class="material-icons" *ngIf="_salesReportDataService._showByDiv">{{_salesReportDataService.myDivision.slice(0, 1).toUpperCase()}}</span>
+    </button>
+  </div>
+</div>
+
+
+

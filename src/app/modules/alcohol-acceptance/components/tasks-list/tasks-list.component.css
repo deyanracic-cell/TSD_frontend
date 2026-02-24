@@ -1,0 +1,17 @@
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.button-control {
+  margin-top: auto;
+  display: flex;
+  flex-direction: row-reverse;
+  padding: 10px 0;
+}
+
+.scroll-block-wrapper {
+  overflow-y: auto;
+  height: 100%;
+}

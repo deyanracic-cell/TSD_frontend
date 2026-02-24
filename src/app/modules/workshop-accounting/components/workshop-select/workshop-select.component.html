@@ -1,0 +1,19 @@
+<div class="container text-center">
+  <div class="page-header text-center">
+    <h1>Выберите цех-производитель<br />
+    </h1>
+  </div>
+  <div *ngIf="this.shopList && this.shopList.length != 0; else mes" class="button-control">
+    <button class="btn btn-block btn-success" (click)="onSelectShop(workshop.id)" *ngFor="let workshop of this.shopList">
+      {{workshop.name}}
+    </button>
+  </div>
+  <div class="button-control" style="margin-top: 10px;">
+    <button class="btn btn-block btn-success" (click)="navigateService.goBack()">Назад</button>
+</div>
+  <ng-template #mes>
+    <div class="page-header text-center" style="color: red">
+      <h3>Нет актуальных данных по цехам из документа</h3>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,87 @@
+.alcohol-inventory, .marked-inventory {
+  font-size: 20px; }
+  .alcohol-inventory .good-information, .marked-inventory .good-information  {
+    margin: 15px;
+    margin-top: 0; }
+  .alcohol-inventory .good-information-block .value, .marked-inventory .good-information-block .value  {
+    text-align: center;
+    border-bottom: 1px solid #9E9E9E;
+    padding: 5px 0; }
+  .alcohol-inventory .good-information-block:last-child, .marked-inventory  .good-information-block:last-child {
+    margin-bottom: 0; }
+  .alcohol-inventory .label, .marked-inventory .label {
+    opacity: 0.8; }
+  .alcohol-inventory .counter, .marked-inventory  .counter {
+    padding: 10px;
+    height: 20vh; }
+  .inventory .big-button {
+    display: table;
+    margin: auto;
+    width: 80%;
+    height: 100%; }
+    .inventory .big-button button:first-child {
+      border-bottom-right-radius: 0;
+      border-top-right-radius: 0; }
+    .inventory .big-button button:last-child {
+      border-bottom-left-radius: 0;
+      border-top-left-radius: 0; }
+    .inventory .big-button button {
+      width: 50%;
+      height: 20vh; }
+    .inventory .big-button span {
+      font-size: 20px; }
+  .alcohol-inventory .success, .marked-inventory  .success{
+    color: #00bc8c; }
+
+.delete {
+  color: #e74c3c; }
+
+.clear {
+  color: #f39c12; }
+
+.button__fixed {
+  position: absolute;
+  left: 7%;
+  bottom: 3%; }
+
+.scanner-header {
+  padding: 0.5em 0 0 0;
+  font-size: 20px;
+  opacity: 0.8; }
+
+.calculations-row {
+  height: 43px;
+  margin-bottom: 5px; }
+  .calculations-row div {
+    height: 100%; }
+  .calculations-row .amount {
+    display: table;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    background: #464545;
+    padding: 0.5em; }
+
+.ratio {
+  width: 43px;
+  border-radius: 4px;
+  display: table;
+  height: 44.5px; }
+  .ratio span {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center; }
+
+.active {
+  border: 2px solid #00bc8c !important; }
+
+.row button {
+  padding: 10px 5px; }
+
+.modal-body {
+  padding: 10px 20px; }
+
+.modal-footer {
+  padding: 10px 20px; }
+
+/*# sourceMappingURL=scanner.component.css.map */

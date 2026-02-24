@@ -1,0 +1,25 @@
+<div class="row">
+    <div class="head col-xs-2 col-sm-2 "> 
+        <button id = 'back' (click) ="goBack()">
+        </button>
+    </div>
+    <div class="head col-xs-6 col-sm-6 "> 
+        <p class="card-title" style="margin-top: 0px !important"> {{ _storageCapacityService.selectedFamily.waresName }} </p> 
+    </div>
+    <div class="head col-xs-4 col-sm-4 "> 
+        <p class="card-ext">  {{ _storageCapacityService.selectedFamily.active }}/{{ _storageCapacityService.selectedFamily.plan }} </p> 
+    </div>
+</div>
+<div class= 'cover row'>
+     <ng-container  *ngFor="let x of this._storageCapacityService.assortLevels">
+        <div class="assort_segment">
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" >
+            1 <!--{{ x.Уровень }}-->
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" >
+                20<!--{{ x.ПланМагазина }}-->
+            </div>
+         </div>   
+     </ng-container>
+</div>
+

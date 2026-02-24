@@ -1,0 +1,12 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container">
+  <div><h1 class="header"><small>Непринятые серийные номера</small></h1></div>
+  <find (changeOn)="handleScan($event)"></find>
+  <div>
+    <ng-container *ngFor="let serialNumber of not_accepted_wares">
+      <div class="btn btn-default max-width margin-top-10">{{serialNumber}}</div>
+    </ng-container>
+  </div>
+  <button class="btn btn-success fixed-button" (click)="goBack()"><i class="material-icons">reply</i></button>
+</div>
+

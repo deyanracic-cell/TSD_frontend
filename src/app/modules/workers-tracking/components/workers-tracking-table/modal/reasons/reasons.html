@@ -1,0 +1,29 @@
+<div *ngIf="_showWindow" class="modal fade show in" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="row, modal-header">
+                <div class="col-xs-10">
+                    <h4 class="modal-title"> Укажите причину расхождения </h4>
+                </div>
+                <div class="col-sx-2">
+                     <button  style="position: relative; float: right" class="btn btn-default" type="button"  (click)="cancel()">
+                           <span class="glyphicon glyphicon-remove"></span>
+                     </button>
+                </div>
+          </div>
+
+          <div class="modal-footer">
+                <button class="btn btn-warning" type="button" (click)="cancel()">Отмена</button>
+                <button class="btn btn-default" type="button" (click)="setReason()">Ок</button>
+          </div>
+
+          <ul class="nav nav-pills nav-stacked" *ngIf="_reasonsList !== undefined">
+            <li *ngFor="let menuItem of _reasonsList; let idx = index">
+              <button class="btn btn-block" (click)="setReason(menuItem.streamName, idx)">
+                {{ menuItem.streamName }}
+              </button>
+            </li>
+          </ul>
+        </div>
+    </div>
+</div>

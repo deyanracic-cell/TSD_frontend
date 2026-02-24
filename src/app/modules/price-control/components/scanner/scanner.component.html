@@ -1,0 +1,32 @@
+<app-query-progress-bar></app-query-progress-bar>
+
+<calculator-modal (changeOn)="getWaresCode($event)"></calculator-modal>
+
+<div class="container text-center">
+    <div class="alert alert-danger" role="alert" *ngIf="_errorMsg">
+        {{ _errorMsg }}
+    </div>
+
+    <div class="page-header text-center">
+        <h1>
+            <small>{{ _header }}</small>
+            <br/>
+            <small>МП: {{ _mp.name }}</small>
+        </h1>
+    </div>
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+    <button class="btn btn-block btn-primary"
+            (click)="waresWasNotFound()">
+        {{ _textBtn }}
+    </button>
+
+    <div class="navbar-fixed-bottom text-left"
+         style="margin: 5px">
+        <button class="btn btn-lg btn-default"
+                (click)="moveToListComponent()">
+            <span class="glyphicon glyphicon-list-alt"></span>
+        </button>
+    </div>
+</div>

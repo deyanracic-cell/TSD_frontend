@@ -1,0 +1,21 @@
+<mat-toolbar color="primary" *ngIf="scannedSite || scannedPallet || scannedWare">
+  <mat-toolbar-row *ngIf="scannedSite">
+    <span class="text-overflow">МП: {{scannedSite['data']['sitename']}}</span>
+    <span style="flex: 1 1 auto"></span>
+    <button mat-icon-button (click)="nullify.emit('scannedSite')"><mat-icon>clear</mat-icon></button>
+  </mat-toolbar-row>
+  <mat-toolbar-row *ngIf="scannedPallet">
+    <span class="text-overflow">Паллет: {{scannedPallet['data']['barcode']}}</span>
+    <span style="flex: 1 1 auto"></span>
+    <button mat-icon-button (click)="nullify.emit('scannedPallet')"><mat-icon>clear</mat-icon></button>
+  </mat-toolbar-row>
+  <mat-toolbar-row *ngIf="scannedWare">
+    <span class="text-overflow">Товар: {{scannedWare['data']['name']}}</span>
+    <span style="flex: 1 1 auto"></span>
+    <button mat-icon-button (click)="nullify.emit('scannedWare')"><mat-icon>clear</mat-icon></button>
+  </mat-toolbar-row>
+  <mat-toolbar-row *ngIf="calcAmount && scannedWare">
+    <span class="text-overflow">Количество: {{calcAmount}} {{scannedWare['data']['unit']['name']}}</span>
+    <span style="flex: 1 1 auto"></span>
+  </mat-toolbar-row>
+</mat-toolbar>

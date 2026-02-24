@@ -1,0 +1,47 @@
+<div class="container margin-top-20 flex flex-column">
+  <!--      <div class="margin-top-10 flex justify-around">-->
+  <!--        <button class="btn btn-default"></button>-->
+  <!--      </div>-->
+
+  <div class="margin-top-10 flex justify-center">
+    <button type="button" class="btn btn-info btn-sm" (click)="getTasks()">Обновить</button>
+  </div>
+
+  <div class="margin-top-10 flex justify-center">
+    Нажмите на задание, чтобы отменить
+  </div>
+
+  <div class="margin-top-10">
+    <table class="cells table-bordered text-center max-width">
+      <thead>
+      <tr>
+        <th class="text-center">Паллет</th>
+        <th class="text-center">Элемент</th>
+        <th class="text-center">Место</th>
+        <th class="text-center">Действие</th>
+      </tr>
+      </thead>
+      <tbody *ngIf="tasks$|async as tasks">
+      <ng-container *ngFor="let site of tasks">
+        <tr class="row-primary">
+          <td colspan="4">{{site['site']}}</td>
+        </tr>
+        <tr *ngFor="let task of site['tasks']" (click)="cancelTask(task)">
+          <td>{{task['object']}}</td>
+          <td>{{task['element']}}</td>
+          <td>{{task['place']}}</td>
+          <td>{{task['action']}}</td>
+        </tr>
+      </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<ng-template #cancelDialog let-data>
+  <h2 mat-dialog-title>Вы действительно хотите отменить {{data['action']}} {{data['object']}}?</h2>
+  <mat-dialog-actions class="flex justify-around">
+    <button class="btn btn-default" [mat-dialog-close]="false">Нет</button>
+    <button class="btn btn-danger" [mat-dialog-close]="true">Да</button>
+  </mat-dialog-actions>
+</ng-template>

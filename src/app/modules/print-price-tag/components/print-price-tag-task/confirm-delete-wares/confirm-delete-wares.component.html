@@ -1,0 +1,16 @@
+<h4>Вы действительно хотите удалить выбранные позиции?</h4>
+<mat-dialog-content>
+  <ul class="row flex-column">
+    <li *ngFor="let ware of wares">
+      {{ware.code}} - {{ware.name}}
+    </li>
+  </ul>
+</mat-dialog-content>
+<div class="row">
+  <div class="col-6">
+    <button mat-raised-button class="bg-warning w-100" (click)="close(false)">Отмена</button>
+  </div>
+  <div class="col-6">
+    <button mat-raised-button class="bg-danger w-100" (click)="close(true)">Удалить</button>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<div style="margin-bottom: 76px">
+  <div cdkDropList (cdkDropListDropped)="dropZone($event)">
+    <div cdkDrag *ngFor="let zone of zones" [attr.zoneid]="zone.id">
+      <div class="margin-top-10">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>
+              {{zone.name}}
+              <button mat-icon-button (click)="deleteZone(zone)"><mat-icon>delete</mat-icon></button>
+              <button mat-icon-button (click)="addZone(zone)"><mat-icon>edit</mat-icon></button>
+            </mat-card-title>
+            <mat-card-subtitle *ngIf="zone.code && zone.code !== zone.name">{{zone.code}}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="flex width100 justify-around">
+              <div>
+                <div class="flex">
+                  <h4>Стеллажи</h4>
+                  <button mat-icon-button (click)="addElement(zone, 'racks')"><mat-icon>add</mat-icon></button>
+                </div>
+                <mat-list cdkDropList (cdkDropListDropped)="drop($event, zone, 'segments')" #rackElement="cdkDropList">
+                  <ng-container *ngIf="zone.racks.length; else noRacksTemplate">
+                    <ng-container *ngFor="let rack of zone.racks; let i = index">
+                      <mat-list-item cdkDrag>
+                        <button mat-icon-button (click)="deleteElement(zone, i, 'racks')"><mat-icon>delete</mat-icon></button>
+                        {{rack.name}}<ng-container *ngIf="rack.code && rack.code !== rack.name"> ({{rack.code}})</ng-container>
+                      </mat-list-item>
+                    </ng-container>
+                  </ng-container>
+                  <ng-template #noRacksTemplate>
+                    <mat-list-item>Нет стеллажей в зоне</mat-list-item>
+                  </ng-template>
+                </mat-list>
+              </div>
+              <div>
+                <div class="flex">
+                  <h4>Сегменты</h4>
+                  <button mat-icon-button (click)="addElement(zone, 'segments')"><mat-icon>add</mat-icon></button>
+                </div>
+                <mat-list>
+                  <ng-container *ngIf="zone.segments.length; else noSegmentsTemplate">
+                    <ng-container *ngFor="let segment of zone.segments; let i = index">
+                      <mat-list-item>
+                        <button mat-icon-button (click)="deleteElement(zone, i, 'segments')"><mat-icon>delete</mat-icon></button>
+                        {{segment.name}}<ng-container *ngIf="segment.code && segment.code !== segment.name"> ({{segment.code}})</ng-container>
+                      </mat-list-item>
+                    </ng-container>
+                  </ng-container>
+                  <ng-template #noSegmentsTemplate>
+                    <mat-list-item>Нет сегментов в зоне</mat-list-item>
+                  </ng-template>
+                </mat-list>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="position: fixed; bottom: 10px; right: 10px">
+  <button mat-fab color="primary" (click)="addZone()"><mat-icon style="color: white">add</mat-icon></button>
+</div>
+
+<ng-template #addElementForm let-data>
+  <app-ishop-zone-element-form [header]="data?.header" [submitter$]="data?.submitter$" [model]="data.model"></app-ishop-zone-element-form>
+</ng-template>
+
+<ng-template #confirmForm let-data>
+  <h2 mat-dialog-title>Подтвердите удаление {{data?.zone?.name || data?.rack?.name}}</h2>
+  <mat-dialog-actions class="flex justify-around">
+    <button mat-icon-button [mat-dialog-close]="false"><mat-icon>close</mat-icon></button>
+    <button mat-icon-button [mat-dialog-close]="true"><mat-icon>done</mat-icon></button>
+  </mat-dialog-actions>
+</ng-template>

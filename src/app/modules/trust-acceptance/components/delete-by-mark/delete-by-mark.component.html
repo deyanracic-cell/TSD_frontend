@@ -1,0 +1,57 @@
+<app-request-block-screen></app-request-block-screen>
+<div *ngIf="!load" class="alcohol-acceptance">
+  <app-header-acceptance></app-header-acceptance>
+  <div class="find">
+    <find [onScan]="onScan.bind(this)" [_noMarginBottom]="true" [_placeholder]="taskMessage" (changeOn)="scanBarcode($event)"></find>
+  </div>
+  <div class="process" *ngIf="_storageService.product">
+    <div [ngClass]="{'success': _storageService.product.waresCode}"><span>ШК</span></div>
+    <div [ngClass]="{'success': _storageService.product.pallet_barcode}"><span>ПЛ</span></div>
+    <div [ngClass]="{'success': _storageService.product.current_mark}"><span>AM</span></div>
+    <!--<div *ngIf="_storageService.rechecker"><span>ДМ</span></div>-->
+  </div>
+
+  <div class="delete-goods-name">
+    <span>Удаление позиций по маркам</span>
+  </div>
+
+
+  <div class="good-information" *ngIf="_storageService.product">
+    <!--Информация по алкоголю-->
+    <div class="good-information-block">
+      <div class="label">
+        <span *ngIf="!_storageService.product.compoundAlcohol">Алкоголь:</span>
+        <span *ngIf="_storageService.product.compoundAlcohol">Составной алкоголь:</span>
+      </div>
+      <div class="value" *ngIf="_storageService.product">{{_storageService.product.waresName}}</div>
+    </div>
+
+    <!--Информация по составному алкоголю-->
+    <div *ngIf="_storageService.product.compoundAlcohol" class="good-information-block">
+      <ng-container *ngFor="let compoundAlc of _storageService.product.compound, let ind = index">
+        <div [ngClass]="{'success': compoundAlc['delete_mark_scanned']}">
+          <div class="label">{{ind + 1}} алкоголь</div>
+          <div class="value">{{compoundAlc['name']}}</div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!--Информация по принятому алкоголю-->
+    <ng-container *ngIf="_storageService.product">
+      <div class="good-information-block">
+        <div class="label">Активный паллет:</div>
+        <div class="value">{{_storageService.product.pallet_barcode}}</div>
+      </div>
+      <div class="good-information-block action" (click)="showPalletsInfo()" *ngIf="!_storageService.product.compoundAlcohol">
+        <div class="label">Всего принято:</div>
+        <div class="value">{{_storageService.product.scanned_amount}}</div>
+      </div>
+    </ng-container>
+  </div>
+  <div class="delete">
+    <button class="btn btn-success" (click)="goToTask()"><i class="material-icons">list</i></button>
+  </div>
+  <div class="confirm">
+    <button class="btn btn-success" (click)="returnBack()"><i class="material-icons">reply</i></button>
+  </div>
+</div>

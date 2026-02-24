@@ -1,0 +1,32 @@
+.cells th,
+.cells td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.cells th[colspan="5"] {
+  text-align: left;
+}
+
+/* ----- переопределяем только внутри date-wrapper ----- */
+.date-wrapper {
+  text-align: left !important;   /* ломаем центрирование */
+  padding: 0;
+}
+
+.date-toggle {
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.date-content {
+  padding: 8px 12px;
+  border-top: 1px solid #444;
+}
+
+.arrow {
+  color: #aaa;
+}

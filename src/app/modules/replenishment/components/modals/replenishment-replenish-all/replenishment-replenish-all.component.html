@@ -1,0 +1,9 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Весь товар будет перемещён на {{data['receiver']}} {{data['sitename']}}. Вы уверены?</mat-card-title>
+  </mat-card-header>
+  <mat-card-actions>
+    <button mat-raised-button color="accent" (click)="close(true)">Да</button>
+    <button mat-raised-button (click)="close(false)">Отмена</button>
+  </mat-card-actions>
+</mat-card>

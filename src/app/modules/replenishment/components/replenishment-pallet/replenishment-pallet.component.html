@@ -1,0 +1,37 @@
+<div class="container" style="margin: 20px auto">
+
+  <div class="flex max-width justify-between">
+    <div>
+      <button mat-raised-button color="accent" (click)="end()">Завершить</button>
+      <!--<button mat-raised-button color="accent" *ngIf="cartWares > 0">Выложить товары</button>-->
+    </div>
+    <button mat-raised-button color="primary" (click)="getData()">Обновить</button>
+    <button mat-raised-button *ngIf="taskStatus === 'PERFORMED'" class="custom-mat-background-yellow" (click)="setTaskStatus(TaskStatus.suspended)">Приостановить</button>
+    <button mat-raised-button *ngIf="taskStatus === 'SUSPENDED'" class="custom-mat-background-accent" (click)="setTaskStatus(TaskStatus.performed, true)">Возобновить</button>
+  </div>
+
+  <!--<div style="margin: 10px auto" class="text-right">
+    <mat-form-field id="mode-select">
+      <mat-select placeholder="Режим" [(value)]="mode">
+        <ng-container *ngFor="let mode_option of modes">
+          <mat-option [value]="mode_option.value">
+            <i [class]="mode_option.icon" aria-hidden="true"></i>
+            {{mode_option.viewValue}}
+          </mat-option>
+        </ng-container>
+      </mat-select>
+    </mat-form-field>
+  </div>-->
+
+  <nav mat-tab-nav-bar style="margin: 10px auto">
+    <a mat-tab-link *ngFor="let mode_option of modes"
+       [routerLink]="mode_option.value"
+       routerLinkActive #rla="routerLinkActive"
+       [active]="rla.isActive">
+      {{mode_option.viewValue}}
+    </a>
+  </nav>
+
+  <router-outlet></router-outlet>
+
+</div>

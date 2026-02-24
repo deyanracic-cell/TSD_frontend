@@ -1,0 +1,59 @@
+<app-request-block-screen></app-request-block-screen>
+<div *ngIf="!load && !!_data_storage.user" class="container popolnenie">
+  <div class="max-width flex-column">
+    <ng-container *ngFor="let pallet of _data_storage.user.pickedPallets">
+      <mat-accordion>
+        <div class="flex">
+          <div class="max-width">
+            <mat-expansion-panel [expanded]="true">
+              <mat-expansion-panel-header>
+                <div class="flex max-width justify-start">
+                  <div class="margin-auto-0 pallet_number">{{pallet['object']['palletBarcode']}}</div>
+                </div>
+              </mat-expansion-panel-header>
+              <mat-list *ngFor="let ware of pallet['wares'], let ind = index">
+
+                <div class="flex max-width padding-left-40">
+                  <div class="value">Товары:</div>
+                  <div class="value">Кол-во:</div>
+                  <div class="value">Дата/Остаток:</div>
+                  <!--<div class="value">Кол-во:</div>-->
+                </div>
+                <mat-list-item class="flex">
+                  <div class="product_tick">
+                    <mat-checkbox (click)="checkboxClicked($event)"
+                                  [(ngModel)]="ware['select']"
+                                  (change)="changePickedProductStatus(pallet, ware)"></mat-checkbox>
+                  </div>
+                  <div class="flex max-width">
+                    <div class="value"><span>{{ware['name']}}</span></div>
+                    <div class="value"><span>{{ware['quantity']}}</span></div>
+                    <div class="value" *ngIf="ware['date'] && ware['date'].length === 1">
+                      <span >{{ware['date'][0]['date'] || 'Нет'}}/{{ware['date'][0]['rest'] || 0}}</span>
+                    </div>
+                    <!--<div class="value" (click)="openDates(ware)">-->
+                    <div class="value" *ngIf="ware['data'] && ware['data'].length > 1" (click)="openDates(ware)">
+                      <i class="material-icons">add</i>
+                    </div>
+                    <!--<div class="value"><span>?</span></div>-->
+                  </div>
+                </mat-list-item>
+                <ng-container *ngIf="ware['opened']">
+                  <mat-divider></mat-divider>
+                    <ng-container *ngFor="let date of ware['date'], let i = index">
+                      <div class="flex max-width justify-around">
+                        <div class="value">{{date['date'] || 'Нет'}}</div>
+                        <div class="value">{{date['rest'] || 'Нет'}}</div>
+                      </div>
+                      <mat-divider *ngIf="i < ware['date'].length - 1"></mat-divider>
+                    </ng-container>
+                </ng-container>
+                <mat-divider *ngIf="pallet['wares'].length > 1 && (ind + 1) < pallet['wares'].length"></mat-divider>
+              </mat-list>
+            </mat-expansion-panel>
+          </div>
+        </div>
+      </mat-accordion>
+    </ng-container>
+  </div>
+</div>

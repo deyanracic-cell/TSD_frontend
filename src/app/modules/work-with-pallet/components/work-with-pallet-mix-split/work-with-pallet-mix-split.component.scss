@@ -1,0 +1,20 @@
+.mix-pallet-split-table {
+  display: grid;
+  grid-template-columns: auto auto auto 30px;
+  grid-gap: 1px;
+
+  div {
+    font-size: 18px;
+    padding: 5px;
+    border: 1px solid #9E9E9E;
+  }
+
+  .mix-pallet-no-border {
+    border: 0 !important;
+  }
+
+  .mix-pallet-split-active {
+    background-color: #2ca02c;
+    color: #3d3d3d;
+  }
+}

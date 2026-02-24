@@ -1,0 +1,28 @@
+.menu-icon {
+  color: white;
+}
+
+.table-border-white thead,tbody td,tr,th{
+  border-color: #FFFFFF;
+}
+
+.grid {
+  display: grid;
+}
+.grid-justify-center {
+  justify-items: center;
+}
+.grid-align-center {
+  align-items: center;
+}
+
+.wrapper {
+  width: 100%;
+  grid-template-columns: auto repeat(3, 1fr);
+}
+
+mat-expansion-panel-header {
+  height: 100% !important;
+  min-height: 48px;
+  padding: 0 10px !important;
+}

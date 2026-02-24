@@ -1,0 +1,107 @@
+<app-request-block-screen></app-request-block-screen>
+
+<are-you-sure (event)="handleAreYouSureResponse($event)"></are-you-sure>
+
+<calculator-for-piece (changeOn)="handleCalcInput($event)"></calculator-for-piece>
+<calculator-for-weight (changeOn)="handleCalcInput($event)"></calculator-for-weight>
+<calculator-for-box (changeOn)="handleCalcInput($event)"></calculator-for-box>
+<calculator-for-box-weight (changeOn)="handleCalcInput($event)"></calculator-for-box-weight>
+
+<div class="container inventory" *ngIf="!load">
+
+  <div class="text-center scanner-header">
+    <span>Отсканируйте позицию</span>
+  </div>
+  <br>
+
+
+    <div *ngIf="localService.taskPalletActive['taskType'] !== tasksTypes.inventoryAlco">
+      <div>
+        <mat-slide-toggle [checked]="byStream" (change)="hanldeSlideToggleClick($event)">{{ slideName }}</mat-slide-toggle>
+        <div class="pull-right" *ngIf="localService.site">{{ localService.site.palletBarcode || localService.site['name']}}</div>
+      </div>
+    <br>
+    </div>
+    <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+
+  <div *ngIf="localService.taskPalletActive['taskType'] !== tasksTypes.inventoryAlco">
+    <div class="container-fluid text-center" *ngIf="showCurrentWares && currentWares && currentWares.name">
+
+      <h3 class="header">{{ currentWares.name }}</h3>
+
+      <p>Добавили {{ addedWares['addeddNumber']}} {{ currentWares.unit['main'] }} = {{ currentWares.amount }} {{ currentWares.unit['main'] }}</p>
+
+      <!--<p>Добавили: {{ currentWares.amount - waresOldAmount }} {{ currentWares.unit['name'] }}</p>-->
+      <!--<p>Итого: {{ currentWares.amount }} {{ currentWares.unit['name'] }}</p>-->
+
+    </div>
+    <div>
+      <table class="cells table-bordered table-hover table-condensed table-striped">
+        <thead>
+        <tr class="text-center">
+          <th>Код</th>
+          <th>Номенклатура</th>
+          <th>Кол-во</th>
+          <th>Ед</th>
+          <th>
+            <span class=""></span>
+          </th>
+        </tr>
+        </thead>
+        <tbody class="wares-list">
+        <tr *ngFor="let wares of localService.waresList" [ngClass]="{'wares-scanned': wares.amount}">
+          <td>{{wares.code}}</td>
+          <td>{{ wares.name }}</td>
+          <td class="text-center">{{ wares.amount }}</td>
+          <td class="text-center">{{ wares.unit['main'] || wares.unit['name']}}</td>
+          <td class="text-center">
+            <span class="glyphicon glyphicon-trash delete" (click)="handleAreUSureToDelete(wares)" *ngIf="!wares.visible"></span>
+            <span class="glyphicon glyphicon-remove clear" (click)="handleAreUSureToDelete(wares)" *ngIf="wares.visible"></span>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <br>
+
+  </div>
+
+  <div *ngIf="localService.taskPalletActive['taskType'] === tasksTypes.inventoryAlco" class="alcohol-inventory">
+    <!--Блок информации по алкоголю-->
+    <div class="good-information-block" *ngIf="alcohol['name']">
+      <div class="label">
+        <span *ngIf="!alcohol['compoundAlcohol']">Алкоголь:</span>
+        <span *ngIf="alcohol['compoundAlcohol']">Составной алкоголь:</span>
+      </div>
+      <div class="value">{{alcohol['name']}}</div>
+    </div>
+
+    <!--Счетчик-->
+    <div *ngIf="alcohol['counter']" class="counter">
+      <div class="big-button">
+        <button class="btn btn-success"><span>{{alcohol['scannedAmountMarks']}}</span></button>
+        <button class="btn btn-primary"><span>{{alcohol['amount']}}</span></button>
+      </div>
+    </div>
+
+    <!--Информация по составному алкоголю-->
+    <div *ngIf="alcohol['compoundAlcohol'] && alcohol['code']" class="good-information-block">
+      <ng-container *ngFor="let compoundAlc of alcohol['compound'], let ind = index">
+        <div [ngClass]="{'success': compoundAlc['isScanned']}">
+          <div class="label">{{ind + 1}} алкоголь</div>
+          <div class="value">{{compoundAlc['name']}}</div>
+        </div>
+      </ng-container>
+    </div>
+
+
+  </div>
+
+
+</div>
+
+<button class="btn btn-primary push-right button__fixed button__fixed_round" (click)="moveToListView()">
+  <span class="glyphicon glyphicon-arrow-left"></span>
+  <span class="glyphicon glyphicon-list-alt"></span>
+</button>

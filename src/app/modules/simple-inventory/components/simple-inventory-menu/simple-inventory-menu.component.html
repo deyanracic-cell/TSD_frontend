@@ -1,0 +1,30 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container pt-5">
+  <div class="row">
+    <button
+      class="w-100 m-2"
+      mat-raised-button
+      color="primary"
+      (click)="goToSimpleInventory()">
+      Инвентаризация простая
+    </button>
+
+    <button
+      class="w-100 m-2"
+      mat-raised-button
+      color="primary"
+      (click)="goToInventoryBaseBalance()">
+      Инвентаризация простая с пересчетом
+    </button>
+  </div>
+  <div class="row">
+    <button
+      class="w-100 m-2"
+      mat-raised-button
+      color="primary"
+      (click)=backToMenu()>
+      Назад в меню
+    </button>
+  </div>
+</div>

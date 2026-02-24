@@ -1,0 +1,41 @@
+.trademark {
+  margin: 10px; }
+  .trademark .menu {
+    margin-bottom: 1%; }
+
+.table-trademark {
+  margin-top: 5%; }
+  .table-trademark table {
+    width: 100%;
+    table-layout: fixed; }
+    .table-trademark table .click-cell {
+      font-weight: 700;
+      font-family: 'Helvetica', 'Helvetica-new';
+      font-size: 1.1em; }
+  .table-trademark thead tr {
+    border-bottom: 2px solid #757575;
+    font-weight: 600; }
+  .table-trademark thead th {
+    border-right: 1px solid #757575;
+    text-align: center;
+    padding: 0.3em 0.5em;
+    word-break: break-all; }
+  .table-trademark thead th:last-child {
+    border-right: none; }
+  .table-trademark td {
+    border-right: 1px solid #757575;
+    text-align: center;
+    padding: 0.3em 0.5em;
+    font-weight: 500; }
+  .table-trademark td:last-child {
+    border-right: none; }
+  .table-trademark tr {
+    border-bottom: 1px solid #757575; }
+  .table-trademark tr:last-child {
+    border-bottom: none; }
+
+.click-cell .material-icons {
+  color: white;
+  font-size: 20px; }
+
+/*# sourceMappingURL=trademark-main-data.component.css.map */

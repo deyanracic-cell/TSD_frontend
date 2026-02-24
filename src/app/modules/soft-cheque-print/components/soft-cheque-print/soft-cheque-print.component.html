@@ -1,0 +1,39 @@
+<div class="container flex flex-column" style="height: 100vh">
+
+  <div class="margin-top-10 text-center">
+    <h2><small>{{printer ? 'Отсканируйте товары для чека' : 'Отсканируйте принтер'}}</small></h2>
+  </div>
+
+  <div class="margin-top-10">
+    <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+  </div>
+
+  <div class="text-center margin-top-10" *ngIf="printer">
+    IP: {{printer}}
+    <button mat-raised-button (click)="setPrinter()">Сменить принтер</button>
+  </div>
+
+  <div class="margin-top-10" style="height: 100%; overflow: auto">
+    <div class="grid" style="grid-template-columns: 1fr auto auto auto; align-items: center">
+      <ng-container *ngFor="let ware of wares; let index = index;">
+        <span>{{ware.name}}</span>
+        <span>{{ware.price|number:'1.2-2'}} руб</span>
+        <div class="flex" style="align-items: center">
+          <button mat-icon-button (click)="changeQuantity(index, ware.quantity - 1)"><mat-icon>chevron_left</mat-icon></button>
+          <mat-form-field appearance="outline" style="width: 30px; font-size: 10px">
+            <input matInput [ngModel]="ware.quantity" (ngModelChange)="changeQuantity(index, $event)">
+          </mat-form-field>
+          <button mat-icon-button (click)="changeQuantity(index, ware.quantity + 1)"><mat-icon>chevron_right</mat-icon></button>
+        </div>
+        <button mat-icon-button (click)="removeWare(index)"><mat-icon>close</mat-icon></button>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="flex justify-around" style="margin-top: auto; padding-bottom: 10px" *ngIf="sum as s">
+    <button mat-icon-button (click)="removeWares()"><mat-icon>delete</mat-icon></button>
+    Итого: {{s|number:'1.2-2'}} руб
+    <button mat-icon-button (click)="print()"><mat-icon>print</mat-icon></button>
+  </div>
+
+</div>

@@ -1,0 +1,88 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container py-2">
+  <div class="row">
+    <div class="col">
+      <button class="w-100"
+              mat-raised-button
+              color="primary"
+              (click)="back()">
+        <i class="fas fa-long-arrow-alt-left" style="font-size: 30px"></i>
+      </button>
+    </div>
+  </div>
+  <h5 class="text-center">Настройте формат ценников, отметьте позиции и нажмите "Печать"</h5>
+  <div class="row">
+    <div class="col-6 d-flex flex-column">
+      ФИЛЬТР:
+    </div>
+    <div class="col-6 d-flex flex-column">
+      ФИЛЬТР:
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-6 d-flex flex-column">
+      <mat-form-field>
+        <mat-select [(ngModel)]="store.WaresFilters.filterByPrinted"
+                    (selectionChange)="selectFilter(store.WaresFilters.order, $event.value)">
+          <mat-option *ngFor="let filter of filterByPrinted"
+                      [value]="filter.en">
+            {{filter.ru}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="col-6 d-flex flex-column">
+      <div>
+        <i class="fas fa-arrow-up m-3"
+           style="font-size: 30px"
+           (click)="selectFilter('price asc', store.WaresFilters.filterByPrinted)"
+           [ngClass]="store.WaresFilters.order === 'price asc' ? 'text-warning' : ''"></i>
+        <i class="fas fa-arrow-down m-3"
+           style="font-size: 30px"
+           (click)="selectFilter('price desc', store.WaresFilters.filterByPrinted)"
+           [ngClass]="store.WaresFilters.order === 'price desc' ? 'text-warning' : ''"></i>
+      </div>
+    </div>
+  </div>
+  <div class="row mb-2">
+    <div class="d-flex flex-column col-6">
+      <div>ГРУППИРОВКА:</div>
+      <mat-form-field>
+        <mat-select [(ngModel)]="store.WaresFilters.group" (selectionChange)="selectGroupFilter($event)">
+          <mat-option *ngFor="let filter of groupFilter"
+                      [value]="filter.en">
+            {{filter.ru}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="col-6 d-flex align-items-center">
+      <button mat-raised-button
+              class="w-100 bg-warning-custom"
+              [disabled]="!!!selectionWares.selected.length"
+              (click)="openTemplateModal()">
+        Формат
+      </button>
+    </div>
+    <div class="col d-flex align-items-center">
+      <button mat-raised-button
+              class="w-100 bg-success-custom"
+              [disabled]="!!!selectionWares.selected.length"
+              (click)="print()">
+        Печать
+      </button>
+    </div>
+  </div>
+  <app-segments
+    *ngIf="store.WaresFilters.group === 'segment'"
+    [selectionWares]="selectionWares"
+    [selectionSegments]="selectionSegments"
+  ></app-segments>
+  <app-wares *ngIf="store.WaresFilters.group === ''" [selectionWares]="selectionWares"></app-wares>
+  <app-sites *ngIf="store.WaresFilters.group === 'site'"
+             [selectionWares]="selectionWares"
+             [selectionRacks]="selectionRacks"
+             [selectionSites]="selectionSites"
+  ></app-sites>
+</div>

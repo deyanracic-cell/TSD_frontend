@@ -1,0 +1,75 @@
+<app-request-block-screen></app-request-block-screen>
+<are-you-sure (event)="confirmationWindow($event)"></are-you-sure>
+<app-set-date-simple (event)="editToDocumentDate($event)"></app-set-date-simple>
+
+<mat-form-field class="hidden">
+  <input matInput [matDatepicker]="myDatepicker" (dateChange)="onDateChange($event)" (dateInput)="myDatepicker.close()">
+  <mat-datepicker-toggle matSuffix [for]="myDatepicker"></mat-datepicker-toggle>
+  <mat-datepicker touchUi="true" disabled="false" #myDatepicker (opened)="onDateChange($event)"></mat-datepicker>
+</mat-form-field>
+
+<div class="container">
+
+  <div class="col mt-2">
+    <i class="fas fa-arrow-alt-left text-primary"
+       style="font-size: 34px"
+       (click)="back()">
+    </i>
+  </div>
+
+  <div *ngIf="this.apiServiceTask.taskInfo" class="text-center">
+    <h1>
+      <small>Задание: {{ this.apiServiceTask.taskInfo.num }}</small>
+      <br>
+      <small>{{ headerMessage }}</small>
+    </h1>
+  </div>
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+  <div *ngIf="checkVisibility()" class="text-center">
+    <button type='submit'
+            class='btn btn-lg btn-primary btn-block'
+            (click)="formationDocument()">
+      {{ textFormDocument }}
+    </button>
+    <button type='submit'
+            class='btn btn-lg btn-danger btn-block'
+            (click)="closeTask()">
+      {{ textDelTask }}
+    </button>
+  </div>
+  <br>
+
+  <table *ngIf="checkVisibility()" class="table-dark table-bordered w-100 mb-2">
+    <thead>
+    <tr>
+      <th class="text-center p-2">Строка</th>
+      <th class="text-center p-2">КОД</th>
+      <th class="text-center p-2"><b>Наименование</b></th>
+      <th class="text-center p-2"><b>Обьем</b></th>
+      <th class="text-center p-2"><b>Колличество</b></th>
+    </tr>
+    </thead>
+    <tbody>
+    <ng-container *ngFor="let ware of this.waresInfo">
+      <tr>
+        <td class="text-center p-2"><span>{{ware.lineNumber}}</span></td>
+        <td class="text-center p-2"><span>{{ware.waresid}}</span></td>
+        <td class="text-center p-2"><span>{{ware.waresname}}</span></td>
+        <td class="text-center p-2"><span>{{ware.unitName}}</span></td>
+        <td class="text-center p-2">{{ware.quantity}}</td>
+        <td class="text-center p-2">
+          <svg-icon src="trash-icon" [svgStyle]="{ 'width.px':32}" (click)="delWare(ware)"></svg-icon>
+        </td>
+      </tr>
+      <tr>
+        <td class="text-center p-2"
+            colspan="6">
+          <span class="text-warning" (click)="ware.barcodetype !== 'CONTROLMARK' ? editDate(ware.productionDate, ware) : null">Дата: {{(ware.productionDate | date:'dd-MM-yyyy') || '-'}}</span>
+        </td>
+      </tr>
+    </ng-container>
+    </tbody>
+  </table>
+</div>

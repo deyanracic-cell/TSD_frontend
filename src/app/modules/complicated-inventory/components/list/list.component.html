@@ -1,0 +1,54 @@
+<app-request-block-screen></app-request-block-screen>
+
+<are-you-sure (event)="handleAreYouSureResponse($event)"></are-you-sure>
+
+<div class="container">
+
+  <h1 class="text-center" *ngIf="localService.taskPalletActive && [taskTypes.inventoryAlco, taskTypes.inventoryOfMarkedGoods].includes(localService.taskPalletActive['taskType'])">
+    <small>Список позиций</small>
+  </h1>
+
+  <button class="btn btn-block btn-primary" (click)="tryToCompleteTask()"
+          [ngClass]="{'finish-task-only': localService.taskPalletActive && ![taskTypes.inventoryAlco, taskTypes.inventoryOfMarkedGoods].includes(localService.taskPalletActive['taskType'])}">
+    <span class="glyphicon glyphicon-ok"></span>
+    Завершить задание
+  </button>
+
+  <br>
+
+  <div *ngIf="localService.taskPalletActive && [taskTypes.inventoryAlco, taskTypes.inventoryOfMarkedGoods].includes(localService.taskPalletActive['taskType'])">
+    <table class="cells table-bordered table-hover table-condensed table-striped">
+      <thead>
+      <tr class="text-center">
+        <th class="text-center">Код</th>
+        <th class="text-center">Номенклатура</th>
+        <th class="text-center">Кол-во</th>
+        <th class="text-center">Ед</th>
+        <th class="text-center">
+          <span class="glyphicon glyphicon-trash"></span>
+        </th>
+      </tr>
+      </thead>
+      <tbody>
+      <ng-container *ngFor="let wares of localService.waresList">
+        <tr [ngClass]="{'compound': wares['compoundAlcohol']}">
+          <td>{{wares.code}}</td>
+          <td>{{ wares.name }}</td>
+          <td class="text-center"> {{ wares.amount }}</td>
+          <td>{{wares.unit['main'] || wares.unit['name']}}</td>
+          <td class="text-center">
+            <span class="glyphicon glyphicon-remove delete" (click)="handleAreUSureToDelete(wares)"></span>
+          </td>
+        </tr>
+      </ng-container>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <button class="btn btn-primary button_fixed" (click)="routeToScanner()">
+      <span class="glyphicon glyphicon-arrow-left"></span>
+    </button>
+  </div>
+
+</div>

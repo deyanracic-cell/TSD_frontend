@@ -1,0 +1,77 @@
+<app-request-block-screen></app-request-block-screen>
+
+<are-you-sure (event)="handleEvent($event)"></are-you-sure>
+
+<div class="container">
+
+  <div class="alert alert-danger" role="alert" *ngIf="errorMsg">
+    {{ errorMsg }}
+  </div>
+  <div class="alert alert-success" role="alert" *ngIf="successMsg">
+    {{ successMsg }}
+  </div>
+
+  <div class="text-center">
+    <h1>
+      <small>Список отсканированных позиций</small>
+    </h1>
+  </div>
+
+  <button class="btn btn-block btn-warning"
+          (click)="compliteWork()">
+    <span class="glyphicon glyphicon-ok"></span>
+    Завершить
+  </button>
+
+  <br/>
+
+  <div class="container text-center">
+    <button class="btn btn-block btn-primary"
+            (click)="goToScanComponent()">
+      <span class="glyphicon glyphicon-arrow-left"></span>
+      Вернуться к сканированию
+    </button>
+  </div>
+
+  <br/>
+
+  <table *ngIf="waresSet != []" class="cells table-bordered table-hover table-condensed">
+    <thead>
+    <tr>
+      <th class="text-center">#</th>
+      <th class="text-center">Код</th>
+      <th class="text-center">Название</th>
+      <th class="text-center">Кол-во</th>
+      <th class="text-center">
+        <span class="glyphicon glyphicon-trash"
+              aria-hidden="true"
+              title="Действия"></span>
+      </th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let wares of waresSet; let idx = index">
+      <td class="text-center">{{ idx + 1 }}</td>
+      <td class="text-center">{{ wares.wcode }}</td>
+      <td class="text-center">
+        <span class="text-info"
+              style="cursor: pointer">
+           <small><b>{{ wares.name | limitLength: '20' }}</b></small>
+        </span>
+      </td>
+      <td class="text-center">
+        <button class="btn btn-default btn-sm"
+                style="width: 60px;">
+          {{ wares.quantity }}
+        </button>
+      </td>
+      <td class="text-center">
+        <button class="btn btn-default btn-sm"
+                (click)="removePosition(wares)">
+          <span class="glyphicon glyphicon-remove-circle"></span>
+        </button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>

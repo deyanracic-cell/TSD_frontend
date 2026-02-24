@@ -1,0 +1,21 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div *ngIf="site && site['object'] && site['object']['position']" class="message-spvs">
+
+  <div *ngIf="!showActionButton">
+    <h1 class="header">
+      <small>
+        {{messageText}}
+      </small>
+    </h1>
+    <br>
+      <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+    <br>
+  </div>
+
+  <div *ngIf="showActionButton" class="action-button">
+    <button class="btn btn-success" *ngIf="site['status'] === 'PREPARATION'" (click)="changeTaskStatus('PREPARATION')">Начать задание</button>
+    <button class="btn btn-success" *ngIf="site['status'] === 'PERFORMED'" (click)="changeTaskStatus('PERFORMED')">Закончить задание</button>
+  </div>
+
+</div>

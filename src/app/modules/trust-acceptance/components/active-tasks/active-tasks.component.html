@@ -1,0 +1,18 @@
+<app-request-block-screen></app-request-block-screen>
+<div *ngIf="!load" class="active-tasks">
+  <div class="task-name">
+    <span>Выбирете задание из списка отложенных или создайте новое</span>
+  </div>
+  <div class="tasks-list" *ngIf="taskAvailable">
+    <ng-container *ngFor="let task of taskAvailable['tasks']">
+      <div class="task-card btn" [ngClass]="{'btn-success': task['status'] === 'PERFORMED', 'btn-warning': task['status'] !== 'PERFORMED'}" (click)="chooseTask(task)">
+        <div class="guid"><span>{{task['partner']['name']}}</span></div>
+        <div class="status"><span>{{task['nameToDisplay']}}</span></div>
+      </div>
+    </ng-container>
+  </div>
+  <div class="skip-button">
+    <button class="btn btn-success" (click)="goToChooseDocuments()"><i class="material-icons">add</i></button>
+    <!--<button class="btn btn-success" (click)="goToChooseContractors()"><i class="material-icons">add</i></button>-->
+  </div>
+</div>

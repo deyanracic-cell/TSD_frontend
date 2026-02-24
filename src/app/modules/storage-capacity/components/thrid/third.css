@@ -1,0 +1,60 @@
+.third .total-left {
+  border-bottom: 1px solid #9E9E9E;
+  padding: 5px 0; }
+  .third .total-left .label {
+    color: #9E9E9E; }
+  .third .total-left .value {
+    text-align: center; }
+  .third .total-left .btn {
+    width: 100%;
+    position: relative;
+    height: 55px;
+    display: flex; }
+  .third .total-left .btn .label {
+    position: absolute;
+    left: 0;
+    top: 0; }
+  .third .total-left .btn .value {
+    margin: auto; }
+.third .total-left:last-child {
+  border-bottom: none; }
+.third .assort button {
+  width: inherit !important;
+  min-width: 45px; }
+.third .warning {
+  color: #f39c12; }
+.third .thrid_el {
+  padding: 0; }
+  .third .thrid_el p {
+    padding: 5px 10px; }
+
+li {
+  width: 100%;
+  position: relative;
+  height: 55px;
+  display: flex; }
+
+li .label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #9E9E9E; }
+
+li .value {
+  margin: auto; }
+
+li .code {
+  width: 20%;
+  display: flex; }
+
+li .name {
+  width: 80%;
+  display: flex; }
+
+li .name span, li .code span {
+  margin: auto; }
+
+.white {
+  color: white !important; }
+
+/*# sourceMappingURL=third.css.map */

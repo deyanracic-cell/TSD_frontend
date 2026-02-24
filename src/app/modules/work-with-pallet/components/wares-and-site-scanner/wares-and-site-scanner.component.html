@@ -1,0 +1,27 @@
+<!--<calculator-for-piece (changeOn)="handleCalc($event)"></calculator-for-piece>-->
+<!--<calculator-for-weight (changeOn)="handleCalc($event)"></calculator-for-weight>-->
+
+<div class="container text-center">
+
+  <div class="alert alert-danger" role="alert" *ngIf="errorMsg">
+    {{ errorMsg }}
+  </div>
+  <div class="alert alert-success" role="alert" *ngIf="successMsg">
+    {{ successMsg }}
+  </div>
+
+  <div class="page-header text-center">
+    <h1>
+      <small>{{ _msg }}</small>
+    </h1>
+  </div>
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+  <h3>
+  {{ _wares.name }}
+  <br>
+    <small>в количестве: </small> {{ _quantity }} <small>{{ _wares['isWeight'] | units }}</small>
+  </h3>
+
+</div>

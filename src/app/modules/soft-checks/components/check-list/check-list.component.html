@@ -1,0 +1,30 @@
+<div class="container text-center">
+  <br>
+  <div class="btn-group" role="group" aria-label="...">
+    <button type="button" class="btn btn-default" [ngClass]="active1" (click)="handleBtnClick('yesterday')">Вчера</button>
+    <button type="button" class="btn btn-default" [ngClass]="active2" (click)="handleBtnClick('today')">Сегодня</button>
+    <button type="button" class="btn btn-default" (click)="handleBtnClick('new')">
+      <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <br>
+  <br>
+
+  <table class="cells table table-bordered table-condensed text-center">
+    <thead>
+      <th class="text-center">ШК чека</th>
+      <th class="text-center">Дата создания</th>
+      <th class="text-center">Печать</th>
+    </thead>
+    <tbody>
+      <tr *ngFor="let check of cartService.checks">
+        <td (click)="viewCheck(check)">{{ cartService.prefix + check['barcode'] }}</td>
+        <td>{{ check['create_date'] | dateToString: 'with time' }}</td>
+        <td class="text-center"  (click)="showBarcode(check['barcode'])">
+          <i class="material-icons md-48">image</i>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

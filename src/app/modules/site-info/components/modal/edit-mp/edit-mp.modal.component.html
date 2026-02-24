@@ -1,0 +1,30 @@
+<div *ngIf="showWindow" class="modal fade show in" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h4 class="modal-title">Корректировка местоположения</h4>
+            </div>
+
+            <div class="modal-body">
+                <input  type='text'
+                        class='form-control input-lg'
+                        [(ngModel)]="_barcode"
+                        id="PUTbarcode"
+                        placeholder='Введите штрихкод паллета' />
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-default pull-left" type="button" (click)="scanBarcode()">
+                    <span class="glyphicon glyphicon-camera">
+                        <!--tooltip="Сканировать камерой"                        -->
+                    </span>
+                </button>
+                <button class="btn btn-primary" type="button" (click)="ok()">Подтвердить</button>
+                <button class="btn btn-warning" type="button" (click)="cancel()">Отмена</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+

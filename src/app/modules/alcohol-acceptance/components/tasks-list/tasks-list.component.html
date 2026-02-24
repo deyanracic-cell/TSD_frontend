@@ -1,0 +1,24 @@
+<div class="container">
+  <div class="row">
+    <h5 style="text-align: center">Список заданий</h5>
+  </div>
+  <div class="row scroll-block-wrapper">
+    <mat-list class="scroll-block">
+      <mat-list-item *ngFor="let task of tasks$ | async"> 
+        <button 
+                (click)="openTask(task)"
+                style="width: 100%;overflow: hidden;text-overflow: ellipsis;" 
+                mat-stroked-button
+                [color]="task.status === statuses.suspended? 'lemon': 'green'"
+        >
+          {{task.name || 'Не имени'}}
+        </button>
+      </mat-list-item>
+    </mat-list>
+  </div>
+  <div class="button-control">
+    <button class="btn btn-success" (click)="navigateDocs()">
+      <span class="glyphicon glyphicon-plus"></span>
+    </button>
+  </div>
+</div>

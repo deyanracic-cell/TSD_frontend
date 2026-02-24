@@ -1,0 +1,174 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div *ngIf="load === false" class="container" >
+
+<div>
+    <div class="date-selector-menu">
+      <app-date-selector-menu></app-date-selector-menu>
+    </div>
+     <div class="shop-rep-menu">
+       <app-shop-report-menu (changedMode)="todayModeIsChanged($event)"></app-shop-report-menu>
+     </div>
+  <div *ngIf="_shopReportDataService._shopMode !=='План'">
+  <div *ngIf="_shopReportDataService._optSelect === 'all'" class="table-today-all">
+    <table  class="table-striped table-hover">
+      <thead>
+        <tr class="to_head">
+          <th>&#8721;</th>
+          <th >{{sumArt |  numFormat: 'numSpace'}}</th>
+          <th >{{sumTo | numFormat: 'toFixed0' |  numFormat: 'numSpace'}}</th>
+        </tr>
+
+        <tr >
+          <th (click)="sortByValues('olapCode')">ГМ
+            <span *ngIf="(sortValue === 'olapCode' || sortValue === 'shopNumb') && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+            <span *ngIf="(sortValue === 'olapCode' || sortValue === 'shopNumb') && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+          <th (click)="sortByValues('Count')">Чеки
+            <span *ngIf="sortValue === 'Count' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+            <span *ngIf="sortValue === 'Count' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+          <th (click)="sortByValues('Sum')">Суммма ТО
+            <span *ngIf="sortValue === 'Sum' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+            <span *ngIf="sortValue === 'Sum' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of summaryCashData; let i = index">
+          <td [ngClass]="{'shopColorRed': item.errMsg === 'Не удалось получить данные с сервера'}" (press)="press($event, item)">
+            {{ item.shopNumb}}
+          </td>
+          <td>
+            <span *ngIf="item.errMsg !== 'Не удалось получить данные с сервера'">
+              {{ (item.Count ? item.Count : 0) |  numFormat: 'numSpace' }}
+            </span>
+            <span *ngIf="item.errMsg === 'Не удалось получить данные с сервера'">
+              ?
+            </span>
+          </td>
+          <td>
+            <span *ngIf="item.errMsg !== 'Не удалось получить данные с сервера'">
+              {{ ((item['Sum'] ? item['Sum'] : 0) / 100)| numFormat: 'toFixed0' |  numFormat: 'numSpace' }}
+            </span>
+            <span *ngIf="item.errMsg === 'Не удалось получить данные с сервера'">
+              ?
+            </span>
+          </td>
+        </tr>
+      </tbody>
+       <!--<tfoot >-->
+            <!--<tr>-->
+              <!--<th>Итого</th>-->
+              <!--<th >{{sumArt |  numFormat: 'numSpace'}}</th>-->
+              <!--<th >{{sumTo | numFormat: 'toFixed0' |  numFormat: 'numSpace'}}</th>-->
+            <!--</tr>-->
+        <!--</tfoot>-->
+    </table>
+  </div>
+
+  <div *ngIf="_shopReportDataService._optSelect !== 'all'" class="table-today-segment">
+     <table class="table-striped table-hover">
+          <thead>
+          <tr class="to_head">
+            <th>&#8721;</th>
+            <th colspan="2">{{sumTo | numFormat: 'toFixed0' | numFormat:'numSpace'}}</th>
+            <th >{{sumArt  | numFormat:'numSpace'}}</th>
+            <th colspan="2">{{sumClt | numFormat:'numSpace'}}</th>
+          </tr>
+
+            <tr>
+              <th (click)="sortByValues('olapCode')">
+                <span *ngIf="_shopReportDataService._optSelect === 'segment'">ГМ</span>
+                <span *ngIf="_shopReportDataService._optSelect === 'shop'">Сегмент</span>
+                <span *ngIf="(sortValue === 'shopNumb' || sortValue === 'segmentName')  && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+                <span *ngIf="(sortValue === 'shopNumb' || sortValue === 'segmentName') && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+              </th>
+              <th (click)="sortByValues('amountper')" colspan="2">ТО / Доля р
+                <span *ngIf="sortValue === 'amountper' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+                <span *ngIf="sortValue === 'amountper' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+              </th>
+              <th (click)="sortByValues('cntarticul')">Арт.
+                <span *ngIf="sortValue === 'cntarticul' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+                <span *ngIf="sortValue === 'cntarticul' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+              </th>
+              <th (click)="sortByValues('cntper')" colspan="2">Клиенты / %
+                <span *ngIf="sortValue === 'cntper' && sortCounter == true" class="material-icons">keyboard_arrow_down</span>
+                <span *ngIf="sortValue === 'cntper' && sortCounter == false" class="material-icons">keyboard_arrow_up</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of fSummaryData; let i = index">
+              <td [ngClass]="{'shopColorRed': item.errMsg === 'Не удалось получить данные с сервера', 'shopColorYellow': item.errMsg === 'Данных по сегменту не найдено'}"
+                  (press)="press($event, item)">
+                <span *ngIf="_shopReportDataService._optSelect === 'segment'">
+                  {{ item.shopNumb}}
+                </span>
+                <span *ngIf="_shopReportDataService._optSelect === 'shop'" (click)="showTooltip($event, item.segmentName)">
+                  {{ item.segmentName.slice(0,4)}}
+                </span>
+              </td>
+              <td >
+                <span *ngIf="item.errMsg !== 'Не удалось получить данные с сервера'">
+                  {{ ((item.amount ? item.amount : 0) / 100) | numFormat: 'toFixed0' | numFormat: 'numSpace' }}
+                </span>
+                <span *ngIf="item.errMsg === 'Не удалось получить данные с сервера'">
+                 ?
+                </span>
+              </td>
+              <td>
+                <span *ngIf="item.errMsg !== 'Не удалось получить данные с сервера'"
+                      [ngClass]="{'shopColorRed': item.amountper <= -3, 'shopColorGreen': item.amountper >= 10}">
+                  {{ (item.amountper ? item.amountper : 0) | numFormat: 'toFixed2' }}
+                </span>
+                <span *ngIf="item.errMsg === 'Не удалось получить данные с сервера'">
+                  ?
+                </span>
+              </td>
+              <td>
+                <span *ngIf="item.errMsg !== 'Не удалось получить данные с сервера'">
+                  {{ item.cntarticul ? item.cntarticul : 0}}
+                </span>
+                <span *ngIf="item.errMsg === 'Не удалось получить данные с сервера'">
+                  ?
+                </span>
+              </td>
+              <td>
+                <span *ngIf="item.errMsg !== 'Не удалось получить данные с сервера'">
+                  {{ item.cntpurchase ? item.cntpurchase : 0}}
+                </span>
+                <span *ngIf="item.errMsg === 'Не удалось получить данные с сервера'">
+                  ?
+                </span>
+              </td>
+              <td>
+                <!--<span *ngIf="item.errMsg !== 'Не удалось получить данные с сервера'"-->
+                      <!--[ngClass]="{'shopColorRed': item.cntper <= -3, 'shopColorGreen': item.cntper >= 10}">-->
+                <span *ngIf="item.errMsg !== 'Не удалось получить данные с сервера'">
+                  {{ (item.cntper ? item.cntper : 0) | numFormat: 'toFixed2' }}
+                </span>
+                <span *ngIf="item.errMsg === 'Не удалось получить данные с сервера'">
+                  ?
+                </span>
+              </td>
+            </tr>
+          </tbody>
+           <!--<tfoot >-->
+            <!--<tr>-->
+              <!--<th>{{ fSummaryData.length }}</th>-->
+              <!--<th colspan="2">{{sumTo | numFormat: 'toFixed0' | numFormat:'numSpace'}}</th>-->
+              <!--<th >{{sumArt  | numFormat:'numSpace'}}</th>-->
+              <!--<th colspan="2">{{sumClt | numFormat:'numSpace'}}</th>-->
+            <!--</tr>-->
+        <!--</tfoot>-->
+     </table>
+  </div>
+  </div>
+    <div class="today-plan-chart" *ngIf="_shopReportDataService._shopMode ==='План'">
+        <app-plan-execution-chart></app-plan-execution-chart>
+    </div>
+</div>
+   <span [ngStyle]="{left: tooltip.posLeft, top: tooltip.posTop, opacity: tooltip.opacity}" class="ngtooltip">{{ tooltip.title }}</span>
+</div>
+

@@ -1,0 +1,38 @@
+<app-request-block-screen></app-request-block-screen>
+
+<are-you-sure-modal (changeOnAreYouSure)="changeOnAreYouSure($event)"></are-you-sure-modal>
+<edit-mp-modal (changeOn)="handleEdit($event)"></edit-mp-modal>
+
+<div class="container text-center">
+
+  <h1>
+    <small>Отсканируйте ШК местоположения</small>
+  </h1>
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event);" [hidden]="!findIsNeeded"></find>
+
+  <div class="row">
+    <div class="col-md-12 col-xs-12">
+      <div class="col-md-12 col-xs-12 align-center">
+        <h3 class="text-center">{{ _scope.tableHeader }}</h3>
+      </div>
+    </div>
+  </div>
+
+    <div class="row row-eq-height" *ngFor="let rowId of _scope.dataKeys">
+      <span class="col-md-12 col-xs-12 container-fluid text-center">
+        <div *ngFor="let mp of _scope.data[rowId]" class="col-md-{{12 / _scope.cols}} col-xs-{{12 / _scope.cols}} text-center row-cell">
+          <div *ngIf="mp.mpNum != null">
+            <h4 (click)="pv && openEditMpWindow(mp)" class="text-left">
+                {{ mp.printTitle }}
+            </h4>
+            <hr/>
+              <button class="btn btn-default btn-block btn-small-pdn" [disabled]="pvTest(pallet['fullName'])" type="button" (click)="pv && areYouSureModal(pallet['fullName'])" *ngFor="let pallet of mp.pallets">
+                  {{ pallet.shortName }}
+              </button>
+          </div>
+        </div>
+      </span>
+    </div>
+
+</div>

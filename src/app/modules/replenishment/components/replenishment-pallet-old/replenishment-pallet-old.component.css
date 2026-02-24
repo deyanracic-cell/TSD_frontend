@@ -1,0 +1,8 @@
+.rest-cart td {
+  border-color: white;
+}
+
+.text-overflow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

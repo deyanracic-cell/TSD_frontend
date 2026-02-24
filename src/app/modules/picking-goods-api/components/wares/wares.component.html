@@ -1,0 +1,82 @@
+<app-request-block-screen></app-request-block-screen>
+
+<app-confirm-next-pallet (changeOn)="handleConfirmNextPallet($event)"></app-confirm-next-pallet>
+<calculator-for-piece (changeOn)="getAmount($event)"></calculator-for-piece>
+<calculator-for-weight (changeOn)="getAmount($event)"></calculator-for-weight>
+<app-pause (changeOn)="handlePausePicking($event)"></app-pause>
+
+<are-you-sure (event)="handleAreYouSure($event)"></are-you-sure>
+
+<div class="container text-center">
+
+  <br>
+  <h1>
+    <small style="margin-left: 5px;">{{ header }}</small>
+  </h1>
+
+  <div class="container">
+    <h1 class="text-center pull-left">
+      <small>
+        {{ pickingGoodsApiService.virtualPallet }}
+      </small>
+    </h1>
+    <button style="margin-top: 25px"
+            color="primary"
+            class="btn btn-primary pull-right"
+            (click)="tryToCreatePallet()" >
+      <span class="glyphicon glyphicon-plus"></span>
+    </button>
+  </div>
+
+  <br *ngIf="waresForAnotherPallet">
+  <h4 *ngIf="waresForAnotherPallet" style="color: #00bc8c">
+    <span class="glyphicon glyphicon-exclamation-sign"></span>
+    {{ waresForAnotherPallet.name | limitLength: '30' }}
+    <span class="glyphicon glyphicon-exclamation-sign"></span>
+  </h4>
+  <br *ngIf="waresForAnotherPallet">
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="handleWaresBarcode($event)"></find>
+
+  <h4>
+    <small>Список товаров отборки <span class="glyphicon glyphicon-arrow-down"></span> </small>
+    <br>
+    <small>(Нажмите на позицию, если ее нет на паллете)</small>
+  </h4>
+  <table class="cells table-bordered table-condensed text-center">
+    <thead>
+    <td>#</td>
+    <td>Код товара</td>
+    <td>Наименование</td>
+    <td>Отборка</td>
+    </thead>
+    <tbody>
+    <tr *ngFor="let item of activeWares; let idx = index"
+        [ngClass]="item.class" >
+      <td>{{ idx+1 }}</td>
+      <td>{{ item.code }}</td>
+      <td>{{ item.name }}</td>
+      <td *ngIf="item.class !=='success'">
+        {{ item.total }}
+        <span class="glyphicon glyphicon-arrow-right"></span>
+        {{ item.picking }}
+      </td>
+      <td *ngIf="item.class ==='success'">
+        <span class="glyphicon glyphicon-ok"></span>
+        ({{ item.total }})
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <button class="btn btn-success" (click)="handleNextPalletBtn()">
+    Перейти на следующий паллет
+  </button>
+
+  <br>
+
+  <button class="btn btn-primary" style="margin: 20px auto" (click)="setPause()">
+    Приостановить отборку
+  </button>
+
+</div>

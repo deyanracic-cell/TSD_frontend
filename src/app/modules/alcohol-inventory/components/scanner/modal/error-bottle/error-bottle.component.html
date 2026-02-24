@@ -1,0 +1,29 @@
+<div *ngIf="_showWindow" class="modal fade show in" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h4 class="modal-title">{{ _textHeader }}</h4>
+            </div>
+
+            <div class="modal-body">
+                <div class="text-center">
+                    <button class="btn btn-lg btn-block"
+                            (click)="pullOffBottle()">
+                        {{ _btn.one }}
+                    </button>
+                    <button class="btn btn-lg btn-block"
+                            (click)="returnToScan()">
+                        {{ _btn.two }}
+                    </button>
+                </div>
+            </div>
+
+            <!--<div class="modal-footer">
+                <button class="btn btn-primary" type="button" (click)="ok()">Да, завершить</button>
+                <button class="btn btn-warning" type="button" (click)="cancel()">Отмена</button>
+            </div>-->
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+<h4 class="text-center mb-3">Выберите вариант работы с товарами на паллете-перемещения ...</h4>
+<button class="btn btn-primary w-100 mb-3"
+        (click)="returnWares()"
+        style="font-size: 14px">
+  Вернуть весь товар на места/паллеты источники
+</button>
+<button class="btn btn-primary w-100 mb-3"
+        (click)="moveWaresOnAnotherPackingList()"
+        style="font-size: 14px">
+  Переместить весь товар на другой пакинг-лист
+</button>
+<button class="btn btn-danger w-100"
+        (click)="cancel()"
+        style="font-size: 14px">
+  Отмена
+</button>

@@ -1,0 +1,27 @@
+<mat-toolbar *ngIf="interfaces" color="accent">
+  <ng-container *ngFor="let i of interfaces; let l = last">
+    <mat-toolbar-row (click)="clickInterface(i)">
+      <span style="text-overflow: ellipsis">{{i.name}}</span>
+      <span style="margin-left: auto">
+        <button mat-icon-button (click)="clickEdit(i)"><mat-icon>edit</mat-icon></button>
+        <!--<button mat-icon-button (click)="clickDelete(i)"><mat-icon>clear</mat-icon></button>-->
+      </span>
+    </mat-toolbar-row>
+    <mat-divider *ngIf="!l"></mat-divider>
+  </ng-container>
+</mat-toolbar>
+
+<ng-template #confirmation let-data>
+  <h2 mat-dialog-title>Вы действительно хотите удалить интерфейс {{data.name}}?</h2>
+  <mat-dialog-content>
+    Действие необратимо
+  </mat-dialog-content>
+  <mat-dialog-actions class="flex justify-around">
+    <button mat-raised-button [mat-dialog-close]="false">Нет</button>
+    <button mat-raised-button [mat-dialog-close]="true" color="warn">Удалить</button>
+    <!--<div >
+      <button mat-raised-button [mat-dialog-close]="false" color="warn">Нет</button>
+      <button mat-raised-button [mat-dialog-close]="true" color="primary">Удалить</button>
+    </div>-->
+  </mat-dialog-actions>
+</ng-template>

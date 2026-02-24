@@ -1,0 +1,95 @@
+.fixed-button {
+    overflow: hidden;
+    background-color: #333;
+    position: fixed;
+    bottom: 15px;
+}
+
+.max-width {
+  width: 100%;
+}
+.margin-main {
+  margin-top: 10px;
+}
+
+.text_main {
+  font-size: calc( (100vw - 50vw)/(1280 - 480) * (24 - 16) + 16px);;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.max-height {
+  height: 100%;
+}
+
+.height-head {
+  height: 5%;
+}
+
+.height-chart {
+  height: 80%;
+}
+
+.height-button {
+  height: 5%;
+}
+.width-button {
+  width: 20%;
+}
+
+.height-button ul {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+}
+
+.left-floating {
+  float: left;
+}
+.right-floating {
+  float: right;
+}
+
+.btn-sm, .btn-group-sm > .btn {
+  padding: 0;
+}
+
+.margin-button {
+  margin-top: 5px;
+}
+.button-pad{
+  padding: 4px;
+}
+
+.btn:hover{
+  background-color: #757575;
+}
+.btn{
+  background-color: #3d3d3d;
+  padding: 2px 5px;
+}
+
+.background-but{
+  background-color: #00a379;
+}
+
+.preloader-margin {
+  margin-top: 10px;
+}
+.padding-button{
+  padding-right: 8px;
+  padding-top: 8px;
+}
+.margin-between-button {
+  margin-right: 1px;
+}
+.small-but {
+  height: 40px;
+  width: 50px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+.big-but {
+  height: 40px;
+  width: 60px;
+}
+

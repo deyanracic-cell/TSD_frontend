@@ -1,0 +1,71 @@
+<picking-problem-modal (changeOn)="handleMissingWares($event)"></picking-problem-modal>
+<not-enough (changeOn)="handleNotEnoughQuantity($event)"></not-enough>
+<calculator-for-piece (changeOn)="getAmount($event)"></calculator-for-piece>
+<calculator-for-weight (changeOn)="getAmount($event)"></calculator-for-weight>
+
+<div class="container text-center" *ngIf="!_completeTask">
+    <div class="alert alert-danger" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+    <br>
+    <h1>
+        <small style="margin-left: 5px;">{{ header }}</small>
+        <br>
+        <small>
+            <span class="glyphicon glyphicon-arrow-down"></span>
+        </small>
+    </h1>
+    <hr>
+
+    <h3>
+        {{ goal['name'] }}
+    </h3>
+    <hr>
+    <h3>
+        <small>в количестве</small> {{ goal['order'] + ' ' + units }}
+    </h3>
+
+    <hr>
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="handleWaresBarcode($event)"></find>
+
+    <br>
+
+    <button class="btn btn-primary"
+            color="primary"
+            (click)="solveProblem()">
+        {{ btnText }}
+    </button>
+
+    <br>
+
+    <h1 *ngIf="selectedAmount > 0">
+        <small>
+            Отобрано: {{ selectedAmount }}
+        </small>
+    </h1>
+
+    <h1 class="text-center">
+        <small>
+            {{ showBarcodePA }}
+        </small>
+    </h1>
+
+    <div class="navbar-fixed-bottom text-left" style="margin: 5px">
+        <button mat-raised-button
+                color="primary"
+                (click)="createPalletBtn()" >
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+
+</div>
+
+<div class="container text-center" *ngIf="_completeTask">
+    <div class="alert alert-danger" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+    <button mat-raised-button
+            color="accent"
+            (click)="completeTask()" >
+        {{ btnCmplText }}
+    </button>
+</div>

@@ -1,0 +1,37 @@
+<div>
+  <div class="row mb-2">
+    <div class="col">
+      <p>Количество изменяемых позиций: {{this.data.defaultValue.toString()}}</p>
+      <p>Формат: {{this.data.format}}</p>
+      <mat-form-field style="font-size: 24px">
+        <input matInput readonly [value]="value">
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="row mb-2">
+    <div class="col-4 d-flex justify-content-center align-items-center" style="min-width: 50px;
+         min-height: 70px;
+         font-size: 20px" *ngFor="let value of [1, 2, 3, 4, 5, 6, 7, 8, 9, 'x', 0, '-']" (click)="inputValue(value)">
+      <ng-container *ngIf="value !== 'x' && value !== '-'">
+        {{value}}
+      </ng-container>
+      <ng-container *ngIf="value === 'x'">
+        <i class="fas fa-times"></i>
+      </ng-container>
+      <ng-container *ngIf="value === '-'">
+        <i class="fas fa-backspace"></i>
+      </ng-container>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-6">
+      <button mat-raised-button (click)="dialogRef.close()" class="w-100 bg-warning">Отмена
+      </button>
+    </div>
+    <div class="col-6">
+      <button mat-raised-button [disabled]="!valid(value)" (click)="dialogRef.close(value)"
+        class="w-100 bg-success">Принять
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,95 @@
+<div class="container-fluid">
+
+  <div class="margin-top-10 flex justify-around">
+    <button type="button" mat-raised-button color="accent" [matMenuTriggerFor]="filterMenu">Фильтр</button>
+    <mat-menu #filterMenu="matMenu">
+      <mat-selection-list (click)="$event.stopPropagation()" [(ngModel)]="filters">
+        <mat-list-option value="Не взят">Не взят</mat-list-option>
+        <mat-list-option value="В работе">В работе</mat-list-option>
+        <mat-list-option value="Отобран">Отобран</mat-list-option>
+      </mat-selection-list>
+    </mat-menu>
+    <button type="button" mat-raised-button color="primary" (click)="getOrders()">Обновить</button>
+  </div>
+
+  <div class="margin-top-10">
+    <table class="table table-bordered table-condensed cells">
+      <thead>
+      <tr>
+        <th>Заказ</th>
+        <th>Отборки</th>
+        <th>Зоны</th>
+        <th>Не взятых зон</th>
+        <th>Позиций</th>
+        <th>Отобрано</th>
+        <th>Отсутствует</th>
+        <th>Замены</th>
+        <th>Статус</th>
+        <th></th>
+      </tr>
+      </thead>
+      <tbody>
+      <ng-container *ngFor="let order of orders">
+        <ng-container *ngIf="order | ishopOrdersManagementStatus as status">
+          <ng-container *ngIf="inArray(status, filters)">
+            <tr (click)="expandOrder(order)" [ngClass]="trClassOrder(status)">
+              <td>{{order['order_id']}}</td>
+              <td>{{order.pickings?.length}}</td>
+              <td>{{order.zonesCount}}</td>
+              <td>{{order.freeZonesCount}}</td>
+              <td>{{order.wares_info?.count}}</td>
+              <td>{{order.wares_info?.picked}}</td>
+              <td>{{order.wares_info?.absent}}</td>
+              <td>{{order.wares_info?.replaced}}</td>
+              <td>{{status}}</td>
+              <td></td>
+            </tr>
+            <ng-container *ngIf="orderExpand[order.order_id]">
+              <ng-container *ngFor="let picking of order.pickings || []; let i = index">
+                <tr [ngClass]="trClassPicking(picking.active)">
+                  <td></td>
+                  <td>Отборка №{{i + 1}} - {{picking.user?.fio}}</td>
+                  <td>{{picking.zones?.length || 0}}</td>
+                  <td></td>
+                  <td>{{picking.zonesTotal?.count}}</td>
+                  <td>{{picking.zonesTotal?.picked}}</td>
+                  <td>{{picking.zonesTotal?.absent}}</td>
+                  <td>{{picking.zonesTotal?.replaced}}</td>
+                  <td>{{picking.active ? 'В работе' : 'Отобран'}}</td>
+                  <td class="text-center">
+                    <button type="button" mat-icon-button color="warn" (click)="deletePicking(picking)">
+                      <mat-icon color="warn">close</mat-icon>
+                    </button>
+                  </td>
+                </tr>
+                <ng-container *ngFor="let zone of picking.zones || []">
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>{{zone.name}}</td>
+                    <td></td>
+                    <td>{{order['zones'][zone['id']].count}}</td>
+                    <td>{{order['zones'][zone['id']].picked}}</td>
+                    <td>{{order['zones'][zone['id']].absent}}</td>
+                    <td>{{order['zones'][zone['id']].replaced}}</td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<ng-template #confirmDeletePickingDialog let-data>
+  <h2 mat-dialog-title>Расформировать отборку?</h2>
+  <mat-dialog-actions class="flex justify-around">
+    <button type="button" mat-icon-button color="warn" [mat-dialog-close]="false"><mat-icon color="warn">close</mat-icon></button>
+    <button type="button" mat-icon-button color="primary" [mat-dialog-close]="true"><mat-icon color="primary">done</mat-icon></button>
+  </mat-dialog-actions>
+</ng-template>

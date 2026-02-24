@@ -1,0 +1,82 @@
+[prod_servers_minimarkets]
+  10.18.0.31
+
+[prod_servers_rc]
+  rc-hms-mobile
+
+[test_contre]
+  172.19.0.16 ansible_user=dev
+
+[prod_servers_discounters]
+  d00-hms-mobile
+  d00-hms-mobile01
+  d00-hms-mobile02
+  d00-hms-mobile03
+  d00-hms-mobile04
+  d00-hms-mobile05
+  d00-hms-mobile06
+  d00-hms-mobile07
+  d00-hms-mobile08
+  d00-hms-mobile09
+  d00-hms-mobile10
+  d00-hms-mobile11
+  d00-hms-mobile12
+  d00-hms-mobile14
+  d00-hms-mobile21
+  d00-hms-mobile22
+  d00-hms-mobile23
+  d00-hms-mobile24
+  d00-hms-mobile25
+  d00-hms-mobile26
+  d00-hms-mobile27
+  d00-hms-mobile31
+  d00-hms-mobile32
+  d00-hms-mobile33
+  d00-hms-mobile41
+  d00-hms-mobile42
+  d00-hms-mobile43
+  d00-hms-mobile51
+  d00-hms-mobile52
+
+[prod_servers_supermarkets]
+#  s1-hms-mobile
+#  s2-hms-mobile
+#  s3-hms-mobile
+#  s4-hms-mobile
+#  s5-hms-mobile
+#  s6-hms-mobile
+#  s7-hms-mobile
+#  s8-hms-mobile
+#  s9-hms-mobile
+#  s10-hms-mobile
+#  s11-hms-mobile
+#  s12-hms-mobile
+#  s13-hms-mobile
+#  s14-hms-mobile
+#  s15-hms-mobile
+#  s16-hms-mobile
+#  s17-hms-mobile
+#  s18-hms-mobile
+#  s19-hms-mobile
+#  s20-hms-mobile
+#  s21-hms-mobile
+  s22-hms-mobile
+#  s23-hms-mobile
+#  s24-hms-mobile
+#  s25-hms-mobile
+#  s26-hms-mobile
+#  s27-hms-mobile
+#  s31-hms-mobile
+#  s32-hms-mobile
+#  s33-hms-mobile
+#  s47-hms-mobile
+#  s48-hms-mobile
+#  s69-hms-mobile
+#  s00-hms-mobile04
+#  s00-hms-mobile05
+#  s00-hms-mobile06
+#  s00-hms-mobile07
+#  s00-hms-mobile08
+#  s00-hms-mobile09
+#  s00-hms-mobile11
+#  s00-hms-mobile28

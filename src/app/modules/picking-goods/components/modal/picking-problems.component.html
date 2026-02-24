@@ -1,0 +1,26 @@
+<div *ngIf="showWindow" class="modal fade show in" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">{{ header }}</div>
+
+            <div class="modal-body text-center">
+                <p>Вы уверены, что данной позиции ({{ wares.name }}) нет на паллете?</p>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary"
+                        color="accent"
+                        (click)="confirm()">
+                    {{ textBtnFooter1 }}
+                </button>
+                <button class="btn btn-primary"
+                        color="primary"
+                        (click)="close()">
+                    {{ textBtnFooter2 }}
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

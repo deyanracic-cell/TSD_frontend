@@ -1,0 +1,24 @@
+<app-query-progress-bar></app-query-progress-bar>
+
+<div class="container text-center" (swipeleft)="swipe($event)">
+
+  <div class="page-header text-center">
+    <h1>Задания <br/>
+      <small>Нажмите, чтобы начать выполнение</small>
+    </h1>
+  </div>
+
+  <ul class="nav nav-pills nav-stacked flex-column">
+    <li class="{{menuItem.class}}" *ngFor="let menuItem of this.menuService.menuList">
+      <button class="btn btn-block" (click)="openMenuItem(menuItem.typecode, menuItem.name)">
+        {{ menuItem.name }}
+      </button>
+    </li>
+    <li>
+      <button class="btn btn-block" (click)="closeSession()">
+        Закрыть рабочую сессию
+      </button>
+    </li>
+  </ul>
+
+</div>

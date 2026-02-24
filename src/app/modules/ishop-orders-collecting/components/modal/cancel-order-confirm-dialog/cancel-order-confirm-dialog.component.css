@@ -1,0 +1,23 @@
+.order-confirm-dialog__main-container {
+  background-color: #F44236;
+  height: 15vh;
+  width: 70vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  horiz-align: center;
+}
+::ng-deep .custom-dialog{
+  mat-dialog-container{
+    padding: 0;
+    margin: 0;
+  }
+}
+.order-confirm-dialog__msg {
+  width: 70vw;
+  align-items: center;
+  padding-top: 2rem;
+}
+.order-confirm-dialog__msg-text {
+  text-align: center;
+}

@@ -1,0 +1,31 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container pt-5" *ngIf="segments.length !== 0">
+  <div class="row">
+    <button
+      class="w-100 m-2"
+      mat-raised-button
+      color='warn'
+      (click)=backToMenu()>
+      Назад в меню
+    </button>
+    <button
+      class="w-100 m-2 btn btn-warning"
+      mat-raised-button
+      [disabled]="this.segmentsCode.length == 0"
+      (click)=sendingSegment()>
+      Подтвердить выбор сегментов
+    </button>
+  </div>
+  <div class="scroll-segment">
+    <div class="row" *ngFor="let segment of segments">
+      <button
+        class="w-100 m-2"
+        mat-raised-button
+        [color]="checkSegmentCode(segment)"
+        (click)="selectSegment(segment)">
+        {{segment.segmentName}}
+      </button>
+    </div>
+  </div>
+</div>

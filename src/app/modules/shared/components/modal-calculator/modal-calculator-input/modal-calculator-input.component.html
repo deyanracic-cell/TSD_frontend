@@ -1,0 +1,13 @@
+<mat-form-field [appearance]="appearance" class="width100">
+  <mat-label>{{calculatorInput.name}}</mat-label>
+  <input matInput [placeholder]="calculatorInput.placeholder" [formControl]="calculatorInput.formControl" readonly>
+  <button mat-icon-button matSuffix (click)="calculatorInput.backspace()">
+    <mat-icon>backspace</mat-icon>
+  </button>
+  <mat-hint *ngIf="calculatorInput.hint">{{calculatorInput.hint}}</mat-hint>
+  <ng-container *ngFor="let errorKey of calculatorInput.errorKeys" ngProjectAs="mat-error">
+    <mat-error *ngIf="calculatorInput.formControl.hasError(errorKey)">
+      {{calculatorInput.errors[errorKey]}}
+    </mat-error>
+  </ng-container>
+</mat-form-field>

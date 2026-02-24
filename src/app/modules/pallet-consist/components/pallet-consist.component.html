@@ -1,0 +1,51 @@
+<div class="container flex flex-column" style="height: 100vh">
+  <div class="margin-top-10 text-center">
+    <h1><small>Просканируйте паллет</small></h1>
+  </div>
+
+  <div class="margin-top-10">
+    <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+  </div>
+
+  <div class="margin-top-10">
+    <div class="flex justify-around">
+      <button mat-raised-button color="primary" (click)="refresh()"><mat-icon>refresh</mat-icon> Обновить</button>
+    </div>
+  </div>
+
+  <div class="margin-top-10" *ngIf="tasks$.value.length">
+    <table class="cells table table-bordered text-center">
+      <thead>
+      <tr>
+        <th>Место / Паллет</th>
+        <th>Местоположение</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let task of tasks$.value"  (click)="handleFind({value: task['object']['palletBarcode'] || task['object']['positionBarcode']})" class="btn-primary">
+        <td>{{task['object']['palletBarcode'] || (task['object']['positionStorage'] === 'BOX' ? 'КорХр' : 'МП')}}</td>
+        <td>{{task['object']['position']}}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<ng-template let-data #startTaskConfirm>
+  <h2 matDialogTitle>Начать выверку {{data.barcode}}?</h2>
+
+  <mat-nav-list>
+    <a mat-list-item (click)="closeDialog('takeTask')" class="custom-mat-background-accent">Да</a>
+    <a mat-list-item (click)="closeDialog()">Нет</a>
+  </mat-nav-list>
+</ng-template>
+
+<ng-template let-data #noTaskConfirm>
+  <h2 matDialogTitle>Задание для {{data.barcode}} отсутствует</h2>
+
+  <mat-nav-list>
+    <a mat-list-item (click)="closeDialog('reconciliation')" class="custom-mat-background-accent">Начать выверку</a>
+    <a mat-list-item (click)="closeDialog('task')" class="custom-mat-background-primary">Создать задачу</a>
+    <a mat-list-item (click)="closeDialog()">Отмена</a>
+  </mat-nav-list>
+</ng-template>

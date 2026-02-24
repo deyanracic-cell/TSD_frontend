@@ -1,0 +1,25 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container text-center">
+  <div class="alert alert-danger" role="alert" *ngIf="errorMsg">
+    {{ errorMsg }}
+  </div>
+
+  <div class="page-header">
+    <div class="btn-group">
+      <button type='submit'
+              class='btn btn-lg btn-primary'
+              (click)="startNewTask()">
+        {{ _textBtn }}
+      </button>
+    </div>
+<span style="visibility: hidden">123</span>
+    <div class="btn-group">
+      <button type='submit'
+              class='btn btn-lg btn-primary'
+              (click)="backMenu()">
+        {{ _textBtn1 }}
+      </button>
+    </div>
+  </div>
+</div>
+

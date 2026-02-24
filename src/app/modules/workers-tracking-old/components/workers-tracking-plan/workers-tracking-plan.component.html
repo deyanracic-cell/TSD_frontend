@@ -1,0 +1,79 @@
+<app-plan-modal (changeOn)="changeOn($event)"></app-plan-modal>
+<app-conf-modal (changeOn)="changeOn($event)"></app-conf-modal>
+
+<div class="container text-center">
+  <div class="alert alert-danger" *ngIf="_errorMsg">
+        {{ _errorMsg }}
+    </div>
+    <div class="container">
+      <ul id="tabs" class="nav nav-pills" style="float: left" data-tabs="tabs">
+            <li class="active">
+              <a routerLink="../plan" data-toggle="tab">
+                <!--<i class="material-icons">event</i>-->
+                 <span class="glyphicon glyphicon-time"></span>
+              </a>
+            </li>
+            <li>
+              <a routerLink="../table" data-toggle="tab">
+                <span class="glyphicon glyphicon-calendar"></span>
+                <!--<i class="material-icons">check_circle</i>-->
+              </a>
+            </li>
+            <li>
+              <a routerLink="../current" data-toggle="tab">
+                  <span class="glyphicon glyphicon-map-marker"></span>
+              </a>
+            </li>
+        </ul>
+    </div>
+
+     <button class="btn btn-success btn-sm" (click)="openDirectionsList()" style="width:100%; text-align:center; background-color: inherit;">
+        <b>{{ _directionsService.streamName }}</b>
+    </button>
+    <div id = "table">
+
+      <div class="container">
+        <ul class="nav nav-tabs">
+           <li [(ngClass)]="active.li1"><a (click)="toggle(1)">Работают</a></li>
+           <li [(ngClass)]="active.li2"><a (click)="toggle(2)">Выходной</a></li>
+           <li [(ngClass)]="active.li3"><a (click)="toggle(3)">Недоступны</a></li>
+        </ul>
+      </div>
+      <table class="table table-bordered table-condensed wares " style="width: 100%; margin-bottom: 6px;" >
+         <tbody *ngFor="let x of _tableData" style="text-align: left">
+            <!--Работают -->
+            <tr *ngIf="active.li1 === 'active' && x.PresenceView =='Я'">
+                 <td (click)="openConfWindow(x)">
+                     <button  style="background-color: transparent" class="btn" type="button">
+                        <span class="glyphicon glyphicon-minus-sign"></span>
+                    </button>
+                </td>
+                <td (click)="openPlanWindow(x)">
+                    <b style="color: #00bc8c" matTooltip="{{ x.FullName }}"> {{ x.Name }} </b>
+                    <br>
+                    <small>{{ x.Position }}</small>
+                </td>
+                <td width="60" (click)="openPlanWindow(x)"> с {{ x.TimeStart }} <br> по {{ x.TimeEnd }}</td>
+                <!-- <td width="50"> {{ x.Presence }} </td>-->
+             </tr>
+            <!-- Выходной -->
+            <tr *ngIf="active.li2 === 'active' && x.PresenceView =='В'" (click)="openPlanWindow(x)">
+                 <td (click)="openPlanWindow(x)">
+                     <b style="color: #00bc8c" matTooltip="{{ x.FullName }}"> {{ x.Name }} </b>
+                     <br>
+                     <small>{{ x.Position }}</small>
+                 </td>
+             </tr>
+            <!-- Недоступны. -->
+            <tr *ngIf="active.li3 === 'active' && (x.PresenceView =='О' || x.PresenceView =='НН' || x.PresenceView =='Б')">
+                 <td (click)="openPlanWindow(x)">
+                     <b style="color: #00bc8c" matTooltip="{{ x.FullName }}"> {{ x.Name }} </b>
+                     <br>
+                    <small>{{ x.Position }}</small>
+                </td>
+                <td> {{ x.PresenceView }} </td>
+            </tr>
+         </tbody>
+      </table>
+    </div>
+</div>

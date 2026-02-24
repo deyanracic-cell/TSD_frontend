@@ -1,0 +1,37 @@
+<div class="container">
+  <br><br>
+
+  <button class="btn btn-warning top-margin--up-1" (click)="showBarcode()">
+    {{ cartService.prefix + barcode }}
+  </button>
+  <button class="btn btn-default pull-right top-margin--up-2" (click)="return()">
+    <i class="material-icons">arrow_back</i>
+  </button>
+
+  <br><br>
+
+  <table class="cells table table-bordered table-condensed text-center">
+    <thead>
+      <th class="text-center">Наименование</th>
+      <th class="text-center">Кол-во</th>
+      <th class="text-center">Цена</th>
+      <th class="text-center">
+        <i class="material-icons">functions</i>
+      </th>
+    </thead>
+    <tbody>
+      <tr *ngFor="let wares of waresList">
+        <td class="text-left">{{ wares['product_name'] }}</td>
+        <td>{{ wares['quantity'] / 1000 }}</td>
+        <td>{{ wares['price'] / 100 }}</td>
+        <td>{{ (wares['quantity'] / 1000 * wares['price'] / 100).toLocaleString('ru-RU', {maximumFractionDigits: 2}) }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- <span class="pull-right total">Итого: {{ getTotal() }}</span> -->
+  <div class="row">
+    <div class="col-md-12 pull-right total">
+      <h3>Итого: <span class="label label-info"><b>{{ getTotal().toLocaleString('ru-RU', {maximumFractionDigits: 2}) }}</b></span> руб.</h3>
+  </div>
+</div>

@@ -1,0 +1,116 @@
+<app-request-block-screen></app-request-block-screen>
+<app-calc-common (changeOn)="changeOnCalc($event)"></app-calc-common>
+
+<div class="container">
+  <h4 class="text-info mt-2"
+      *ngIf="store.internalMoveWares">
+    Паллет перемещения {{store.internalMoveWares.palletBarCode}}
+  </h4>
+  <div class="row">
+    <div class="col d-flex align-items-end">
+      <button class="btn btn-warning w-100"
+              (click)="list()"
+              style="font-size: 16px">
+        Список
+      </button>
+    </div>
+    <div class="col d-flex flex-column"
+         *ngIf="store.scannedSite.barcode">
+      <div>Режим</div>
+      <div>
+        <button class="btn w-100"
+                type="button"
+                style="font-size: 16px"
+                (click)="toggleScanMode()"
+                [ngClass]="store.scanMode === 'flow' ? 'btn-success' : 'btn-secondary'">
+          {{store.scanMode === 'flow' ? 'Поточный' : 'Не поточный'}}
+        </button>
+      </div>
+    </div>
+  </div>
+  <h2 *ngIf="!desplayPalletLable" class="text-center mt-3">Отсканируйте ШК товара, который забираете с паллета (места)</h2>
+  <h2 *ngIf="desplayPalletLable" class="text-center mt-3">Отсканируйте ШК паллета или места, откуда забираете товар</h2>
+  <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+  <div class="row mb-2"
+       *ngIf="store.scannedSite.barcode">
+    <div class="col-7">
+      <div class="btn btn-primary w-100"
+           style="font-size: 16px">
+        {{store.scannedSite.barcode | uppercase}} <br> ({{store.scannedSite.sitecode}})
+      </div>
+    </div>
+    <div class="col-5">
+      <button class="btn btn-primary w-100"
+              style="font-size: 16px; white-space: normal"
+              (click)="moveAllConfirm()">
+        Переместить ВСЁ
+      </button>
+    </div>
+  </div>
+  <div class="col mb-2">{{this.store.tableTitle}}</div>
+  <table class="table-dark table-bordered w-100 mb-2 col"
+         *ngIf="(store.internalMoveWares.wares && store.internalMoveWares.wares.length) || this.store.allWares">
+    <tbody>
+    <ng-container *ngFor="let wareSet of this.store.allWares">
+      <tr [ngClass]="markRow(wareSet.data)" *ngIf="wareSet.data.quantityData[0].bestbeforedate !== null && this.store.flag === 'PALLET' && this.store.waresOutPallet.indexOf(wareSet.data.waresCode) === -1 || (markRow(wareSet.data) !== ''
+       && store.scannedSite.sitecode === 'Место продажи' && this.store.lastWaresPalet.indexOf(wareSet.data.waresCode) === -1)">
+        <td class="p-1"
+            colspan="3">
+          {{wareSet.data.waresCode}} - {{wareSet.data.waresName}}
+        </td>
+      </tr>
+<!--      Выводим подробную информация после названия-->
+      <ng-container *ngIf="wareSet.data.quantityData.length <= 1; else manyWares">
+        <tr [ngClass]="markRow(wareSet.data)" *ngIf="wareSet.data.quantityData[0].bestbeforedate !== null && this.store.flag === 'PALLET' && this.store.waresOutPallet.indexOf(wareSet.data.waresCode) === -1 || (markRow(wareSet.data) !== ''
+        && store.scannedSite.sitecode === 'Место продажи' && this.store.lastWaresPalet.indexOf(wareSet.data.waresCode) === -1)">
+          <td class="text-center p-2">{{(wareSet.data.quantityData[0].bestbeforedate | date:'dd-MM-yy') || '-'}}</td>
+          <td class="text-center p-2">
+            <ng-container
+              *ngIf="existingWare(wareSet) && wareSet.data.quantityData[0].quantitySource + wareSet.data.quantityData[0].quantity > 0; else zeroValue">
+              {{
+              wareSet.data.quantityData[0].quantitySource
+              }}
+            </ng-container>
+            <ng-template #zeroValue>
+              0
+            </ng-template>
+            <i class="fas fa-arrow-right"></i>
+            {{wareSet.data.quantityData[0].quantity}}
+          </td>
+          <td class="text-center p-2">{{wareSet.data.unitName}}</td>
+        </tr>
+      </ng-container>
+      <ng-template #manyWares>
+        <tr [ngClass]="markRow(wareSet.data)"
+            (click)="wareSet.collapse = !wareSet.collapse">
+          <td class="text-center p-2">+</td>
+          <td class="text-center p-2">
+            {{totalQuantity(wareSet.data)}}
+            <i class="fas fa-arrow-right"></i>
+            {{totalMovedQuantity(wareSet.data)}}
+          </td>
+          <td class="text-center p-2">{{wareSet.data.unitName}}</td>
+        </tr>
+        <ng-container *ngFor="let ware of wareSet.data.quantityData">
+          <ng-container *ngIf="wareSet.collapse">
+            <tr>
+              <td class="text-center p-2">{{(ware.bestbeforedate | date:'dd-MM-yy') || '-'}}</td>
+              <td class="text-center p-2">
+                <ng-container *ngIf="ware.quantitySource + ware.quantity > 0; else zeroValue">
+                  {{ware.quantitySource}}
+                </ng-container>
+                <ng-template #zeroValue>
+                  0
+                </ng-template>
+                <i class="fas fa-arrow-right"></i>&nbsp;
+                <span [ngClass]="">{{ware.quantity}}</span>
+              </td>
+              <td class="text-center p-2">{{wareSet.data.unitName}}</td>
+            </tr>
+          </ng-container>
+        </ng-container>
+       </ng-template>
+    </ng-container>
+    </tbody>
+  </table>
+</div>

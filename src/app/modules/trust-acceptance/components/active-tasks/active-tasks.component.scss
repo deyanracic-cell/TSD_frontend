@@ -1,0 +1,30 @@
+$border-thin: 1px solid #9E9E9E;
+
+.active-tasks {
+  .task-name {
+    padding: 16px;
+    text-align: center;
+    margin-top: 5%;
+    font-family: "Roboto", "Helvevtica New", "Helvetica";
+  }
+  .tasks-list {
+    padding: 10px 16px;
+    .task-card {
+      width: 100%;
+      margin-bottom: 5px;
+      text-align: left;
+    }
+  }
+  .material-icons {
+    color: white;
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+  }
+  .skip-button {
+    display: block;
+    position: fixed;
+    bottom: 10%;
+    right: 5%;
+  }
+}

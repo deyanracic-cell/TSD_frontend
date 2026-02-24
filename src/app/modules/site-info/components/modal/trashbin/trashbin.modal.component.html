@@ -1,0 +1,26 @@
+<div *ngIf="showWindow" class="modal fade show in overflow" id="myModal" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Паллеты в корзине</h4>
+            </div>
+
+            <div class="modal-body">
+                <ul class="list-group">
+                    <p *ngIf="_isEmpty" class="text-center">
+                        Корзина пуста.
+                    </p>
+                    <li class="list-group-item text-center" *ngFor="let pallet of _pallets">
+                        <b > {{ pallet }} </b>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-warning" type="button" (click)="close()">Закрыть</button>
+            </div>
+        </div>
+
+    </div>
+</div>

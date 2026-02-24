@@ -1,0 +1,22 @@
+<div class="max-height flex flex-column" *ngIf="calculator">
+  <app-modal-calculator-title [title]="data['code'] + ' ' + data['name']"></app-modal-calculator-title>
+  <div class="grid" style="grid-template-columns: 3fr 1fr; grid-gap: 5px">
+    <div (click)="mode = 'boxValue'">
+      <app-modal-calculator-input [appearance]="mode === 'boxValue' ? 'outline' : 'fill'" [calculatorInput]="boxValue"></app-modal-calculator-input>
+    </div>
+    <div>
+      * {{ratio}} {{data['unit']['name']}}
+    </div>
+  </div>
+  <div (click)="mode = 'value'">
+    <app-modal-calculator-input [appearance]="mode === 'value' ? 'outline' : 'fill'" [calculatorInput]="value"></app-modal-calculator-input>
+  </div>
+  <div style="flex-basis: 100%">
+    <app-modal-calculator-keyboard
+      (calcInputValue)="calcInputValue($event)"
+      (calculateValue)="calculateInput()"
+      (clearInputValue)="clearInput()"
+      [float]="true"></app-modal-calculator-keyboard>
+  </div>
+  <app-modal-calculator-actions (closeCalculator)="closeCalculator()" [disabled]="!calculator.value.formControl.valid"></app-modal-calculator-actions>
+</div>

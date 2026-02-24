@@ -1,0 +1,48 @@
+<app-request-block-screen></app-request-block-screen>
+
+<app-calc-common (changeOn)="changeOnCalc($event)"></app-calc-common>
+
+<!--<are-you-sure (event)="changeOnAreYouSure($event)"></are-you-sure>-->
+
+<div class="container text-center">
+
+    <div class="page-header">
+        <h1>
+            <small>Задание №{{ laborerService.documentNumber }}</small>
+            <br>
+            <small>Отсканируйте ШК товара</small>
+        </h1>
+    </div>
+
+    <div class="row pull-right" style="padding-right: 30px" *ngIf="laborerService.typecode !== 'localsale'">
+        <mat-slide-toggle [(ngModel)]="laborerService.streamSlideToggle"></mat-slide-toggle>
+        <label>Поточный режим</label>
+    </div>
+
+    <br>
+    <br>
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+    <div class="page-header row">
+        <h3>
+            {{ wares.name }}
+        </h3>
+        <br>
+        <h4 *ngIf="wares.name !== '' && amountFromCalc !== null && laborerService.typecode !== 'localsale'">
+            Добавлено: {{ amountFromCalc.toLocaleString('ru-RU', {maximumFractionDigits: 3}) }}
+        </h4>
+        <h4 *ngIf="wares.name !== '' && amountFromDocument !== null && laborerService.typecode !== 'localsale'">
+            Было в задании: {{ amountFromDocument.toLocaleString('ru-RU', {maximumFractionDigits: 3}) }}
+        </h4>
+    </div>
+
+    <div class="navbar-fixed-bottom text-left"
+         style="margin: 5px">
+        <button class="btn btn-lg btn-default"
+                (click)="goToList()">
+            <span class="glyphicon glyphicon-arrow-left"></span>
+            <span class="glyphicon glyphicon-list-alt"></span>
+        </button>
+    </div>
+</div>

@@ -1,0 +1,32 @@
+<calculator-for-piece (changeOn)="handleCalcInput($event)"></calculator-for-piece>
+<app-request-block-screen></app-request-block-screen>
+<div class="container palletprinting">
+  <h1 class="header text-center"><small>Для печати паллет выберите тип паллеты, формат этикетки и желаемое кол-во</small></h1>
+  <div class="margin-auto max-width">
+    <div class="flex-outer justify-center">
+      <button class="btn btn-default" [ngClass]="{'btn-success': print_params['type'] === params_original['type']}"
+              (click)="setParam('type', params_original['type'])">{{params_original['type']}}</button>
+      <button class="btn btn-default" *ngIf="params_original['type'] === 'NA'" [ngClass]="{'btn-success': print_params['type'] === 'ARK'}"
+              (click)="setParam('type', 'ARK')">ARK</button>
+      <!--<button class="btn btn-default" [ngClass]="{'btn-success': print_params.type === 'PFREE'}" (click)="setParam('type', 'PFREE')">PFREE</button>-->
+    </div>
+    <div class="flex-outer justify-between margin-top-20">
+      <button class="btn btn-default" [ngClass]="{'btn-success': print_params['format'] === 'A5'}" (click)="setParam('format', 'A5')">A5</button>
+      <button class="btn btn-default" [ngClass]="{'btn-success': print_params['format'] === 'A6'}" (click)="setParam('format', 'A6')">A6</button>
+      <button class="btn btn-default" [ngClass]="{'btn-success': print_params['format'] === '60x40'}" (click)="setParam('format', '60x40')">60x40</button>
+    </div>
+    <div class="flex-outer margin-top-20">
+      <button class="btn btn-default margin-auto " [ngClass]="{'btn-success': print_params['count'] > 0}" (click)="invokeCalc()">
+        <span *ngIf="!print_params['count']">Количество</span>
+        <span *ngIf="print_params['count']">{{print_params.count}} шт.</span>
+      </button>
+    </div>
+    <div class="flex-outer margin-top-20">
+      <button class="btn btn-default big-button margin-auto action" [ngClass]="{'btn-success': all_fields_set}"
+              [disabled]="!all_fields_set" (click)="printPallets()">
+        Печать паллет
+      </button>
+    </div>
+
+  </div>
+</div>

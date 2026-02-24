@@ -1,0 +1,89 @@
+.left-floating {
+  float: left; }
+
+.right-floating {
+  float: right; }
+
+.container {
+  width: 100%;
+  height: 46px; }
+
+ul {
+  list-style: none;
+  text-align: justify;
+  text-justify: newspaper;
+  line-height: 0;
+  width: 100%; }
+  ul .day-input {
+    width: 20%; }
+  ul .month-input {
+    width: 25%; }
+
+li {
+  max-width: 40%;
+  display: -moz-inline-box;
+  display: inline-block;
+  vertical-align: top;
+  text-align: center; }
+
+.material-but {
+  padding: 7px 10px 4px 10px; }
+
+.input-menu {
+  height: 43px; }
+  .input-menu div {
+    height: 20%;
+    overflow: hidden;
+    border-radius: 4px; }
+    .input-menu div input {
+      width: 20%;
+      border-radius: 4px;
+      height: 100%;
+      background-color: #00bc8c !important;
+      display: table-cell;
+      vertical-align: middle; }
+    .input-menu div input:after {
+      width: 100%;
+      height: 100%;
+      border-radius: 4px;
+      position: absolute;
+      content: attr(data-date);
+      display: table-cell;
+      color: white;
+      background-color: #00bc8c !important;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      text-align: center;
+      vertical-align: middle;
+      line-height: normal;
+      padding-top: 12px; }
+
+.month-button input {
+  min-width: 100px; }
+
+input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  top: 15px;
+  right: 0;
+  color: white;
+  background-color: #00bc8c !important; }
+
+.no-padding {
+  padding: 10px 15px; }
+
+.material-icons {
+  color: white; }
+
+.shadow-icon {
+  text-shadow: 1px 1px 1px #424242; }
+
+.margin-button {
+  padding-left: 20%; }
+
+.margin-month {
+  padding-left: 15%;
+  padding-right: 15%; }
+
+/*# sourceMappingURL=date-selector-menu.component.scss.map */

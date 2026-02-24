@@ -1,0 +1,190 @@
+<app-request-block-screen xmlns="http://www.w3.org/1999/html"></app-request-block-screen>
+
+<div class="m-1">
+  <app-back route="/menu"></app-back>
+</div>
+
+<div class="container text-left margin-top-10">
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+  <ng-container *ngIf="wareRestSite && barcodeWare && restWare && salesWare && shelfParam">
+    <table class="table table-dark table-bordered mb-2">
+      <tr>
+        <td colspan="4" class="text-info text-center">
+                <span style="padding: 2px; margin: 0;"
+                      tooltip="{{tooltip}}"
+                      tooltipPlacement="bottom"
+                      [tooltipAnimation]="true">
+                  {{ barcodeWare.name }} ({{ barcodeWare.code }})
+                </span>
+        </td>
+      </tr>
+
+      <tr class="ware-status-icons">
+        <td class="text-center" style="border-right: none;">
+              <span *ngIf="restWare.activityOrder == true" class="glyphicon glyphicon-ok" style="color: green"
+                    tooltip="Активный"
+                    tooltipPlacement="bottom"
+                    [tooltipAnimation]="true"></span>
+          <span *ngIf="restWare.activityOrder != true" class="glyphicon glyphicon-ok"
+                tooltip="Неактивный"
+                tooltipPlacement="bottom"
+                [tooltipAnimation]="true">
+              </span>
+        </td>
+        <td class="text-center" style="border-right: none;">
+                <span *ngIf="promoWare.activeWithTheCard == true" class="glyphicon glyphicon-credit-card" style="color: green"
+                      tooltip="{{this.tooltip_promo}}"
+                      tooltipPlacement="bottom"
+                      [tooltipAnimation]="true"></span>
+          <span *ngIf="promoWare.activeWithTheCard != true" class="glyphicon glyphicon-credit-card"
+                tooltip="Неактивный"
+                tooltipPlacement="bottom"
+                [tooltipAnimation]="true"></span>
+        </td>
+        <td class="text-center" style="border-right: none;">
+                <span *ngIf="promoWare.active == true" class="glyphicon glyphicon-gift" style="color: green"
+                      tooltip="Активный"
+                      tooltipPlacement="bottom"
+                      [tooltipAnimation]="true"></span>
+          <span *ngIf="promoWare.active != true" class="glyphicon glyphicon-gift"
+                tooltip="Неактивный"
+                tooltipPlacement="bottom"
+                [tooltipAnimation]="true"></span>
+        </td>
+      </tr>
+    </table>
+
+    <span>Продажи</span>
+
+    <table class="table table-dark table-bordered mb-2">
+      <ng-container *ngIf="salesWare.lastDateSale">
+        <tr>
+          <td colspan="2">Последняя</td>
+        </tr>
+
+        <tr>
+          <td>{{ this.salesWare.lastDateSale | date:'dd-MM-yyyy, HH:mm:ss' }}</td>
+          <td>{{ salesWare.Quantitylastsale }}</td>
+        </tr>
+      </ng-container>
+      <tr>
+        <td>
+          <span tooltip="Среднедневная продажа" tooltipPlacement="right" [tooltipAnimation]="true">СДП</span>
+        </td>
+        <td>{{ salesWare.avgSaleAmount }} {{ barcodeWare.unit.name }}</td>
+      </tr>
+      <tr style="background-color: #2d2a33" class='has-details' (click)="onSelectDays()">
+        <td>
+          Средняя за 7 дней
+          <svg-icon src="list-button" [svgStyle]="{ 'fill':'rgb(255,255,255)', 'height.px':20 }"></svg-icon>
+        </td>
+        <td>{{ salesWare.avgSalesAmountDays }} {{ barcodeWare.unit.name }}</td>
+      </tr>
+      <ng-container *ngIf="isHiddenDay">
+        <tr style="background-color: #2d2a33">
+          <td>Дата</td>
+          <td>Кол.</td>
+        </tr>
+        <tr style="background-color: #2d2a33" *ngFor="let saleDay of this.salesAmountDays">
+          <td>{{ saleDay.date | date:'dd-MM-yyyy' }}</td>
+          <td>{{ saleDay.quantity }} {{ barcodeWare.unit.name }}</td>
+        </tr>
+      </ng-container>
+
+      <tr style="background-color: #333136" class='has-details' (click)="onSelectWeeks()">
+        <td>
+          Средняя за 7 недель
+          <svg-icon src="list-button" [svgStyle]="{ 'fill':'rgb(255,255,255)', 'height.px':20 }"></svg-icon>
+        </td>
+        <td>{{ salesWare.avgSalesAmountWeeks }} {{ barcodeWare.unit.name }}</td>
+      </tr>
+      <ng-container *ngIf="isHiddenWeek">
+        <tr style="background-color: #333136">
+          <td>Период</td>
+          <td>Кол.</td>
+        </tr>
+        <tr style="background-color: #333136" *ngFor="let saleWeeks of this.salesAmountWeeks">
+          <td>{{ saleWeeks.dateStart | date:'dd-MM-yyyy' }} - {{ saleWeeks.dateFinish | date:'dd-MM-yyyy' }}</td>
+          <td>{{ saleWeeks.quantity }} {{ barcodeWare.unit.name }}</td>
+        </tr>
+      </ng-container>
+
+      <tr *ngIf="this.byerInfo">
+        <td>Цена</td>
+        <td>{{ byerInfo.price }} {{ salesWare.currenc }}</td>
+      </tr>
+      <tr *ngIf="promoWare.activeWithTheCard">
+        <td>Цена по карте</td>
+        <td>{{ promoWare.priceByCard}} {{ salesWare.currenc }}</td>
+      </tr>
+      <tr *ngIf="withdrawalDate">
+        <td>Дата В</td>
+        <td>{{ withdrawalDate | date:'dd-MM-yyyy'}}</td>
+      </tr>
+    </table>
+
+    <span>Остаток</span>
+
+    <table class="table table-dark table-bordered mb-2">
+      <tr>
+        <td>Кол-во по учету</td>
+        <td>{{ restWare.restAmount}} {{ barcodeWare.unit.name }}</td>
+      </tr>
+      <tr>
+        <td>Товар в пути</td>
+        <td>{{ restWare.saleRestrict }} {{ barcodeWare.unit.name }}</td>
+      </tr>
+      <tr>
+        <td>Последний приход</td>
+        <td>{{ this.restWare.lastDateIncome | date:'dd-MM-yyyy, HH:mm:ss' }}</td>
+      </tr>
+      <tr>
+        <td>Приход по графику</td>
+        <td>{{ restWare.lastComingBySchedule | date:'dd-MM-yyyy, HH:mm:ss' }}</td>
+      </tr>
+      <tr *ngIf="this.statusMerch == false">
+        <td>Статус</td>
+        <td> {{ barcodeWare.waresType }}</td>
+      </tr>
+      <tr>
+        <td>ВП (Автозаказ)</td>
+        <td> {{ shelfParam.VISUAL_AMOUNT }}</td>
+      </tr>
+      <tr>
+        <td>Фейс</td>
+        <td> {{ shelfParam.VISUAL_FACE }} </td>
+      </tr>
+      <tr>
+        <td>ВМП</td>
+        <td> {{ shelfParam.capacity }} </td>
+      </tr>
+    </table>
+
+    <span>Список паллет</span>
+
+    <table class="table table-dark table-bordered mb-2">
+      <thead>
+      <tr>
+        <td>Паллет</td>
+        <td>МП</td>
+        <td>Кол-во</td>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let site of wareRestSite">
+        <td>{{ site.barcode }}</td>
+        <td>{{ site.locate }}</td>
+        <td>{{ site.amount }}</td>
+      </tr>
+      </tbody>
+      <tfoot>
+      <tr>
+        <td colspan="2"> Итого</td>
+        <td colspan="2"> {{ totalQuantity(wareRestSite) }}</td>
+      </tr>
+      </tfoot>
+    </table>
+  </ng-container>
+</div>

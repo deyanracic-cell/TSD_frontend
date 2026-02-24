@@ -1,0 +1,11 @@
+<h2 mat-dialog-title>Зоны отборки</h2>
+<mat-dialog-content *ngIf="data.taskZones">
+  <mat-selection-list #taskZonesSelection>
+    <ng-container *ngFor="let zone of data.taskZones">
+      <mat-list-option [value]="zone?.id" [selected]="zone.taken">{{zone?.name}}</mat-list-option>
+    </ng-container>
+  </mat-selection-list>
+</mat-dialog-content>
+<mat-dialog-actions class="flex justify-around">
+  <button mat-icon-button (click)="close()"><mat-icon>done</mat-icon></button>
+</mat-dialog-actions>

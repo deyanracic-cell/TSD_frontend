@@ -1,0 +1,74 @@
+<app-request-block-screen></app-request-block-screen>
+<app-calc-common (changeOn)="changeOnCalc($event)"></app-calc-common>
+
+
+<ng-container *ngIf="store.internalMoveProductionWares && store.internalMoveProductionWares.guid">
+  <div class="container">
+    <h4 class="text-primary mt-2">Паллет перемещения {{store.internalMoveProductionWares.palletBarCode}}</h4>
+    <div class="row">
+      <div class="col mt-2">
+        <i class="fas fa-arrow-alt-left text-primary"
+           style="font-size: 34px"
+           (click)="back()">
+
+        </i>
+      </div>
+      <div class="col d-flex flex-column">
+        <div>Режим</div>
+        <div>
+          <button class="btn w-100"
+                  type="button"
+                  style="font-size: 16px"
+                  (click)="toggleScanMode()"
+                  [ngClass]="store.scanMode === 'flow' ? 'btn-success' : 'btn-secondary'">
+            {{store.scanMode === 'flow' ? 'Поточный' : 'Не поточный'}}
+          </button>
+        </div>
+      </div>
+    </div>
+    <h2 class="text-center mt-3">Сканируйте ШК товара</h2>
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+    <div>Список товаров ВЗ <b>{{store.internalMoveProduction.numberOfInternalOrder}}</b> для <b>{{store.internalMoveProduction.destination}}</b></div>
+    <table class="table-dark table-bordered w-100 mb-2">
+      <thead>
+      <tr>
+        <th class="p-2"
+            colspan="3">
+          <span class="text-warning">Код</span> - Наименование
+        </th>
+      </tr>
+      <tr>
+        <th class="text-center p-2">Ед. изм.</th>
+        <th class="text-center p-2 bg-warning text-dark"><b>ПЛАН</b></th>
+        <th class="text-center p-2"><b>ФАКТ</b></th>
+      </tr>
+      </thead>
+      <tbody>
+      <ng-container *ngFor="let ware of filteredWares()">
+        <tr [ngClass]="ware.plan === ware.quantity ? 'bg-success' :
+            ware.fact - ware.quantity > 0 ? 'bg-secondary' : ''">
+          <td class="p-2"
+              colspan="2">
+            <span class="text-warning">{{ware.code}}</span> - {{ware.name}}
+          </td>
+
+          <td class="text-center p-2">
+            <svg-icon src="trash-icon" [svgStyle]="{ 'width.px':32}" (click)="navigate(ware.code)"></svg-icon>
+          </td>
+        </tr>
+        <tr [ngClass]="ware.plan === ware.quantity ? 'bg-success' :
+           ware.fact - ware.quantity > 0 ? 'bg-secondary' : ''">
+          <td class="text-center p-2"><span [ngClass]="ware.unitNameOrder === ware.unitName ? 'order-none' : ''">{{ware.unitNameOrder}}/</span>{{ware.unitName}}</td>
+          <td class="text-center p-2"
+              [ngClass]="ware.plan === ware.quantity ? 'bg-success' :
+                 'bg-warning text-dark'">
+            <span [ngClass]="ware.unitNameOrder === ware.unitName ? 'order-none' : ''">{{ware.quantityOrder}}/</span>{{ware.plan}}
+          </td>
+          <td class="text-center p-2">{{ware.quantity}}</td>
+        </tr>
+      </ng-container>
+      </tbody>
+    </table>
+  </div>
+</ng-container>
+

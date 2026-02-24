@@ -1,0 +1,97 @@
+<app-calc-common (changeOn)="changeOnCalc($event)"></app-calc-common>
+
+<div class="container">
+
+  <app-back></app-back>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-condensed table-dark">
+      <tr>
+        <th class="text-center">Заказ</th>
+        <th class="text-center">Дата</th>
+        <th class="text-center">Чек</th>
+        <th class="text-center">Товары</th>
+        <th class="text-center">Сумма</th>
+      </tr>
+      <tr>
+        <td class="text-center">{{ this.store.orderReturn.order.number }}</td>
+        <td class="text-center">{{ this.store.orderReturn.order.timeSlot.start }}</td>
+        <td class="text-center"></td>
+        <td class="text-center">{{ getOrderTotalQuantity() }}</td>
+        <td class="text-center">{{ getOrderSum() }}</td>
+      </tr>
+      <tr>
+        <th colspan="2">Способ оплаты</th>
+        <td colspan="3">Картой онлайн</td>
+      </tr>
+      <tr>
+        <th colspan="2">Пользователь</th>
+        <td colspan="3">{{user.UserName}}</td>
+      </tr>
+      <tr>
+        <th colspan="2">Тип возврата</th>
+        <td colspan="3">
+          <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;
+           vertical-align: center;">
+            <span>{{currentReturnType.showValue}}</span>
+            <button style="width: 20px; height: 20px;" (click)="openChangeReturnTypeModal()"
+            ><i class="search-icon material-icons"></i></button>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <table class="table-bordered table-condensed table-dark w-100">
+    <thead>
+      <tr class="text-center">
+        <!-- <th rowspan="2">Код</th> -->
+        <th rowspan="2" class="text-center">Номенклатура</th>
+        <th class="text-center">Вернуть</th>
+        <th class="text-center">Цена</th>
+        <th class="text-center">Значение</th>
+      </tr>
+      <tr>
+          <th class="text-center">Продано</th>
+          <th class="text-center">Сумма</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+      <ng-container *ngFor="let item of this.store.orderReturn.items">
+
+        <tr [ngClass]="getRowColorClass(item)">
+          <td rowspan="2">
+            <div style="display: flex; flex-direction: row; justify-content: space-between">
+              <small>{{ item.code }} - {{ item.name }}</small>
+              <mat-slide-toggle [disabled] ="isNonReturnableItem(item.barcode) || !isOrderCanReturn()" [checked]="isChecked(item.id)" style="margin-right: 1rem;" (change)="selectItem($event, item.id)"></mat-slide-toggle>
+            </div>
+          </td>
+          <td class="align-middle text-center">{{ item.quantity }}</td>
+          <td class="align-middle text-center">{{ item.price }}</td>
+          <td>
+            <button mat-button [disabled]="canChangeItemReturnCount(item.id)" (click)="plusItem(item)">+</button>
+          </td>
+        </tr>
+
+        <tr [ngClass]="getRowColorClass(item)" >
+          <td class="align-middle text-center">{{ item.quantitySold }}</td>
+          <td class="align-middle text-center">{{ (item.price * item.quantity | number:'1.2-2') }}</td>
+          <td>
+            <button mat-button [disabled]="canChangeItemReturnCount(item.id)" (click)="minusItem(item)">-</button>
+          </td>
+        </tr>
+
+
+      </ng-container>
+    </tbody>
+
+  </table>
+
+  <div class="d-flex justify-content-around mt-3">
+    <button [disabled]="!isOrderCanReturn()" class="btn btn-success" (click)="confirmOrderReturn()">Оформить возврат</button>
+    <button [disabled]="!isOrderCanReturn()" class="btn btn-danger" (click)="cancelOrderReturn()">Отменить</button>
+  </div>
+
+</div>

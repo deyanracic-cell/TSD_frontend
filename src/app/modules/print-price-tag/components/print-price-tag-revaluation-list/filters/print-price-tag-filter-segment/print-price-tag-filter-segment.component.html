@@ -1,0 +1,24 @@
+<app-request-block-screen></app-request-block-screen>
+
+<ng-container *ngIf="store.ActionFilters.segment">
+  <mat-dialog-content>
+    <mat-selection-list *ngIf="store.ActionFilters" [(ngModel)]="selection" [compareWith]="compareFunction">
+      <mat-list-option *ngFor="let segment of store.ActionFilters.segment"
+                       [value]="segment"
+                       class="h-auto p-2">
+        <div class="text-truncate">
+          {{segment.segmentName}}
+        </div>
+      </mat-list-option>
+    </mat-selection-list>
+  </mat-dialog-content>
+
+  <div class="d-flex flex-row mt-3">
+    <div class="col-6">
+      <button mat-raised-button class="bg-warning mb-2 w-100" (click)="clearFilter()">Очистить</button>
+    </div>
+    <div class="col-6">
+      <button mat-raised-button class="bg-success mb-2 w-100" (click)="choseFilter()">Принять</button>
+    </div>
+  </div>
+</ng-container>

@@ -1,0 +1,30 @@
+<mat-dialog-content class="mb-2">
+  <h4>Задание - {{data.action.name}}</h4>
+  <ng-container *ngIf="defaultTemplates.length; else warn">
+    <div>Ценники по умолчанию:</div>
+    <ng-container *ngFor="let defaultTemplate of defaultTemplates; let index = index">
+      <h5>{{index + 1}}. <b>{{defaultTemplate.name}}</b></h5>
+    </ng-container>
+  </ng-container>
+  <ng-template #warn>
+    <h5>У данного задания не проставлены ценники по умолчанию</h5>
+  </ng-template>
+
+  <h5>Для всех <span *ngIf="!data.all">выбранных</span> позиций установятся отмеченные форматы:</h5>
+  <app-template-panel [templates]="data.templates.templateGroup" [selection]="selection"></app-template-panel>
+</mat-dialog-content>
+
+<div class="row">
+  <div class="col">
+    <button mat-raised-button class="bg-success w-100 mb-2" (click)="attachTemplates()">Прикрепить</button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col">
+    <button mat-raised-button class="bg-warning w-100 mb-2" (click)="detachTemplates()">Сбросить по умолчанию</button>
+  </div>
+  <div class="col">
+    <button mat-raised-button class="bg-danger w-100" (click)="dialogRef.close()">Отмена</button>
+  </div>
+</div>

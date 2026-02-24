@@ -1,0 +1,6 @@
+<div style="width: 100%; text-align: center" *ngIf="loading">
+  <div style="margin: 0 auto; width: fit-content">
+    <mat-progress-spinner mode="indeterminate" color="primary" [diameter]="diameter"></mat-progress-spinner>
+  </div>
+</div>
+<ng-content *ngIf="!loading"></ng-content>

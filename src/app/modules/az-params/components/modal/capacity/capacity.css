@@ -1,0 +1,14 @@
+.keyboard-block {
+  width: 65%;
+  margin: auto;
+}
+.w3 {
+  width: 33.33333333%;
+  padding: 0 5px;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.flex-wrap {
+  flex-flow: row wrap;
+}

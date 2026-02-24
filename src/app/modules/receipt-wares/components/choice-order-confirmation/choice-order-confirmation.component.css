@@ -1,0 +1,7 @@
+.find-block{
+    margin-top: 10px;
+}
+
+:host ::ng-deep #findBarcodeValue {
+  font-size: 18px;
+}

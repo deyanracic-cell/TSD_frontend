@@ -1,0 +1,14 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container main-div">
+  <button type="button" (click)="redirectBack()" class="btn btn-primary">
+    Назад к сканирвоанию
+  </button>
+  <h3 class="text-center">После того, как вы завершили сканирование товара по выбранному цеху нажмите -  </h3>
+  <button type="button" (click)="startDialog('Завершить')" class="btn btn-success">
+    Завершить
+  </button>
+
+  <button type="button" (click)="startDialog('Отменить', 'Вы уверны, что хотите отменить перемещение?')" class="btn btn-danger сancel-botton">
+    Отменить перемещение
+  </button>
+</div>

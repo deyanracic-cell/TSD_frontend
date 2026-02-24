@@ -1,0 +1,4 @@
+.scroll-segment {
+  max-height: 80vh;
+  overflow-y: auto;
+}

@@ -1,0 +1,81 @@
+<app-request-block-screen></app-request-block-screen>
+<app-calc-common (changeOn)="changeOnCalc($event)"></app-calc-common>
+
+<are-you-sure (event)="handleAreYouSude($event)"></are-you-sure>
+
+<div class="mt-2 ml-4">
+  <app-back route="/menu"></app-back>
+</div>
+
+<div class="container text-center">
+
+  <div class="">
+    <h4 class="justify-content-center">
+      <p>Задание №{{ productionService.activeDocument['number'] ? productionService.activeDocument['number'] : '' }}</p>
+      <p *ngIf="productionService.internalOrder">
+        <small>на основании внутреннего заказа <br>"{{ productionService.internalOrder.stream }}"</small>
+      </p>
+      <p><small>Отсканируйте ШК товара</small></p>
+    </h4>
+  </div>
+
+  <div class="row mb-2">
+    <div class="col"></div>
+    <div class="col float-right">
+      <mat-slide-toggle [(ngModel)]="streamSlideToggle"></mat-slide-toggle>
+      <label>Поточный режим</label>
+    </div>
+  </div>
+
+  <div class="m-1">
+    <find (changeOn)="changeOn($event)" [onScan]="onScan.bind(this)"></find>
+  </div>
+
+  <div class="row justify-content-center" style="margin: 20px auto">
+    <table class="table table-dark table-bordered table-condensed text-center small">
+      <tr>
+        <th>#</th>
+        <th class="text-center">Код</th>
+        <th class="text-center">Наименование</th>
+        <th class="text-center">Кол.</th>
+        <th></th>
+      </tr>
+
+      <ng-container *ngFor="let pallet of getDocumentPallets()">
+        <tr *ngIf="!pallet" class="text-secondary bg-warning">
+          <td class="text-center align-middle" colspan="5">&lt;Без палеты&gt;</td>
+        </tr>
+
+        <tr *ngIf="pallet" class="text-secondary bg-warning">
+          <td class="text-center align-middle" colspan="4">{{ pallet }}</td>
+          <td class="align-middle">
+            <button class="btn btn-default btn-sm" (click)="tryToRemovePalletWaresFromDocument(pallet)">
+              <span class="glyphicon glyphicon-remove"></span>
+            </button>
+          </td>
+        </tr>
+
+        <ng-container *ngFor="let ware of getWaresByPallet(pallet); let idx = index">
+          <tr>
+            <td class="align-middle">{{ idx + 1 }}</td>
+            <td class="align-middle">{{ ware.wares.code }}</td>
+            <td class="align-middle">{{ ware.wares.name }}</td>
+            <td class="align-middle">{{ ware.quantity ? ware.quantity : 0 }}</td>
+            <td class="align-middle">
+              <button class="btn btn-default btn-sm" (click)="tryToRemoveWaresFromDocument(ware, pallet)">
+                <span class="glyphicon glyphicon-remove"></span>
+              </button>
+            </td>
+          </tr>
+        </ng-container>
+      </ng-container>
+
+    </table>
+
+    <button class="btn btn-success" (click)="tryToCompleteTask()">
+      Завершить задание
+    </button>
+
+  </div>
+
+</div>

@@ -1,0 +1,36 @@
+<h2 matDialogTitle>{{data.interfaceWare.ware.name}}</h2>
+
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Создать ед измерения</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="flex">
+      <div style="margin: auto 5px; width: 100%">
+        <mat-form-field>
+          <mat-label>Порция</mat-label>
+          <input matInput [formControl]="formControl">
+          <mat-hint>Ед. порции / ед. измерения</mat-hint>
+          <span matSuffix>{{data.interfaceWare.unit.name}}</span>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="margin-top-10 flex justify-around">
+      <button mat-raised-button [disabled]="!formControl.valid" (click)="close()" color="accent">Применить</button>
+      <button mat-raised-button [mat-dialog-close]="null">Закрыть</button>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<app-spinner [loading]="unitsLoading">
+  <div class="margin-top-10">
+    <mat-nav-list *ngIf="units">
+      <h2 matSubheader>Список ед измерения</h2>
+      <ng-container *ngFor="let unit of units; let l = last">
+        <a mat-list-item (click)="clickUnit(unit)">{{unit.unit_name}}</a>
+        <mat-divider *ngIf="!l"></mat-divider>
+      </ng-container>
+    </mat-nav-list>
+  </div>
+</app-spinner>

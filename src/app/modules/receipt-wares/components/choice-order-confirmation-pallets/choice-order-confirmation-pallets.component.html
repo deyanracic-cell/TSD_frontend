@@ -1,0 +1,95 @@
+<app-request-block-screen></app-request-block-screen>
+<are-you-sure (event)="changeOnAreYouSure($event)"></are-you-sure>
+<div class="container">
+  <div class="button-block">
+    <button class="btn btn-block btn-success"
+            [disabled]="!isButtonEnabled()"
+            (click)="choiceAcceptReceipt()">
+      Принять без пересчета
+    </button>
+    <button  *ngIf="!disableButton"  class="btn btn-block btn-success" (click)="redirectToMainReceiptWares(route)">
+      Принять с пересчетом
+    </button>
+    <button *ngIf="this.store.confirmationsOfProvider[0].name === 'ДВ НЕВАДА ООО'" [class.disabled]="crossdock" class="btn btn-block btn-success" (click)="openCrossDockDialog()">
+      Кросс докинг
+    </button>
+    <button
+      class="btn btn-block btn-danger button-list-confirmation"
+      (click)="callCancelTask()"
+    >
+      Отменить
+    </button>
+  </div>
+  <div class="d-flex justify-content-between align-items-center">
+    <i class="fas fa-arrow-alt-left text-primary" style="font-size: 34px" (click)="redirectBack()"></i>
+  </div>
+
+  <div class="find-block">
+    <p>Отсканируйте ШК паллет</p>
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeScanWay($event)"></find>
+  </div>
+
+  <p>Всего принято записей: {{this.countCheck}}</p>
+  <p>Принято паллет: {{countAcceptPallets}}</p>
+
+  <table class="cells table-dark table-bordered table-condensed text-center table-warehouse-demand ">
+    <thead class="table-head">
+    <tr>
+      <th colspan="2"  class="text-center">Номер паллет</th>
+      <th *ngIf="!this.store.palletsOfTask.isOrderConfirm" rowspan="2" class="text-center">Аномалия</th>
+      <th *ngIf="!this.store.palletsOfTask.isOrderConfirm" rowspan="2" class="text-center">Печать</th>
+    </tr>
+    <tr>
+      <th class="text-center">№ ПЗ</th>
+      <th class="text-center">Дата</th>
+
+    </tr>
+    </thead>
+    <tbody>
+    <ng-container *ngFor="let palletOfTask of store.palletsOfTask ? store.palletsOfTask.data: []">
+      <ng-container *ngIf="isInAvaliableBarcodes(palletOfTask.barcode)">
+        <tr [ngClass]="{
+                   'row-background-green': palletOfTask.selected,
+                   'row-background-red': palletOfTask.selected && checkForAnomaly(palletOfTask.anomalies) && !searchAnomaly(palletOfTask.anomalies)
+              }">
+          <td colspan="2" class="barcode">{{palletOfTask.barcode}}</td>
+          <td *ngIf="!this.store.palletsOfTask.isOrderConfirm" rowspan="2" class="align-middle" (click)="checkboxAnomalyChanged(palletOfTask)">
+          <mat-checkbox [disabled]="palletOfTask.selected && checkForAnomaly(palletOfTask.anomalies) && !searchAnomaly(palletOfTask.anomalies)"
+                          [checked]="checkForAnomaly(palletOfTask.anomalies) && searchAnomaly(palletOfTask.anomalies)">
+            </mat-checkbox></td>
+        </tr>
+        <tr [ngClass]="{
+                   'row-background-green': palletOfTask.selected,
+                   'row-background-red': palletOfTask.selected && checkForAnomaly(palletOfTask.anomalies) && !searchAnomaly(palletOfTask.anomalies)
+              }">
+          <td [ngClass]="{'text-purple': palletOfTask.warehouse === 'Производство', 'text-yellow': palletOfTask.warehouse === 'Спецодежда'}" class="barcode">{{palletOfTask.number}}</td>
+          <td>{{(palletOfTask.dateReceipt | date:'dd-MM-yy') || '-'}}</td>
+        </tr>
+      </ng-container>
+    </ng-container>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #confirmationDialog>
+  <div class="modal-content">
+    <div class="modal-body">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-xs-12">
+            <p>Просканированы все марки?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-button">
+      <button class="btn btn-danger" (click)="closeConfirmationDialog(false)">Нет</button>
+      <button class="btn btn-success" (click)="closeConfirmationDialog(true)">Да</button>
+    </div>
+  </div>
+</ng-template>
+
+<div *ngIf="showConfirmationDialog" class="modal-overlay">
+  <ng-container *ngTemplateOutlet="confirmationDialog"></ng-container>
+</div>

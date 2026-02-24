@@ -1,0 +1,84 @@
+<div *ngIf="_showWindow" class="modal fade show in" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h3>{{ _wares.WNAME }}</h3>
+                <p>Укажите наличие товара или ценника</p>
+            </div>
+
+            <div class="modal-body">
+
+                <form class="form" role="form">
+
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">
+                                <span *ngIf="!_wares.priceBarcodeValue">?</span>
+                                <span *ngIf="_wares.priceBarcodeValue"><span class="glyphicon glyphicon-ok"></span></span>
+                            </div>
+                            <input class="form-control scan-event-input"
+                                   scan-event-input-priority="1"
+                                   style="padding-left: 2px;"
+                                   id="priceBarcodeValue"
+                                   type="text"
+                                   [(ngModel)]="_wares.priceBarcodeValue"
+                                   placeholder="{{ scanInputPlaceholder }}"
+                                   ng-disabled="_wares.isPriceNotPresence"
+                                   (keypress)="($event.which === 13)?ok():0" >
+                            <!-- readonly="readonly"-->
+                            <span class="input-group-btn">
+                              <button
+                                      class="btn btn-default"
+                                      (click)="clearPriceBarcode()"
+                                      tooltip="Очистить"
+                                      ng-disabled="_wares.isPriceNotPresence"
+                                      type="button">
+                                <span class="glyphicon glyphicon-remove"></span>
+                              </button>
+                              <button type="button"
+                                      class="btn btn-default"
+                                      ng-disabled="_wares.isPriceNotPresence"
+                                      (click)="scanPriceBarcode()" >
+                                <span tooltip="Сканировать камерой" class="glyphicon glyphicon-camera"></span>
+                              </button>
+                            </span>
+                        </div>
+                    </div>
+                    <input type="text"
+                           class="scan-input"
+                           [(ngModel)]="_wares.priceBarcode"
+                           id="priceBarcode"/>
+                </form>
+
+                <button type="button"
+                        class="btn btn-default"
+                        [(ngModel)]="_wares.isWaresNotPresence"
+                        btn-checkbox
+                        btn-checkbox-true="true"
+                        btn-checkbox-false="false" >
+                    <span class="glyphicon glyphicon-ok" *ngIf="_wares.isWaresNotPresence"></span> Нет товара
+                </button>
+
+                <button type="button"
+                        class="btn btn-default"
+                        [(ngModel)]="_wares.isPriceNotPresence"
+                        btn-checkbox
+                        btn-checkbox-true="true"
+                        btn-checkbox-false="false"
+                        (click)="changeIsPriceFound(_wares.isPriceNotPresence)" >
+                    <span class="glyphicon glyphicon-ok"
+                          *ngIf="_wares.isPriceNotPresence">
+
+                    </span> Нет ценника
+                </button>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" (click)="ok()">Принять</button>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+---
+- name: "Загрузка hms на тестовый контур"
+  hosts: test_contre
+  become: true
+  vars:
+    dev_server: rn-hms-mobile-test.samberi.com
+    ng2_path: /home/hms/data/hms/hms-mobile
+    ng2_path_zip: /home/hms/data/hms
+    version: "{{ commit_version | default('latest') }}"  # Используем версию по умолчанию 'latest', если переменная не передана.
+
+  tasks:
+    - name: Отображение список серверов
+      debug:
+        msg: "Загрузка на сервер: {{ inventory_hostname }}"
+
+    - name: Нахождение всех файлов в директории hms-mobile
+      become: true
+      find:
+        paths: "{{ ng2_path }}"
+        recurse: yes
+      register: files_and_dirs
+
+    - name: Загрузка архива hms из раннера
+      copy:
+        src: "{{ lookup('env','CI_PROJECT_DIR') }}/hms-latest.zip"
+        dest: "{{ ng2_path_zip }}/hms-latest.zip"
+        mode: '0644'
+      register: download_result
+
+    - name: Удаление всех файлов в директории hms-mobile
+      become: true
+      no_log: true
+      file:
+        path: "{{ item.path }}"
+        state: absent
+      loop: "{{ files_and_dirs.files }}"
+
+    - name: Распаковка архива hms
+      unarchive:
+        src: "{{ ng2_path_zip }}/hms-{{ version }}.zip"
+        dest: "{{ ng2_path }}"
+        remote_src: yes
+      when: not download_result.failed
+
+    - name: Удаление архива hms
+      become: true
+      file:
+        path: "{{ ng2_path_zip }}/hms-{{ version }}.zip"
+        state: absent
+
+    - name: Изменения владельца папки hms-mobile
+      become: true
+      file:
+        path: "{{ ng2_path }}"
+        owner: hms
+        group: hms
+        recurse: yes
+        state: directory

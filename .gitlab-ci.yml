@@ -1,0 +1,328 @@
+default:
+  image: nexus.samberi.com:5001/samberi/ubuntu_builder:latest
+  tags:
+    - doc
+
+stages:
+  - test-connect-rn-hms-mobile-test
+  - test-connect-to-conter
+  - prepare
+  - update
+  - check
+  - install
+  - build
+  - deploy
+  - post-deploy
+
+variables:
+  ANSIBLE_CONFIG: "./ansible.cfg"
+  DEV_BRANCH: "develop"
+  DEV_SRC_PATH: "/home/dev/data/ng2-hms"
+  DEV_DIST_PATH: "/home/dev/data/hms-front-test"
+  DEV_DIST_PATH_ESHOP: "/home/dev/data/hms-front-eshop"
+  PROD_BRANCH: "main"
+  PROD_SRC_PATH: "/home/dev/data/ng2-build-master"
+  PROD_DEPLOY_DIST_PATH: "/home/dev/www/default/dist"
+  PROD_SERVERS_FILE: "/home/dev/data/prod_servers.txt"
+  DEV_DIST_PATH_34TEST: "/home/dev/data/hms-front-test-34test"
+  PROD_SERVERS: |
+    s7-hms-mobile
+    s8-hms-mobile
+    s9-hms-mobile
+    s10-hms-mobile
+    s11-hms-mobile
+    s16-hms-mobile
+    s17-hms-mobile
+    s19-hms-mobile
+    s20-hms-mobile
+    s21-hms-mobile
+    s23-hms-mobile
+    s25-hms-mobile
+    s32-hms-mobile
+    s33-hms-mobile
+    s00-hms-mobile06
+    s00-hms-mobile07
+    d00-hms-mobile
+    d00-hms-mobile01
+    d00-hms-mobile02
+    d00-hms-mobile03
+    d00-hms-mobile04
+    d00-hms-mobile05
+    d00-hms-mobile06
+    d00-hms-mobile07
+    d00-hms-mobile08
+    d00-hms-mobile09
+    d00-hms-mobile10
+    d00-hms-mobile12
+    d00-hms-mobile21
+    d00-hms-mobile22
+    d00-hms-mobile23
+    d00-hms-mobile24
+    d00-hms-mobile31
+    d00-hms-mobile32
+    d00-hms-mobile41
+    d00-hms-mobile42
+    d00-hms-mobile52
+
+before_script:
+  # Находим в системе ssh-agent
+  - 'which ssh-agent'
+  # Создаем каталог ssh
+  - mkdir -p ~/.ssh
+
+  # Добавляем ключи из переменной в файл id_rsa
+  # опцию tr используем чтобы исправить оканчание строк в ключе благодаря этому не придется кодировать ключ в base64
+  - echo "$SSH_PRIVATE_KEY_TEST_CONTRE" | tr -d '\r' > ~/.ssh/id_rsa
+
+  # Задаем разрешение, чтобы только владелец мог использовать id_rsa
+  - chmod 700 ~/.ssh/id_rsa
+
+  # Запуск ssh-агента
+  - eval $(ssh-agent -s)
+
+  # Добавляем файлы с закрытыми ключами нашему ssh-agent
+  - ssh-add ~/.ssh/id_rsa
+
+  # Создаем файл known_hosts с ключами хостов (Добавляем открытый ключ хоста в наш SSH клиент)
+  - ssh-keyscan -t rsa -H 172.19.0.16 >> ~/.ssh/known_hosts || true
+  - ssh-keyscan -t rsa -H rn-hms-mobile-test >> ~/.ssh/known_hosts
+
+  # Настраиваем ssh config с разными ключами по хосту (В config отключаем строгую проверку ключа "StrictHostKeyChecking" на хосте для текущего пользователя)
+  - |
+    echo -e "
+    Host rn-hms-mobile-test
+        IdentityFile ~/.ssh/id_rsa
+        StrictHostKeyChecking no
+
+    Host 172.19.0.16
+        IdentityFile ~/.ssh/id_rsa
+        StrictHostKeyChecking no
+    " > ~/.ssh/config
+
+  - chmod 600 ~/.ssh/config
+  - chmod 644 ~/.ssh/known_hosts
+
+test_ssh_hms:
+  stage: test-connect-rn-hms-mobile-test
+  script:
+    - ssh -v -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa dev@rn-hms-mobile-test exit
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $PROD_BRANCH'
+      when: on_success
+    - if: '$CI_COMMIT_BRANCH == $DEV_BRANCH'
+      when: on_success
+
+test_ssh_conter:
+  stage: test-connect-to-conter
+  script:
+    - ssh -v -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa dev@172.19.0.16 exit
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $PROD_BRANCH'
+      when: on_success
+
+stop-services:
+  stage: prepare
+  script:
+    - ssh dev@rn-hms-mobile-test "hostname &&
+      sudo systemctl stop hms &&
+      sudo systemctl stop hms-eshop &&
+      sudo systemctl stop docker"
+    - ssh dev@rn-hms-mobile-test "sudo npm install --global yarn && yarn --version"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $PROD_BRANCH'
+      when: on_success
+    - if: '$CI_COMMIT_BRANCH == $DEV_BRANCH'
+      when: on_success
+
+update-dev:
+  stage: update
+  script:
+    - ssh dev@rn-hms-mobile-test "cd $DEV_SRC_PATH && git reset --hard HEAD && git pull -p && git checkout $DEV_BRANCH && git pull"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $DEV_BRANCH'
+      when: on_success
+
+check-dependencies-dev:
+  stage: check
+  script:
+    - ssh dev@rn-hms-mobile-test "
+      cd $DEV_SRC_PATH && ls -la &&
+      if [ -f package.json ] && [ -f package-lock.json ]; then
+      echo 'Найдены файлы package.json и package-lock.json. Генерация хэша...';
+      cat package.json package-lock.json | sha256sum | awk '{print $1}' > .deps-hash.new;
+      if [ -f .deps-hash ]; then
+      echo '.deps-hash существует, сравниваем с .deps-hash.new';
+      if diff .deps-hash .deps-hash.new > /dev/null; then
+      echo 'NO_CHANGES' > deps_status_dev.txt;
+      echo 'Различий не обнаружено. Зависимости актуальны.';
+      exit 0;
+      else
+      echo 'CHANGES' > deps_status_dev.txt;
+      echo 'Найдены различия. Зависимости изменились.';
+      mv .deps-hash.new .deps-hash;
+      exit 0;
+      fi;
+      else
+      echo 'CHANGES' > deps_status_dev.txt;
+      echo '.deps-hash не существует. Создание .deps-hash для будущего сравнения.';
+      mv .deps-hash.new .deps-hash;
+      exit 0;
+      fi;
+      else
+      echo 'MISSING' > deps_status_dev.txt;
+      echo 'Один или оба файла package.json, package-lock.json отсутствуют';
+      exit 0;
+      fi"
+    - scp dev@rn-hms-mobile-test:$DEV_SRC_PATH/deps_status_dev.txt ./
+  artifacts:
+    paths:
+      - deps_status_dev.txt
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $DEV_BRANCH'
+      when: on_success
+  allow_failure: false
+  needs: ["update-dev"]
+
+install-dev:
+  stage: install
+  script:
+    - |
+      STATUS=$(cat deps_status_dev.txt || echo "CHANGES")
+      if [ "$STATUS" = "NO_CHANGES" ]; then
+        echo "Зависимости не изменились. Пропускаем установку.";
+      else
+        ssh dev@rn-hms-mobile-test "cd $DEV_SRC_PATH && rm -rf ./node_modules"
+        ssh dev@rn-hms-mobile-test "cd $DEV_SRC_PATH && yarn install --parallel --frozen-lockfile"
+      fi
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $DEV_BRANCH'
+      when: on_success
+  dependencies:
+    - check-dependencies-dev
+
+build-dev:
+  stage: build
+  script:
+    - ssh dev@rn-hms-mobile-test "cd $DEV_SRC_PATH && node --max_old_space_size=3096 node_modules/@angular/cli/bin/ng build --aot --prod --delete-output-path --output-path=$DEV_DIST_PATH"
+    - ssh dev@rn-hms-mobile-test "rm -rf $DEV_DIST_PATH_ESHOP/*"
+    - ssh dev@rn-hms-mobile-test "cp -r $DEV_DIST_PATH/. $DEV_DIST_PATH_ESHOP/"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $DEV_BRANCH'
+      when: on_success
+  needs: ["install-dev"]
+
+update-prod:
+  stage: update
+  script:
+    - ssh dev@rn-hms-mobile-test "cd $PROD_SRC_PATH && git reset --hard HEAD  && git pull -p && git checkout $PROD_BRANCH && git pull"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $PROD_BRANCH'
+      when: on_success
+
+check-dependencies-prod:
+  stage: check
+  script:
+    - ssh dev@rn-hms-mobile-test "
+      cd $PROD_SRC_PATH && ls -la &&
+      if [ -f package.json ] && [ -f package-lock.json ]; then
+      echo 'Найдены файлы package.json и package-lock.json. Генерация хэша...';
+      cat package.json package-lock.json | sha256sum | awk '{print $1}' > .deps-hash.new;
+      if [ -f .deps-hash ]; then
+      echo '.deps-hash существует, сравниваем с .deps-hash.new';
+      if diff .deps-hash .deps-hash.new > /dev/null; then
+      echo 'NO_CHANGES' > deps_status_prod.txt;
+      echo 'Различий не обнаружено. Зависимости актуальны.';
+      exit 0;
+      else
+      echo 'CHANGES' > deps_status_prod.txt;
+      echo 'Найдены различия. Зависимости изменились.';
+      mv .deps-hash.new .deps-hash;
+      exit 0;
+      fi;
+      else
+      echo 'CHANGES' > deps_status_prod.txt;
+      echo '.deps-hash не существует. Создание .deps-hash для будущего сравнения.';
+      mv .deps-hash.new .deps-hash;
+      exit 0;
+      fi;
+      else
+      echo 'MISSING' > deps_status_prod.txt;
+      echo 'Один или оба файла package.json, package-lock.json отсутствуют';
+      exit 0;
+      fi"
+    - scp dev@rn-hms-mobile-test:$PROD_SRC_PATH/deps_status_prod.txt ./
+  artifacts:
+    paths:
+      - deps_status_prod.txt
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $PROD_BRANCH'
+      when: on_success
+  allow_failure: false
+  needs: ["update-prod"]
+
+install-prod:
+  stage: install
+  script:
+    - |
+      STATUS=$(cat deps_status_prod.txt || echo "CHANGES")
+      if [ "$STATUS" = "NO_CHANGES" ]; then
+        echo "Зависимости не изменились. Пропускаем установку.";
+      else
+        ssh dev@rn-hms-mobile-test "cd $PROD_SRC_PATH && rm -rf ./node_modules"
+        ssh dev@rn-hms-mobile-test "cd $PROD_SRC_PATH && yarn install --parallel --frozen-lockfile"
+      fi
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $PROD_BRANCH'
+      when: on_success
+  dependencies:
+    - check-dependencies-prod
+
+build-prod:
+  stage: build
+  script:
+    - ssh dev@rn-hms-mobile-test "cd $PROD_SRC_PATH && node --max_old_space_size=3096 node_modules/@angular/cli/bin/ng build --aot --prod"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $PROD_BRANCH'
+      when: on_success
+  needs: ["install-prod"]
+
+deploy-prod:
+  stage: deploy
+  script:
+    - ssh dev@rn-hms-mobile-test "rm -rf $DEV_DIST_PATH_34TEST/*"
+    - ssh dev@rn-hms-mobile-test "cp -r $PROD_SRC_PATH/dist/* $DEV_DIST_PATH_34TEST/"
+    - ssh dev@rn-hms-mobile-test "cd $PROD_SRC_PATH/dist && zip -r hms-latest.zip *"
+    # Скачиваем архив на раннер
+    - scp dev@rn-hms-mobile-test:$PROD_SRC_PATH/dist/hms-latest.zip ./hms-latest.zip
+    - ssh dev@rn-hms-mobile-test "cd $PROD_SRC_PATH/dist && mv ./hms-latest.zip $PROD_DEPLOY_DIST_PATH"
+    # Вызываем веб-хук для деплоя изменений (старый способ)
+#    - ssh dev@rn-hms-mobile-test "echo -e \"$PROD_SERVERS\" > $PROD_SERVERS_FILE"
+#    - ssh dev@rn-hms-mobile-test "echo 'Список серверов:' && cat $PROD_SERVERS_FILE"
+#    - ssh dev@rn-hms-mobile-test "cat $PROD_SERVERS_FILE | xargs -I {} wget -bqO- --timeout=30 --tries=2 'http://{}/scripts/hms-deploy.py'"
+    # Деплой изменений через ansible-playbook (новый способ)
+    # Важное примечание если обновляем все магазины то нужно раскоментировать все кроме суперов. Когда на остальные успешно все загрузили только после ӕтого вызываем ci/cd на суперы.
+    # Если вызывать все вместе то ci/cd закончит ошибкой таймаута так как на суперах ci/cd долго обрабатывает процесс деплоя
+#    - ansible-playbook -i .playbooks/inventory.yml .playbooks/.deploy.prod-minimarkets.yml -e "ansible_ssh_user=$PROD_SSH_USER ansible_ssh_pass=$PROD_SSH_PWD_MINIMARKET ansible_sudo_pass=$PROD_SSH_PWD_MINIMARKET"
+#    - ansible-playbook -i .playbooks/inventory.yml .playbooks/.deploy.prod-discounters.yml -e "ansible_ssh_user=$PROD_SSH_USER ansible_ssh_pass=$PROD_SSH_PWD ansible_sudo_pass=$PROD_SSH_PWD"
+#    - ansible-playbook -i .playbooks/inventory.yml .playbooks/.deploy.prod-rc.yml -e "ansible_ssh_user=$PROD_SSH_USER ansible_ssh_pass=$PROD_SSH_PWD_MINIMARKET ansible_sudo_pass=$PROD_SSH_PWD_MINIMARKET"
+    - ansible-playbook -i .playbooks/inventory.yml .playbooks/.deploy.prod-supermarkets.yml -e "ansible_ssh_user=$PROD_SSH_USER ansible_ssh_pass=$PROD_SSH_PWD ansible_sudo_pass=$PROD_SSH_PWD"
+#    - ansible-playbook -i .playbooks/inventory.yml .playbooks/.deploy.test-contre.yml
+  artifacts:
+    paths:
+      - hms-latest.zip
+    expire_in: 1h
+  after_script:
+    - ssh dev@rn-hms-mobile-test "rm -f $PROD_SERVERS_FILE"
+  rules:
+    - !reference [build-prod, rules]
+  needs: ["build-prod"]
+
+start-services:
+  stage: post-deploy
+  script:
+    - ssh dev@rn-hms-mobile-test "hostname &&
+      sudo systemctl start docker"
+  rules:
+    - !reference [stop-services, rules]
+  # needs: ["stop-services"]
+  allow_failure: true

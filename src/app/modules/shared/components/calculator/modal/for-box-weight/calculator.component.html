@@ -1,0 +1,204 @@
+<div *ngIf="_showWindow" class="modal fade show in calculator-view" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content calculator-for-weight-box">
+
+            <div class="modal-header" style="padding: 0 10px">
+                <h4 style="margin: 0">{{ _title | limitLength: '30' }}</h4>
+            </div>
+
+            <div class="modal-body">
+                <div class="container-fluid">
+                  <div *ngIf="bruttoCount">
+                    <div class="row" style="margin-bottom: 5px">
+                          <div class="col-xs-7">
+                              <input type="text"
+                                     class="form-control"
+                                     placeholder="Ед.тары на весы"
+                                     readonly
+                                     [(ngModel)]="bruttoCount['taraWeight']"
+                                     [ngClass]="{'active': inputField === 'Вес тары'}"
+                              />
+                          </div>
+                          <div class="col-xs-5">
+                              <button class="btn btn-primary btn-block"
+                                      (click)="setInputField('Вес тары')">
+                                      Вес тары</button>
+                          </div>
+                      </div>
+                      <div class="row" style="margin-bottom: 5px">
+                          <div class="col-xs-7">
+                              <input type="text" class="form-control"
+                                     placeholder="Кол-во ед.тары"
+                                     readonly
+                                     [(ngModel)]="bruttoCount['taraAmount']"
+                                     [ngClass]="{'active': inputField === 'Кол-во тары'}"
+                              />
+                          </div>
+                          <div class="col-xs-5">
+                              <button class="btn btn-primary btn-block"
+                                      (click)="setInputField('Кол-во тары')">
+                                      Кол-во тары</button>
+                          </div>
+                      </div>
+                  </div>
+
+                    <div class="row" style="margin-bottom: 5px">
+                        <div class="col-xs-7">
+                            <input type="text" class="form-control"
+                                   placeholder="Тов.в таре на весы"
+                                   readonly
+                                   [(ngModel)]="bruttoCount['bruttoWeight']"
+                                   [ngClass]="{'active': inputField === 'Брутто'}"
+                            />
+                        </div>
+                        <div class="col-xs-5">
+                          <button class="btn btn-primary btn-block"
+                                  (click)="setInputField('Брутто')">
+                                  Брутто</button>
+                        </div>
+                    </div>
+                  <div class="row calculations-row" style="margin-bottom: 5px">
+                    <div class="col-xs-9">
+                      <div class="btn-default amount" [ngClass]="{'active': !ratioUse && !inputField}">
+                        <span>{{_boxInput || 'Кол-во коробок'}}<span *ngIf="_boxInput"> {{ratioUnit}}</span></span>
+                      </div>
+                    </div>
+                    <div class="col-xs-3">
+                      <div class="btn-default pull-right ratio">
+                        <span>*{{ratio}}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row calculations-row" style="margin-bottom: 5px">
+                    <div class="col-xs-6">
+                      <div class="btn-default amount" [ngClass]="{'active': ratioUse && !inputField}">
+                        <span>{{_oldCount}}</span>
+                        <ng-container *ngIf="!inputField">
+                          <span *ngIf="!ratioUse">{{calculationSign || '+'}}</span>
+                          <span *ngIf="!ratioUse">{{_calcInput || ''}}</span>
+                          <span *ngIf="ratioUse">{{formulaString}}</span>
+                        </ng-container>
+                        <ng-container *ngIf="inputField">
+                          <span>{{formulaString || '+'}}</span>
+                          <span>{{bruttoCount['totalWeight'] || ''}}</span>
+                        </ng-container>
+                      </div>
+                    </div>
+                    <div class="col-xs-3">
+                        <button class="btn btn-default form-control"
+                                (click)="calcInputValueSlice();" [disabled]="valueBackspace()">
+                          <span class="glyphicon glyphicon-arrow-left"></span>
+                        </button>
+                    </div>
+                    <div class="col-xs-3">
+                      <div class="pull-right ratio" (click)="switchInput()" [ngClass]="{'btn-default': !ratioUse, 'btn-success': ratioUse}">
+                        <span class="glyphicon glyphicon-hand-up"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                    <div class="row" style="margin-bottom: 5px">
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('1');" [disabled]="checkSign()">1
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('2');" [disabled]="checkSign()">2
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('3');" [disabled]="checkSign()">3
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('+');">
+                                <span class="glyphicon glyphicon-plus"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-bottom: 5px">
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('4');" [disabled]="checkSign()">4
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('5');" [disabled]="checkSign()">5
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('6');" [disabled]="checkSign()">6
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('-');">
+                              <span class="glyphicon glyphicon-minus"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-bottom: 5px">
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('7');" [disabled]="checkSign()">7
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('8');" [disabled]="checkSign()">8
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('9');" [disabled]="checkSign()">9
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('*');">
+                              <span class="glyphicon glyphicon-asterisk"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-3">
+
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('0');" [disabled]="checkSign()">0
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('.');" [disabled]="checkSign()">,
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValueReset();">
+                              <span class="glyphicon glyphicon-repeat"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer" style="padding: 5px 20px">
+                <button class="btn btn-default pull-left"
+                      (click)="calcInputValueEval();">
+                    &#61; Итого
+                </button>
+                <button class="btn btn-primary" [disabled]="valueExists()" (click)="save()">Принять</button>
+                <button class="btn btn-default" (click)="cancel()">Отмена</button>
+            </div>
+
+        </div>
+    </div>
+</div>

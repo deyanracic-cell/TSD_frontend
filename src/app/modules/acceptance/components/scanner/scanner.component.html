@@ -1,0 +1,34 @@
+<app-query-progress-bar></app-query-progress-bar>
+
+<app-calc-common (changeOn)="handleCalcInput($event)"></app-calc-common>
+
+
+<div class="container text-center">
+    <div class="alert alert-danger text-center"
+         *ngIf="errorMsg">
+        {{ errorMsg }}
+    </div>
+    <div class="alert alert-success text-center"
+         *ngIf="successMsg">
+        {{ successMsg }}
+    </div>
+
+    <h1>
+        <small>{{ haveToDoText }}</small>
+    </h1>
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="handleBarcode($event)"></find>
+
+    <br>
+    <h3 *ngIf="info !== '' && info !== undefined">{{ info }}</h3>
+
+    <div class="navbar-fixed-bottom text-left"
+         style="margin: 5px">
+      <button class="btn btn-lg btn-default"
+              (click)="goToListComponent()">
+        <span class="glyphicon glyphicon-arrow-left"></span>
+        <span class="glyphicon glyphicon-list-alt"></span>
+      </button>
+    </div>
+
+</div>

@@ -1,0 +1,194 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container main-block">
+  <button class="btn btn-block btn-success" [disabled]="!this.checkTrustButton()" (click)="choiceProductType()">
+    Принять позицию в полном объеме
+  </button>
+  <h4 class="text-center">Сканирование марок активно </h4>
+  <div>
+    <find [class.hidden]="findFieldIsHidden" [onScan]="onScan.bind(this)" (changeOn)="scan($event)" *ngIf="wareQuantity || !isMarkedWare || this.notCheck"></find>
+
+    <ng-template #weight_and_marks_block>
+      <p class="reseipt-count-text" [ngStyle]="{backgroundColor: '#00bc8c'}">
+        Марки: {{this.store.selectedWare.receiptMarks}} + {{this.countMarks}}</p>
+      <div class="reseipt-count-text weight-block" [ngStyle]="{backgroundColor: '#00bc8c'}">
+
+        <p class="auto-size-text">
+          Вес: {{ store.selectedWare.receipt }}
+          <span *ngIf="isMarkedWare">&nbsp;Будет принято: {{ wareQuantity }} </span>
+        </p>
+        <button *ngIf="!this.isMarkedWare" class="glyphicon glyphicon-plus image-button btn plus-button"
+                [ngStyle]="{backgroundColor: '#d18c0c'}" (click)="addWareWithStamps()">
+        </button>
+      </div>
+    </ng-template>
+    <calculator-for-weight (changeOn)="handleCalculatorValue($event)"></calculator-for-weight>
+    <calculator-for-piece (changeOn)="handleCalculatorValue($event)"></calculator-for-piece>
+
+    <div *ngIf="!isWeightWare();else weight_and_marks_block">
+      <p class="reseipt-count-text" [ngStyle]="{backgroundColor: setColor()}">
+        Количество: {{ store.selectedWare.receipt + receiptWareFromAll }}
+        <span *ngIf="isMarkedWare">&nbsp;Будет принято: {{ wareQuantity }} </span>
+      </p>
+    </div>
+
+    <div>
+      <button *ngIf="isMarkedWare" class="btn btn-block btn-info" (click)="openCalculator()">Введите количество</button>
+    </div>
+
+
+    <h4 class="text-center">{{this.store.wareInfo.data.name}}</h4>
+    <p>Отгружено: {{store.selectedWare.quantity}}</p>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Выберите дату изготовления</mat-label>
+      <input
+        matInput
+        (input)="onManualInput($event)"
+        (keydown)="dateInputFormattingService.restrictInput($event)"
+        (blur)="completeDate()"
+        (dateInput)="dateEvent($event)"
+        [matDatepicker]="picker"
+        [formControl]="isInvalid">
+      <mat-hint>ДД.ММ.ГГГГ</mat-hint>
+      <div class="icon-container" matSuffix>
+        <mat-icon class="custom-icon" [class.clicked]="clearClicked" (click)="clearDate($event)">clear</mat-icon>
+        <mat-datepicker-toggle matSuffix [for]="picker" (click)="openCalendar()"></mat-datepicker-toggle>
+      </div>
+      <mat-datepicker #picker (opened)="openCalendar()"></mat-datepicker>
+      <mat-error *ngIf="isInvalid.hasError('invalidDate')">
+        {{errorMes}}
+      </mat-error>
+    </mat-form-field>
+  </div>
+  <i class="fas fa-arrow-alt-left text-primary" style="font-size: 34px" (click)="redirectBack()"></i>
+  <table class="cells table-dark table-bordered table-condensed text-center table-warehouse-demand ware-table">
+
+    <tbody>
+    <ng-container>
+
+      <tr class="text-left row-background">
+        <td colspan="5">{{this.store.wareInfo.data.name}}</td>
+      </tr>
+
+      <tr class="row-background">
+        <td>Дата изг.</td>
+        <td>Код</td>
+        <td>Кол-во</td>
+        <td>
+          <p class="glyphicon glyphicon-pencil image-button"></p>
+        </td>
+      </tr>
+      <ng-container *ngFor="let raws of wareRaws">
+        <tr class="text-center row-background">
+          <td>
+            {{(raws.dateOfProduction | date:'dd-MM-yy') || '-'}}
+          </td>
+          <td>{{this.store.wareInfo.data.code}}</td>
+          <td>
+            <button class="btn btn-block count-button number-withe">{{raws.receipt}}</button>
+          </td>
+          <td>
+            <button class="glyphicon glyphicon-remove image-button btn btn-block delete-button"
+                    (click)="removeWare()"></button>
+          </td>
+        </tr>
+      </ng-container>
+    </ng-container>
+    </tbody>
+  </table>
+
+  <p *ngIf="this.store.wareInfo.data.compoundAlcohol">Состав товара: </p>
+  <table *ngIf="this.store.wareInfo.data.compoundAlcohol"
+         class="cells table table-dark table-bordered table-condensed text-center table-warehouse-demand ware-table">
+    <tbody>
+
+    <tr class="row-background">
+      <td>Код</td>
+      <td>Кол-во</td>
+    </tr>
+
+    <ng-container *ngFor="let ware of this.store.wareInfo.data.compound">
+
+
+      <tr class="text-left row-background">
+        <td colspan="5">{{ware.name}}</td>
+      </tr>
+
+      <tr class="text-left row-background">
+
+        <td class="ware-code">{{ware.code}}</td>
+        <td class=" selcet-count-block">
+          {{ware.count}}
+        </td>
+      </tr>
+    </ng-container>
+    </tbody>
+  </table>
+  <table *ngIf="this.vsdRaws.length > 0" class="cells table-dark table-bordered table-condensed text-center table-warehouse-demand ware-table">
+    <tbody>
+    <ng-container>
+      <tr class="text-left row-background">
+        <td colspan="6">{{this.store.wareInfo.data.name}}</td> <!-- Увеличиваем colspan на 1 -->
+      </tr>
+      <tr class="row-background">
+        <td>Дата изг.</td>
+        <td>Кол-во по ВСД</td>
+        <td>Кол-во принятое</td>
+        <td>Выбрать</td> <!-- Новая колонка для чекбокса -->
+        <td>
+          <p class="glyphicon glyphicon-pencil image-button"></p>
+        </td>
+      </tr>
+      <ng-container *ngFor="let raw of vsdRaws">
+        <tr class="text-center row-background">
+          <td>
+            {{(raw.dateOfProductionStart | date:'dd-MM-yy') || '-'}}
+            по
+            {{(raw.dateOfProductionFinish | date:'dd-MM-yy') || '-'}}
+          </td>
+          <td>{{raw.quantity}}</td>
+          <td>
+            <button class="btn btn-block count-button number-withe" style="background-color: #515151; color: white">
+              {{this.getValueByDate(formatDateString(raw.dateOfProductionStart.toString()))}}
+            </button>
+          </td>
+          <td>
+            <input type="checkbox"
+                   [checked]="isDateSelected(raw.dateOfProductionStart)"
+                   (change)="toggleDateSelection(raw.dateOfProductionStart)">
+          </td>
+          <td>
+            <!-- Кнопка удаления (если нужно) -->
+          </td>
+        </tr>
+      </ng-container>
+    </ng-container>
+    </tbody>
+  </table>
+</div>
+
+<app-calc-common (changeOn)="changeOnCalc($event.value)"></app-calc-common>
+
+<ng-template #confirmationDialog>
+  <div class="modal-content">
+    <div class="modal-body">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-xs-12">
+            <p>Просканированы все марки?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-button">
+      <button class="btn btn-danger" (click)="closeConfirmationDialog(false)">Нет</button>
+      <button class="btn btn-success" (click)="closeConfirmationDialog(true)">Да</button>
+    </div>
+  </div>
+</ng-template>
+
+<div *ngIf="showConfirmationDialog && isWeightBeer" class="modal-overlay">
+  <ng-container *ngTemplateOutlet="confirmationDialog"></ng-container>
+</div>

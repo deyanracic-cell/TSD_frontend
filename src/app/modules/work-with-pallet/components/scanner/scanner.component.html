@@ -1,0 +1,17 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container text-center">
+
+    <div class="alert alert-success" role="alert" *ngIf="this.localService.successMsg">
+        {{ this.localService.successMsg }}
+    </div>
+
+    <div class="page-header text-center no_margin">
+      <h4>
+        <small>Отсканируйте ШК паллеты или ШК места продажи</small>
+      </h4>
+    </div>
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+</div>

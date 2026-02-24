@@ -1,0 +1,45 @@
+<div class="container flex flex-column" style="height: 100vh" *ngIf="interface">
+  <div class="margin-top-10">
+    <h1><small>Редактирование: {{interface.name}}</small></h1>
+  </div>
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)" [_placeholder]=""></find>
+
+  <mat-accordion style="overflow: auto">
+    <mat-expansion-panel [expanded]="mode === 'USERS'" (opened)="mode = 'USERS'">
+      <mat-expansion-panel-header>
+        <mat-panel-title>Пользователи</mat-panel-title>
+      </mat-expansion-panel-header>
+      <mat-toolbar>
+        <mat-toolbar-row *ngFor="let user of interface.users">
+          <span style="overflow: hidden; text-overflow: ellipsis">{{user.user_name}}</span>
+          <span style="margin-left: auto">
+          <button mat-icon-button (click)="deleteUser(user)"><mat-icon>clear</mat-icon></button>
+        </span>
+        </mat-toolbar-row>
+      </mat-toolbar>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel [expanded]="mode === 'WARES'" (opened)="mode = 'WARES'">
+      <mat-expansion-panel-header>
+        <mat-panel-title>Товары</mat-panel-title>
+      </mat-expansion-panel-header>
+      <span *ngIf="!interface.wares.length">Отсутсвуют</span>
+      <mat-toolbar *ngIf="interface.wares.length">
+        <mat-toolbar-row *ngFor="let interfaceWare of interface.wares">
+          <span style="overflow: hidden; text-overflow: ellipsis">{{interfaceWare.ware.name}}</span>
+          <span style="margin-left: auto">
+            <span>{{interfaceWare.unit.unit_name}}</span>
+            <button mat-icon-button (click)="editUnit(interfaceWare)"><mat-icon>shopping_basket</mat-icon></button>
+            <button mat-icon-button (click)="deleteInterfaceWare(interfaceWare)"><mat-icon>clear</mat-icon></button>
+          </span>
+        </mat-toolbar-row>
+      </mat-toolbar>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="flex justify-around" style="margin-top: auto; margin-bottom: 20px; padding-top: 10px">
+    <button mat-mini-fab color="primary" (click)="toMain()"><mat-icon style="color: white">list</mat-icon></button>
+    <button mat-mini-fab color="accent" (click)="toInterface()"><mat-icon style="color: white">check</mat-icon></button>
+  </div>
+</div>

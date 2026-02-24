@@ -1,0 +1,76 @@
+<div class="container text-center">
+
+  <!-- <app-notification position="top-right"></app-notification> -->
+
+  <div class="m-2 text-left">
+    <app-back route="/menu"></app-back>
+  </div>
+
+  <h4>{{header}}</h4>
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="handleInput($event)" _placeholder="QR код заказа или ID"></find>
+
+  <div class="text-center" *ngIf="selectedAvaibaleOrder">
+    Заказ: {{selectedAvaibaleOrder.NUMBER}}
+    <button class="btn btn-warning m-2" (click)="setNull()"><span class="glyphicon glyphicon-remove"></span></button>
+    <button *ngIf="selectedAvaibaleOrder.sourceType == 'SBERMARKET'" class="btn btn-warning m-2" (click)="cancelOrder(selectedAvaibaleOrder.ID)"><span class="glyphicon glyphicon-trash"></span></button>
+  </div>
+
+  <div class="text-center" *ngIf="selectedOrders && selectedOrders.length > 0">
+
+    <button class="btn btn-success" style="margin: 20px auto" (click)="startCollecting()">Начать отборку</button>
+
+    <h4>Заказы для отборки</h4>
+
+    <table class="table table-bordered table-condensed">
+      <tr>
+        <th class="text-center">Заказ</th>
+        <th class="text-center">Собрать до</th>
+        <th class="text-center">Товаров</th>
+        <th class="text-center">Коробки</th>
+        <th></th>
+      </tr>
+      <tr *ngFor="let order of selectedOrders" class="text-center">
+        <td class="align-middle">{{order.number}}</td>
+        <td class="align-middle">{{order.timeSlot.end|date:'dd.MM.yyyy HH:mm'}}</td>
+        <td class="align-middle">{{order.quantity}}</td>
+        <td class="align-middle">{{order.boxBarcode}}</td>
+        <td class="align-middle" (click)="removeSelectedOrder(order)"><span class="glyphicon glyphicon-trash text-danger"></span></td>
+      </tr>
+    </table>
+  </div>
+  <ng-container *ngIf="store.availableOrders">
+    <h4>Доступные заказы</h4>
+
+    <div class="table-responsive">
+      <table class="cells table table-bordered text-center small">
+        <thead>
+          <tr>
+            <th class="text-center align-middle">Заказ</th>
+            <th class="text-center align-middle">Таймслот</th>
+            <th class="text-center align-middle">Товаров</th>
+            <th class="text-center align-middle">Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of store.availableOrders"
+              [ngClass]="{
+                'info': selectedAvaibaleOrder && selectedAvaibaleOrder.ID === order.ID,
+                'danger': !order.available
+              }"
+              (click)="pickAvailableOrder(order)">
+            <td class="align-middle">{{order['NUMBER']}}</td>
+            <td class="align-middle">
+              {{ order.timeSlot.start | date:'dd.MM.yyyy' }}<br>
+              {{ order.timeSlot.start | date:'HH:mm' }} - {{ order.timeSlot.end | date:'HH:mm' }}
+            </td>
+            <td class="align-middle">{{order['QUANTITY']}}</td>
+            <td class="align-middle">{{order['available'] ? 'Доступен' : 'Не доступен'}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+
+
+</div>

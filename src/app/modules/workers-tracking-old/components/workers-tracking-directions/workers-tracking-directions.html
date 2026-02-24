@@ -1,0 +1,15 @@
+<div class="container text-center">
+  <div class="alert alert-danger" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+  <div class=row>
+      <h4>{{ _restService.auth.fio }} </h4>
+      Выберите направление
+  </div>
+      <ul class="nav nav-pills nav-stacked" *ngIf="directionsList !== undefined">
+        <li *ngFor="let menuItem of directionsList; let idx = index">
+          <button class="btn btn-block" (click)="changeDirection(menuItem.streamName, idx)">
+            {{ menuItem.streamName }}
+          </button>
+        </li>
+      </ul>
+</div>

@@ -1,0 +1,79 @@
+.text-left{
+ text-align: left!important;
+}
+.wares-info-block {
+  text-align: center;
+  display: table;
+  width: 100%;
+  border-spacing: 3px;
+
+  .gray{
+    background: #565656;
+  }
+}
+
+.wares-info-block-icons{
+  text-align: center;
+  display: table;
+  width: 100%;
+
+  .wares-info-block__elem{
+    border: none!important;
+    text-align: left;
+
+    md-icon{
+      font-size: 55px;
+    }
+
+    .wares-info-block-icons__item_counter{
+      position: absolute;
+      border: solid 1px #000;
+      height: 52px;
+      width: 62px;
+      box-shadow: 3px 3px 7px -3px;
+      background: linear-gradient(to bottom, #cfd8dc, #999999);
+      color: #000;
+      vertical-align: middle;
+      padding: 14px;
+      text-align: center;
+      left: 52px;
+      border-radius: 50%;
+    }
+  }
+}
+.info-storage{
+  margin-top: 10px;
+
+  .wares-info-block__elem{
+    &:first-child{
+      width: 80%;
+    }
+    &:last-child{
+      padding: 0;
+      border: none!important;
+    }
+  }
+
+}
+
+.no-border{
+  border: none!important;
+}
+
+.wares-info-block__row{
+  display: table-row;
+}
+
+.wares-info-block__elem{
+  border: solid 2px;
+  padding: 6px;
+  display: table-cell;
+  vertical-align: middle;
+  position: relative;
+
+  &.small{
+    font-size: 11px!important;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}

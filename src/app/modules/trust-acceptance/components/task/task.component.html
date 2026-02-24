@@ -1,0 +1,77 @@
+<are-you-sure (event)="handleAreYouSureComponent($event)"></are-you-sure>
+<div *ngIf="!load" class="task-component">
+  <app-header-acceptance></app-header-acceptance>
+  <div class="task-find" *ngIf="_storageService.task">
+    <find [onScan]="onScan.bind(this)" [_placeholder]="placeHolder" (changeOn)="scanBarcode($event)" [hidden]="_storageService.task.status !== 'PERFORMED'"></find>
+  </div>
+  <!--<div (click)="openTestPickDate()">-->
+    <!--TESTTESTETST-->
+  <!--</div>-->
+  <!--<form *ngIf="_storageService.product">-->
+      <!--<mat-form-field>-->
+        <!--<input matInput placeholder="smth" type="date" [(ngModel)]="_storageService.product.manufacture_date" name="day">-->
+      <!--</mat-form-field>-->
+  <!--</form>-->
+  <div class="goods-list">
+    <div class="goods-list-buttons">
+      <div class="slider">
+        <mat-slide-toggle class="" [checked]="showGoodsList" (change)="showGoods()">Расхождения</mat-slide-toggle>
+      </div>
+      <div class="actions" *ngIf="_storageService.task">
+        <!--<button *ngIf="_storageService.pickedGood" class="btn btn-default" (click)="goToPalletsList()"><i class="material-icons">reorder</i></button>-->
+        <button class="btn btn-default" (click)="goToMarksNotExepted()"><i class="material-icons">help</i></button>
+        <button class="btn btn-default" (click)="goToPalletsList()"><i class="material-icons">reorder</i></button>
+        <button *ngIf="_storageService.task.status === 'PERFORMED'" class="btn btn-warning" (click)="changeTaskStatus('SUSPENDED')"><i class="material-icons">pause</i></button>
+        <button *ngIf="_storageService.task.status === 'PERFORMED'" class="btn btn-success" (click)="tryToCloseTask('DONE')"><i class="material-icons">done</i></button>
+        <button *ngIf="_storageService.task.status === 'SUSPENDED'"
+                class="btn btn-warning" (click)="returnToSuspendedtaskPicking('PERFORMED')">
+          <i class="glyphicon glyphicon-arrow-left"></i>
+        </button>
+        <button *ngIf="_storageService.task.status === 'SUSPENDED'" class="btn btn-success" (click)="changeTaskStatus('PERFORMED')">
+          <i class="glyphicon glyphicon-play"></i>
+        </button>
+      </div>
+    </div>
+
+    <!--First check list-->
+    <div class="goods-block" *ngIf="_storageService.task">
+      <ng-container *ngFor="let item of _storageService.task.products_to_scan | filterCompletedGoods: showGoodsList, let i=index">
+        <div class="good-card">
+          <div class="bar" (click)="showInfo(i)">
+            <div class="good-name"><span>{{item['waresName']}}</span></div>
+            <div class="good-amount">
+              <span [ngClass]="{'warning': item['unitCount'] === 0, 'danger': item['unitCount'] !== 0 && item['unitCount'] !== item['expectedCount'],
+              'success': item['unitCount'] === item['expectedCount'] }">
+                {{item['unitCount']}}/{{item['expectedCount']}}
+              </span>
+            </div>
+          </div>
+          <div class="info" *ngIf="showGoodInfo === i">
+            <div class="good-fullname"><span>{{item['waresName']}}</span></div>
+            <div class="good-code"><span>Код: {{item['waresCode']}}</span></div>
+            <div (click)="showPalletsInfo(item)">Факт: {{item['unitCount']}} / План: {{item['expectedCount']}}</div>
+            <button class="btn btn-danger delete-button" (click)="areYouSureToDelete(item)"><i class="material-icons">delete</i></button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!--&lt;!&ndash;Recheck list&ndash;&gt;-->
+    <!--<div *ngIf="_storageService.rechecker">-->
+      <!--<div><span>Товары для перерассчета</span></div>-->
+      <!--<div class="goods-block" >-->
+        <!--<ng-container *ngFor="let good of _storageService.task.products_to_scan">-->
+          <!--<div class="good-card">-->
+            <!--<div class="bar">-->
+              <!--<div><span>{{good['name']}}</span></div>-->
+            <!--</div>-->
+          <!--</div>-->
+        <!--</ng-container>-->
+      <!--</div>-->
+    <!--</div>-->
+
+
+  </div>
+
+
+</div>

@@ -1,0 +1,199 @@
+<div *ngIf="_showWindow" class="modal fade show in" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+              <div class="alert alert-danger text-center"
+                   *ngIf="_errorMsg">
+                {{ _errorMsg }}
+              </div>
+              <h4> {{ _title }}</h4>
+            </div>
+
+            <div class="modal-body" style="padding: 2%">
+                <div class="container-fluid">
+                    <div class="row" style="margin-bottom: 10px">
+                        <div class="col-xs-7">
+                            <input type="text"
+                                   class="form-control"
+                                   placeholder="Ед.тары на весы"
+                                   readonly
+                                   [(ngModel)]="_calcData[0].input"/>
+                        </div>
+                        <div class="col-xs-5">
+                            <button class="btn btn-primary btn-block"
+                                    (click)="setState(0)"
+                                    [ngClass]="_calcData[0].class">
+                                    {{ _calcData[0].text }} </button>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 10px">
+                        <div class="col-xs-7">
+                            <input type="text" class="form-control"
+                                   placeholder="Кол-во ед.тары"
+                                   readonly
+                                   [(ngModel)]="_calcData[1].input"/>
+                        </div>
+                        <div class="col-xs-5">
+                            <button class="btn btn-primary btn-block"
+                                    (click)="setState(1)"
+                                    [ngClass]="_calcData[1].class">
+                                    {{ _calcData[1].text }} </button>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 10px">
+                        <div class="col-xs-7">
+                            <input type="text" class="form-control"
+                                   placeholder="Тов.в таре на весы"
+                                   readonly
+                                   [(ngModel)]="_calcData[2].input"/>
+                        </div>
+                        <div class="col-xs-5">
+                          <button class="btn btn-primary btn-block"
+                                  (click)="setState(2)"
+                                  [ngClass]="_calcData[2].class">
+                                  {{ _calcData[2].text }} </button>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 10px">
+
+                        <div class="col-xs-9 btn-group"
+                             role="group"
+                             aria-label="...">
+                            <div class="input-group">
+                                <input type="text" class="form-control"
+                                       placeholder="Итог.вес"
+                                       readonly
+                                       [(ngModel)]="_calcData[3].input">
+                                <span class="input-group-btn">
+                                    <button class="btn btn-default"
+                                            (click)="multiply10()">
+                                        <span class="glyphicon glyphicon-asterisk"
+                                              aria-hidden="true"></span>
+                                        10
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-3">
+                          <button class="btn btn-primary btn-block"
+                                  (click)="setState(3)"
+                                  [ngClass]="_calcData[3].class">
+                            <span class="glyphicon glyphicon-hand-up"></span>
+                          </button>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 10px">
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('1');">1
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('2');">2
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('3');">3
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValueSign('+');">
+                              <span class="glyphicon glyphicon-plus"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 10px">
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('4');">4
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('5');">5
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('6');">6
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValueSign('-');">
+                                <span class="glyphicon glyphicon-minus"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 10px">
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('7');">7
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('8');">8
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('9');">9
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValueSign('*');">
+                                <span class="glyphicon glyphicon-asterisk"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValue('0');">0
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValueReset();">
+                                <span class="glyphicon glyphicon-repeat"></span>
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValueSlice();">
+                                <span class="glyphicon glyphicon-arrow-left"></span>
+                            </button>
+                        </div>
+                        <div class="col-xs-3">
+                            <button class="btn btn-default form-control"
+                                    (click)="calcInputValueSign('.');">.
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer" style="padding: 2%">
+                <button class="btn btn-default pull-left"
+                        (click)="calcInputValueEval();">
+                    &#61; Итого
+                </button>
+                <button class="btn btn-primary" [ngClass]="(_calcData[0].input === '' || _calcData[0].input === '0') ? 'disabled' : ''" (click)="save()">Принять</button>
+                <button class="btn btn-default" (click)="cancel()">Отмена</button>
+            </div>
+        </div>
+    </div>
+</div>

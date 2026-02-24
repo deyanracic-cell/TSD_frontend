@@ -1,0 +1,50 @@
+<are-you-sure (event)="handleAreYouSure($event)"></are-you-sure>
+<app-gate-man-info></app-gate-man-info>
+
+<!--<div class="container max-height" (swipeleft)="swipe(idx, $event.type)">-->
+<div class="container max-height">
+  <br>
+  <div *ngIf="localService.suppliersQueue.length > 0; else elseBlock">
+      <div class="search">
+          <i class="material-icons">search</i>
+          <input [(ngModel)]= "userFilter['OBJNAME']"
+                placeholder="Начните вводить поставщика" #searchBox id="search-box" name="input" class="input-params"/>
+      </div>
+    <!--<div class="list-size" (swipeleft)="swipe(idx, $event.type)">-->
+      <div id="swp" class="list-size" (swipeleft)="swipe($event.type, $event)" >
+      <!--<ng-container *ngFor="let item of localService.suppliersQueue | filterBy: userFilter" > убрала т.к. билд не  проходил из-за filterBy-->
+      <ng-container *ngFor="let item of localService.suppliersQueue" >
+        <table class="list-group-item"
+              *ngIf="item['STATUS'] === 0"
+              (click)="handleClickOnSupplier(item)">
+        <!--<span class="list-group-item"-->
+              <!--*ngIf="item['STATUS'] === 0"-->
+              <!--(click)="handleClickOnSupplier(item)">-->
+            <tbody>
+              <tr >
+                <td>
+                   <h4 class="list-group-item-heading">{{ item['TIMEINCOME'] | cuttingTimeString }} {{item['QUEUE_NUM']}}</h4>
+                </td>
+              </tr>
+              <tr>
+                <td class="first-colomn-width">
+                  <div [innerHTML]="item['OBJNAME'] | highlight: userFilter['OBJNAME'] : lastSymb">
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+        <!--<span *ngIf="(localService.suppliersQueue | filterBy: stringFilter).length === 0">Нет таких поставщиков</span>-->
+          </table>
+        </ng-container>
+    </div>
+  </div>
+
+  <ng-template #elseBlock>
+    <div class="text-center">
+      <button class="btn btn-warning"
+              (click)="ngOnInit()">
+        Получить данные
+      </button>
+    </div>
+  </ng-template>
+</div>

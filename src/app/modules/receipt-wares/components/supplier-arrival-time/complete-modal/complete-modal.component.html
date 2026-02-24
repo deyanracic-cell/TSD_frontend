@@ -1,0 +1,15 @@
+<h4 class="text-modal">Вы действительно хотите зафиксировать дату {{data.arrivalDate.toLocaleDateString()}}, {{data.arrivalDate.toLocaleTimeString()}}
+  поставщика {{data.name}}?</h4>
+
+<div class="col mt-2 main-modal">
+  <button class="btn btn-danger"
+          (click)="cancel()"
+          style="font-size: 16px">
+    Отмена
+  </button>
+  <button class="btn btn-success fixing-button"
+          (click)="submit()"
+          style="font-size: 16px">
+    Зафиксировать
+  </button>
+</div>

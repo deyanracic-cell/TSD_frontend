@@ -1,0 +1,52 @@
+<div class="container flex flex-column" style="height: 100vh">
+
+  <div class="margin-top-10">
+    <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+  </div>
+
+  <div class="margin-top-10" id="scroll" style="height: 100%; overflow: auto">
+    <mat-card *ngIf="model.pallet">
+      <mat-card-header>
+        <mat-card-title>Паллета: {{model.pallet}}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list *ngIf="model.pallets && model.pallets.length">
+          <ng-container *ngFor="let pallet of model.pallets; let l = last">
+            <mat-list-item class="custom-mat-background-accent" style="border-bottom: 1px solid slategray">
+              {{pallet}}
+              <button type="button" mat-icon-button style="margin-left: auto" (click)="deleteShipmentPallet(pallet)">
+                <mat-icon style="color: #ffffff;">clear</mat-icon>
+              </button>
+            </mat-list-item>
+          </ng-container>
+        </mat-list>
+        <div *ngIf="!model.pallets.length" class="text-center">
+          <span>Паллеты отстутствуют</span>
+        </div>
+      </mat-card-content>
+      <!--<mat-card-actions>
+        <div class="flex justify-around">
+          <button type="button" mat-raised-button (click)="clearShipmentPallet()">Очистить</button>
+          <button type="button" mat-raised-button color="accent" (click)="clearModel()">Завершить</button>
+        </div>
+      </mat-card-actions>-->
+    </mat-card>
+  </div>
+
+  <!--<div class="margin-top-10" *ngIf="model.pallet">
+
+    <h1><small></small></h1>
+  </div>
+
+  <div *ngIf="model.pallets && model.pallets.length" class="margin-top-10" style="overflow: auto">
+
+  </div>-->
+
+  <div style="margin-top: auto; margin-bottom: 10px" *ngIf="model.pallet">
+    <div class="flex justify-around margin-top-10">
+      <button type="button" mat-raised-button (click)="clearShipmentPallet()">Очистить</button>
+      <button type="button" mat-raised-button color="accent" (click)="clearModel()">Завершить</button>
+    </div>
+  </div>
+
+</div>

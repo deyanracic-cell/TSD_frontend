@@ -1,0 +1,84 @@
+.fixed-button, .pallets-list .confirm, .pallets-list .return {
+  display: block;
+  position: fixed;
+  bottom: 5%; }
+
+.pallets-list .name {
+  text-align: center; }
+.pallets-list .task {
+  text-align: center;
+  margin-top: 15px;
+  padding: 16px;
+  font-size: 18px;
+  font-family: 'Roboto', 'Helvetica', 'Helvetica New'; }
+.pallets-list .goods-block {
+  padding: 10px 16px; }
+  .pallets-list .goods-block .good-card {
+    width: 100%; }
+  .pallets-list .goods-block .bar {
+    padding: 5px;
+    border-radius: 5px;
+    margin-top: 10px;
+    border: 1px solid #9E9E9E;
+    height: 35px; }
+  .pallets-list .goods-block .info {
+    border: 1px solid #9E9E9E;
+    border-radius: 5px;
+    padding: 5px 10px;
+    margin-top: 10px;
+    position: relative; }
+  .pallets-list .goods-block .info::before {
+    content: '';
+    border: 12px solid transparent;
+    border-bottom: 12px solid #9E9E9E;
+    position: absolute;
+    left: 10%;
+    width: 0;
+    top: -24px;
+    display: block;
+    z-index: 8; }
+  .pallets-list .goods-block .info::after {
+    content: "";
+    display: block;
+    position: absolute;
+    border: 12px solid transparent;
+    border-bottom: 13px solid #222222;
+    top: -23px;
+    left: 10%;
+    z-index: 9; }
+  .pallets-list .goods-block .good {
+    padding: 5px 0;
+    border-bottom: 1px solid #9E9E9E; }
+  .pallets-list .goods-block .good:last-child {
+    border-bottom: none; }
+  .pallets-list .goods-block .name {
+    display: inline-block;
+    text-align: left;
+    width: 85%; }
+  .pallets-list .goods-block .count {
+    display: inline-block;
+    text-align: right;
+    font-weight: 600;
+    width: 10%;
+    font-size: 16px; }
+  .pallets-list .goods-block .pallet-barcode {
+    display: flex;
+    float: left; }
+  .pallets-list .goods-block .pallet-count {
+    display: flex;
+    float: right; }
+    .pallets-list .goods-block .pallet-count div {
+      padding: 0 5px; }
+.pallets-list .confirm {
+  right: 5%; }
+.pallets-list .return {
+  left: 5%; }
+.pallets-list .material-icons {
+  color: white; }
+.pallets-list .success {
+  color: #00bc8c; }
+
+.pallet-count div {
+  padding: 0 5px; }
+
+/*# sourceMappingURL=pallets-list.component.css.map */

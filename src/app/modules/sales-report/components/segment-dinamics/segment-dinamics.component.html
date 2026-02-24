@@ -1,0 +1,35 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div *ngIf="load == false" class="max-height" (swipeleft)="swipe(idx, $event.type)" (swiperight)="swipe(idx, $event.type)">
+    <div *ngIf="_salesReportDataService._compCheck === 'Days'">
+      <div class="text-center text_main margin-main height-head">
+        {{_segmentName}}
+      </div>
+      <div *ngIf="dateFromP" class="text-center text_main height-head">
+        ({{dateFromP}} - {{dateToP}})
+      </div>
+      <div class="height-chart max-width">
+        <app-nvd3 [options]="options" [data]="data" id="segmentDynamicMonth"></app-nvd3>
+      </div>
+    </div>
+    <div *ngIf="_salesReportDataService._compCheck === 'Weeks'">
+      <div class="text-center text_main margin-main height-head">
+        {{_segmentName}}
+      </div>
+      <div *ngIf="dateFromP" class="text-center text_main height-head">
+        ({{dateFromP}} - {{dateToP}})
+      </div>
+      <div class="height-chart max-width">
+        <app-nvd3 [options]="options" [data]="data" id="segmentDynamicWeek"></app-nvd3>
+      </div>
+    </div>
+    <div id="segmentrating" *ngIf="_salesReportDataService._compCheck === 'Rating'" class="segment-rating">
+      <app-segment-rating></app-segment-rating>
+    </div>
+    <div class="max-width height-button bottom-menu">
+      <app-bottom-menu (changeOn)="handleChangeOn($event)" (showDiv)="showByDiv()"></app-bottom-menu>
+    </div>
+</div>
+
+
+

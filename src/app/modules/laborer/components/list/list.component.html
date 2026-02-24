@@ -1,0 +1,50 @@
+<are-you-sure (event)="changeOn($event)"></are-you-sure>
+
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container text-center">
+    <br>
+
+    <button class="btn btn-block btn-warning"
+            (click)="tryToCompleteTask()">
+        <span class="glyphicon glyphicon-ok"></span>
+        Завершить задание
+    </button>
+    <br/>
+
+    <button class="btn btn-block btn-primary"
+            (click)="goToScan()">
+        <span class="glyphicon glyphicon-arrow-left"></span>
+        вернуться к сканированию
+    </button>
+    <br/>
+
+    <table class="cells table-bordered">
+        <thead>
+            <tr>
+                <td>#</td>
+                <td>Код</td>
+                <td>Наименование</td>
+                <td *ngIf="laborerService.typecode !== 'localsale'">Кол-во</td>
+                <td *ngIf="laborerService.typecode !== 'localsale'">
+                    <span class="glyphicon glyphicon-scale"></span>
+                </td>
+                <td>
+                    <span class="glyphicon glyphicon-pencil"></span>
+                </td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of laborerService.waresList; let idx = index">
+                <td>{{ idx+1 }}</td>
+                <td>{{ item.wares.code }}</td>
+                <td>{{ item.wares.name }}</td>
+                <td *ngIf="laborerService.typecode !== 'localsale'">{{ item.quantity }}</td>
+                <td *ngIf="laborerService.typecode !== 'localsale'">{{ item.unit.name }}</td>
+                <button class="btn btn-default" (click)="tryToRemoveWaresFromDocument(item)">
+                    <span class="glyphicon glyphicon-remove"></span>
+                </button>
+            </tr>
+        </tbody>
+    </table>
+</div>

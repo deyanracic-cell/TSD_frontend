@@ -1,0 +1,17 @@
+.color-green {
+  color: #00bc8c;
+}
+
+table td, table th {
+  padding: 5px;
+}
+
+.flex-space {
+  display: flex;
+  justify-content: space-between;
+}
+
+.number {
+  min-width: 50px;
+  text-align: right;
+}

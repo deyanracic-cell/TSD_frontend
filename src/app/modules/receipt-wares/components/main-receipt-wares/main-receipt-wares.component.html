@@ -1,0 +1,353 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container main-block">
+  <div class="button-block">
+    <button class="btn btn-block btn-success" (click)="startToForm()">
+      Сформировать
+    </button>
+  </div>
+  <div class="button-block">
+    <button
+      class="btn btn-block btn-danger button-list-confirmation"
+      (click)="cancelTask()"
+    >
+      Отменить
+    </button>
+    <button
+      class="btn btn-block btn-warning button-list-confirmation"
+      (click)="startDialogForRedirectToConfirmationsOrders('./')"
+    >
+      Список ПЗ
+    </button>
+  </div>
+  <p class="main-text">
+    Отсканируйте ШК товара, который забираете с паллета(места)
+  </p>
+  <!-- {{this.store.orderСonfirmation.name}} -->
+  <div>
+    <find type="text" [(ngModel)]="inputValue" ngDefaultControl (input)="checkInput($event)" [onScan]="onScan.bind(this)" (changeOn)="scan($event)"></find>
+  </div>
+  <div *ngIf="isInvalidValue" style="color: red">
+    Некорректное значение или товар по введенному наименованию поиску не подлежит
+  </div>
+  <div class="button-block">
+    <button class="btn btn-block btn-primary button-list-confirmation">
+      {{ store.viewBarcode() }}
+    </button>
+    <button class="btn btn-block btn-primary" (click)="createPallet()">
+      Добавить пакинг
+    </button>
+  </div>
+
+  <table
+    class="cells table-dark table-bordered table-condensed text-center table-warehouse-demand ware-table"
+    *ngFor="let orderConfirmation of this.store.waresOfConfirmationOrder"
+  >
+    <tbody>
+
+    <ng-container *ngIf="hasInvalidChars && !isBarcode && !isInvalidValue">
+
+      <tr class="row-background">
+        <td colspan="2">Товары в ПЗ: {{ orderConfirmation.number }}</td>
+        <td>
+          <div *ngIf="viewDate(orderConfirmation); else manyPallets">
+            {{ getPalletsByOrderConfirmation(orderConfirmation.number)[0] }}
+          </div>
+          <ng-template #manyPallets>
+            <div
+              class="text-center p-2"
+              *ngIf="!palletCollapse"
+              (click)="palletCollapse = !palletCollapse"
+            >
+              +
+            </div>
+            <div
+              class="text-center p-2"
+              *ngIf="palletCollapse"
+              (click)="palletCollapse = !palletCollapse"
+            >
+              -
+            </div>
+            <ng-container *ngIf="palletCollapse">
+              <div
+                *ngFor="
+                    let pallet of getPalletsByOrderConfirmation(
+                      orderConfirmation.number
+                    )
+                  "
+              >
+                {{ pallet }}
+              </div>
+            </ng-container>
+          </ng-template>
+        </td>
+      </tr>
+
+      <ng-container *ngFor="let wareItem of orderConfirmation.wares">
+
+        <ng-container *ngIf="wareItem.name.toLowerCase().includes(inputValue.toLowerCase())">
+
+          <tr
+            class="text-left row-background"
+            [class.color]="'black'"
+            [ngClass]="
+              this.commonServices.isWareSelected(
+                wareItem.receipt,
+                wareItem.quantity
+              )
+            "
+          >
+            <td
+              colspan="2"
+              (click)="selectWare(wareItem.ware, orderConfirmation.guid)"
+            >
+              {{ wareItem.ware }} - {{ wareItem.name }}
+            </td>
+            <td colspan="1" class="remove-button-block">
+              <button
+                [class.disabled]="!wareItem.receipt"
+                type="button"
+                (click)="removeWareHandle(wareItem)"
+                class="glyphicon glyphicon-remove delete-button"
+              ></button>
+            </td>
+          </tr>
+          <tr
+            class="row-background bg-success"
+            *ngIf="!wareItem.pallets[0]"
+            [ngClass]="
+              this.commonServices.isWareSelected(
+                wareItem.receipt,
+                wareItem.quantity
+              )
+            "
+          >
+            <td>
+              {{ wareItem.quantity }}<i class="fas fa-arrow-right arrow"></i
+            >{{ wareItem.receipt }}
+            </td>
+          </tr>
+          <ng-container *ngFor="let palletInfo of wareItem.pallets">
+            <tr
+              class="row-background bg-success"
+              *ngIf="checkOneDate(palletInfo); else manyDates"
+              [ngClass]="
+                this.commonServices.isWareSelected(
+                  wareItem.receipt,
+                  wareItem.quantity
+                )
+              "
+            >
+              <ng-container *ngFor="let rawsInfo of palletInfo.raws">
+                <td *ngIf="!wareItem.pallets[0]" class="text-center p-2"></td>
+                <td *ngIf="wareItem.pallets[0]">
+                  {{ (rawsInfo.dateOfProduction | date : "dd-MM-yy") || "-" }}
+                </td>
+                <td>
+                  {{ wareItem.quantity }}<i class="fas fa-arrow-right arrow"></i
+                >{{ palletInfo.receipt }}
+              </ng-container>
+            </tr>
+
+            <ng-template #manyDates>
+              <tr
+                (click)="
+                  wareItem.collapse = !wareItem.collapse;
+                  this.saveSelectPalletCode(palletInfo.pallet)
+                "
+                [ngClass]="
+                  this.commonServices.isWareSelected(
+                    wareItem.receipt,
+                    wareItem.quantity
+                  )
+                "
+              >
+                <td class="text-center p-2" *ngIf="!wareItem.collapse">+</td>
+                <td class="text-center p-2" *ngIf="wareItem.collapse">-</td>
+                <td>
+                  {{ wareItem.quantity }}<i class="fas fa-arrow-right arrow"></i
+                >{{ palletInfo.receipt }}
+              </tr>
+
+              <ng-container *ngIf="wareItem.collapse">
+                <ng-container *ngFor="let raws of wareItem.pallets[0].raws">
+                  <tr
+                    *ngIf="this.selectPallet === palletInfo.pallet"
+                    [ngClass]="
+                      this.commonServices.isWareSelected(
+                        wareItem.receipt,
+                        wareItem.quantity
+                      )
+                    "
+                  >
+                    <td class="text-center p-2">
+                      {{ (raws.dateOfProduction | date : "dd-MM-yy") || "-" }}
+                    </td>
+                    <td>{{ raws.receipt }}</td>
+                  </tr>
+                </ng-container>
+              </ng-container>
+            </ng-template>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+
+    <ng-container *ngIf="isBarcode">
+      <ng-container>
+        <tr class="row-background">
+          <td colspan="2">
+            <div class="remove-button-block-order-confirm">
+              <div> Товары в ПЗ: {{ orderConfirmation.number }} </div>
+              <button
+                type="button"
+                (click)="handelRemoveOrderConformation(orderConfirmation)"
+                class="glyphicon glyphicon-remove delete-button"
+              ></button>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="viewDate(orderConfirmation); else manyPallets">
+              {{ getPalletsByOrderConfirmation(orderConfirmation.number)[0] }}
+            </div>
+            <ng-template #manyPallets>
+              <div
+                class="text-center p-2"
+                *ngIf="!palletCollapse"
+                (click)="palletCollapse = !palletCollapse"
+              >
+                +
+              </div>
+              <div
+                class="text-center p-2"
+                *ngIf="palletCollapse"
+                (click)="palletCollapse = !palletCollapse"
+              >
+                -
+              </div>
+              <ng-container *ngIf="palletCollapse">
+                <div
+                  *ngFor="
+                    let pallet of getPalletsByOrderConfirmation(
+                      orderConfirmation.number
+                    )
+                  "
+                >
+                  {{ pallet }}
+                </div>
+              </ng-container>
+            </ng-template>
+          </td>
+        </tr>
+        <ng-container *ngFor="let wareItem of orderConfirmation.wares">
+          <tr
+            class="text-left row-background"
+            [class.color]="'black'"
+            [ngClass]="
+              this.commonServices.isWareSelected(
+                wareItem.receipt,
+                wareItem.quantity
+              )
+            "
+          >
+            <td
+              colspan="2"
+              (click)="selectWare(wareItem.ware, orderConfirmation.guid)"
+            >
+              {{ wareItem.ware }} - {{ wareItem.name }}
+            </td>
+            <td colspan="1" class="remove-button-block">
+              <button
+                [class.disabled]="!wareItem.receipt"
+                type="button"
+                (click)="removeWareHandle(wareItem)"
+                class="glyphicon glyphicon-remove delete-button"
+              ></button>
+            </td>
+          </tr>
+          <tr
+            class="row-background bg-success"
+            *ngIf="!wareItem.pallets[0]"
+            [ngClass]="
+              this.commonServices.isWareSelected(
+                wareItem.receipt,
+                wareItem.quantity
+              )
+            "
+          >
+            <td>
+              {{ wareItem.quantity }}<i class="fas fa-arrow-right arrow"></i
+            >{{ wareItem.receipt }}
+            </td>
+          </tr>
+          <ng-container *ngFor="let palletInfo of wareItem.pallets">
+            <tr
+              class="row-background bg-success"
+              *ngIf="checkOneDate(palletInfo); else manyDates"
+              [ngClass]="
+                this.commonServices.isWareSelected(
+                  wareItem.receipt,
+                  wareItem.quantity
+                )
+              "
+            >
+              <ng-container *ngFor="let rawsInfo of palletInfo.raws">
+                <td *ngIf="!wareItem.pallets[0]" class="text-center p-2"></td>
+                <td *ngIf="wareItem.pallets[0]">
+                  {{ (rawsInfo.dateOfProduction | date : "dd-MM-yy") || "-" }}
+                </td>
+                <td>
+                  {{ wareItem.quantity }}<i class="fas fa-arrow-right arrow"></i
+                >{{ palletInfo.receipt }}
+                </td>
+              </ng-container>
+            </tr>
+
+            <ng-template #manyDates>
+              <tr
+                (click)="
+                  wareItem.collapse = !wareItem.collapse;
+                  this.saveSelectPalletCode(palletInfo.pallet)
+                "
+                [ngClass]="
+                  this.commonServices.isWareSelected(
+                    wareItem.receipt,
+                    wareItem.quantity
+                  )
+                "
+              >
+                <td class="text-center p-2" *ngIf="!wareItem.collapse">+</td>
+                <td class="text-center p-2" *ngIf="wareItem.collapse">-</td>
+                <td>
+                  {{ wareItem.quantity }}<i class="fas fa-arrow-right arrow"></i
+                >{{ palletInfo.receipt }}
+                </td>
+              </tr>
+
+              <ng-container *ngIf="wareItem.collapse">
+                <ng-container *ngFor="let raws of wareItem.pallets[0].raws">
+                  <tr
+                    *ngIf="this.selectPallet === palletInfo.pallet"
+                    [ngClass]="
+                      this.commonServices.isWareSelected(
+                        wareItem.receipt,
+                        wareItem.quantity
+                      )
+                    "
+                  >
+                    <td class="text-center p-2">
+                      {{ (raws.dateOfProduction | date : "dd-MM-yy") || "-" }}
+                    </td>
+                    <td>{{ raws.receipt }}</td>
+                  </tr>
+                </ng-container>
+              </ng-container>
+            </ng-template>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+
+    </ng-container>
+    </tbody>
+  </table>
+</div>
+

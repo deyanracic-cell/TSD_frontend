@@ -1,0 +1,14 @@
+<div class="container text-center">
+    <button type="button" class="btn btn-primary btn-block"
+            (click)="goToTableStateComponent()">
+         заполнить табель   {{ _yesterday }}
+    </button>
+    <button type="button" class="btn btn-primary btn-block"
+         (click)="goToPlanStateComponent()">
+         план дня {{ _today }}
+    </button>
+    <button type="button" class="btn btn-primary btn-block"
+        (click)="goToCurrentStateComponent()">
+        текущее состояние
+    </button>
+</div>

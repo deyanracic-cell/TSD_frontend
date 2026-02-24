@@ -1,0 +1,27 @@
+<app-request-block-screen></app-request-block-screen>
+<div *ngIf="!load" class="contractors">
+  <div class="header">Выберите контрагента</div>
+  <div class="search">
+      <i class="search-icon material-icons">search</i>
+      <input [(ngModel)]= "filterVal['name']"
+                placeholder="Название агента" #searchBox id="search-box" name="input" class="input-params"/>
+  </div>
+  <div class="buttons">
+    <div class="btn-group-vertical">
+      <ng-container *ngFor="let partner of partners | filterBy: filterVal">
+        <button type="button" class="btn" (click)="pickPartner(partner)">
+        <!--<button type="button" class="btn" (click)="pickPartner(partner)"-->
+                <!--[ngClass]="{'btn-success': _storageService.pickedPartner === partner, 'btn-default': _storageService.pickedPartner !== partner}">-->
+          <span class="name" [innerHTML]="partner.name | highlight: filterVal['name']"></span>
+          <span class="float-right">
+            <!--<span class="code">{{partner.code}}</span>-->
+            <span class="index">{{partner.docsCount}}</span>
+          </span>
+        </button>
+      </ng-container>
+    </div>
+    <!--<button class="btn btn-success confirm-button" (click)="confirmPartners()">-->
+      <!--<i class="material-icons">done</i>-->
+    <!--</button>-->
+  </div>
+</div>

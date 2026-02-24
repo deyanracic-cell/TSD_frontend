@@ -1,0 +1,14 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container">
+  <div class="button-block">
+    <button class="btn btn-block btn-primary" (click)="this.startTask()">
+      Начать выполнение задания
+    </button>
+    <button *ngIf="this.taskService.getInfTask" class="btn btn-block btn-primary" (click)="this.continueTask()">
+      Продолжить выполнение
+    </button>
+    <button class="btn btn-block btn-primary" (click)="this.leave()">
+      Вернуться в меню
+    </button>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="back()" *ngIf="backButton">
+    <mat-icon>keyboard_backspace</mat-icon>
+  </button>
+  <span [innerHTML]="header || 'Пополнение'"></span>
+</mat-toolbar>
+
+<router-outlet></router-outlet>

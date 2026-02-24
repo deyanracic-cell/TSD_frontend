@@ -1,0 +1,52 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container"
+     *ngIf="store.internalMoveProduction && store.internalMoveProduction.guid">
+  <div class="col mt-2">
+    <button class="btn btn-primary w-100 text-uppercase"
+            style="font-size: 20px"
+            (click)="backToScan()">
+      Назад к сканированию
+    </button>
+  </div>
+  <div class="col text-center mt-2">
+    Если у вас закончилось место на паллете нажмите -
+  </div>
+  <div class="col">
+    <button class="btn btn-warning w-100 mt-2 text-uppercase"
+            style="font-size: 20px"
+            (click)="complete('packingList')">
+      Напечатать пакинг-лист
+    </button>
+  </div>
+  <div class="col text-center mt-2">
+    <i class="fas fa-circle"
+       style="font-size: 20px">
+    </i>
+  </div>
+  <div class="col text-center">
+    После того, как вы завершили сканирование товара по выбранному ВЗ нажмите -
+  </div>
+  <div class="col">
+    <button class="btn btn-success w-100 mt-2 text-uppercase"
+            style="font-size: 20px"
+            (click)="complete('complete')">
+      Завершить
+    </button>
+  </div>
+  <div class="col text-center mt-2">
+    <i class="fas fa-circle"
+       style="font-size: 20px">
+    </i>
+  </div>
+  <div class="col text-center">
+    Чтобы удалить документ перемещения со всеми данными нажмите -
+  </div>
+  <div class="col">
+    <button class="btn btn-danger w-100 mt-2 text-uppercase"
+            (click)="complete('cancel')"
+            style="font-size: 20px">
+      Отмена
+    </button>
+  </div>
+</div>

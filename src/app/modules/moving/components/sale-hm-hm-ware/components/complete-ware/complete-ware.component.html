@@ -1,0 +1,50 @@
+<app-request-block-screen></app-request-block-screen>
+<app-calc-common (changeOn)="changeOnCalc($event)"></app-calc-common>
+
+<div class="container">
+  <button class="btn btn-primary text-uppercase w-100 mt-2 mb-3" (click)="back()" style="font-size: 20px">
+    Назад к сканированию
+  </button>
+  <div class="row mb-3">
+    <div class="col-6">
+      <button class="btn btn-success text-uppercase w-100" (click)="complete()" style="font-size: 20px">
+        Завершить
+      </button>
+    </div>
+
+    <div class="col-6">
+      <button class="btn btn-danger text-uppercase w-100" (click)="cancel()" style="font-size: 20px">
+        Отменить
+      </button>
+    </div>
+  </div>
+  <div class="col mb-2">
+    <h4 class="text-info">Паллет перемещения {{store.internalMoveWares.palletBarCode}}</h4>
+  </div>
+  <table class="table table-dark w-100 mb-2 col" *ngIf="waresBySites.length">
+    <ng-container *ngFor="let site of waresBySites">
+      <tbody>
+        <tr class="text-center bg-info">
+          <td colspan="3">{{site.site}}</td>
+        </tr>
+        <ng-container *ngFor="let ware of site.wares">
+          <tr>
+            <td colspan="3">
+              <span class="text-warning">{{ware.waresCode}}</span> - {{ware.waresName}}
+            </td>
+            <td class="text-center p-2" colspan="3">
+              <svg-icon src="trash-icon" [svgStyle]="{ 'width.px':32}" (click)="deleteWare(ware.waresCode, ware.palletbarcode)"></svg-icon>
+            </td>
+          </tr>
+          <ng-container *ngFor="let quantityData of ware.quantityData">
+            <tr *ngIf="quantityData.quantity > 0" (click)="updateQuantity(ware, quantityData.quantity)">
+              <td class="text-center">{{quantityData.bestbeforedate | date:'dd-MM-yy'}}</td>
+              <td class="text-center"><b class="text-info">{{quantityData.quantity}}</b></td>
+              <td class="text-center">{{ware.unitName}}</td>
+            </tr>
+          </ng-container>
+        </ng-container>
+      </tbody>
+    </ng-container>
+  </table>
+</div>

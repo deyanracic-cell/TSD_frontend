@@ -1,0 +1,8 @@
+<are-you-sure (event)="handleAreYouSureComponent($event)"></are-you-sure>
+<div *ngIf="!load" class="container popolnenie_header">
+  <div class="direction flex justify-start"><div class="margin-auto-0">Направление: {{_data_storage.user.mainstream['streamName']}}</div></div>
+  <div class="flex justify-between max-width">
+    <button mat-raised-button class="green-button" [disabled]="firstBtnDisabledCondition()" (click)="firstBtnCallback()">{{firstBtnText}}</button>
+    <button mat-raised-button class="green-button" [disabled]="secondBtnDisabledCondition()" (click)="secondBtnCallback()">{{secondBtnText}}</button>
+  </div>
+</div>

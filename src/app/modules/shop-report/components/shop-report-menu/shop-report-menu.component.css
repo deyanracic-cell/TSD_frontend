@@ -1,0 +1,66 @@
+.left-floating{
+  float: left;
+}
+.material-but {
+  padding: 7px 10px 4px 10px;
+}
+.text_main {
+  font-size: calc( (20vw - 10vw)/(1280 - 480) * (24 - 16) + 16px);
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.shadow-icon {
+  text-shadow: 1px 1px 1px #424242;
+}
+.png-shadow {
+    -webkit-filter: drop-shadow(1px 1px 1px #424242);
+    -ms-filter: "progid:DXImageTransform.Microsoft.Dropshadow(OffX=12, OffY=12, Color='#red')";
+    filter: "progid:DXImageTransform.Microsoft.Dropshadow(OffX=12, OffY=12, Color='#red')";
+}
+.prcnt-img{
+    content: '';
+    background-size:cover;
+    display: inline-block;
+    color: white;
+    text-decoration:none;
+    width:18px;
+    height:18px;
+    background-image:url('../../../../images/percentage-discount.svg');
+}
+
+.ruble-img{
+    content: '';
+    background-size:cover;
+    display: inline-block;
+    color: white;
+    text-decoration:none;
+    width:18px;
+    height:18px;
+    background-image:url('../../../../images/ruble-currency-sign.svg');
+}
+.img-padding{
+  padding: 10px 13px 7px 13px;;
+}
+.container {
+  width: 100%;
+}
+ul {
+  width: 100%;
+  list-style: none;
+  text-align: justify;
+  text-justify: newspaper;
+  line-height: 0;
+}
+
+li {
+  display: -moz-inline-box;
+  display: inline-block;
+  vertical-align:top;
+  text-align: center;
+}
+.today-menu {
+  padding-left: 0;
+}
+.material-icons {
+  color: white;
+}

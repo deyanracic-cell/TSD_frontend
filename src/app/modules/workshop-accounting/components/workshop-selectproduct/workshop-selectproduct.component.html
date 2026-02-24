@@ -1,0 +1,39 @@
+<div class="container text-center">
+  <div class="page-header text-center">
+    <h1>Выберите продукт<br /></h1>
+  </div>
+
+  <table *ngIf="_productList.length != 0; else mes" class="table table-bordered table-condensed table-dark style-table">
+    <thead>
+    <tr>
+      <th class="text-center w-60">Наименование</th>
+      <th class="text-center w-10">План</th>
+      <th class="text-center w-10">Выпушено ранее</th>
+      <th class="text-center w-10">Остаток в цехе</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let item of _productList; let idx = index" (click)="onSelectProduct(item.code)">
+      <th>{{ item.name }}</th>
+      <th class="text-center">{{ item.plan }}</th>
+      <th class="text-center">{{ item.amount }}</th>
+      <th class="text-center">{{ item.remaining }}</th>
+    </tr>
+    </tbody>
+  </table>
+
+  <div class="button-control">
+    <button class="btn btn-block btn-success" (click)="navigateService.goBack()">Назад</button>
+  </div>
+  <br />
+  <div class="button-control">
+    <!--<app-back class="btn btn-block btn-success" route="/productionrelease" icon="Вернуться в меню выбора документа" color="" [size]="20"></app-back>-->
+    <button class="btn btn-block btn-success" (click)="navigateService.goBackToSelectDoc()">Вернуться в меню выбора документа</button>
+  </div>
+
+  <ng-template #mes>
+    <div class="page-header text-center" style="color: red">
+      <h3>Нет актуальных данных по товарам из данного цеха</h3>
+    </div>
+  </ng-template>
+</div>

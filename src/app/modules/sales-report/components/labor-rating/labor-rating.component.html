@@ -1,0 +1,87 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div *ngIf="load == false ">
+  <div *ngIf="_saleReportDataService.mod === 'Трудозатраты'">
+        <div class="labordata text-center" *ngIf="dateSelector === 'yesterday'">
+          <div>
+            <span class="corner1">
+              Направление
+            </span>
+            <span class="value firstVal">
+              {{mainstream}}
+            </span>
+          </div>
+          <div>
+            <span class="corner">
+              Артикулы
+            </span>
+            <span class="value secVal">
+              {{_summaArtic}}
+            </span>
+          </div>
+          <div>
+            <span class="corner">
+              Часы
+            </span>
+            <span class="value secVal">
+              {{laborHrs}}
+            </span>
+          </div>
+          <div>
+            <span class="corner">
+              Продуктивность
+            </span>
+            <span class="value mainVal thirdVal">
+              {{laborAmount}}
+            </span>
+          </div>
+        </div>
+
+        <div *ngIf="dateSelector ==='month' && laborChart == true">
+          <app-nvd3 [options]="options" [data]="data" id="segmentLabor"></app-nvd3>
+        </div>
+
+    <div class="labordata text-center" *ngIf="dateSelector === 'month' && laborChart == false">
+          <div>
+            <span class="corner1">
+              Направление
+            </span>
+            <span class="value firstVal">
+              {{mainstream}}
+            </span>
+          </div>
+          <div>
+            <span class="corner">
+              Артикулы
+            </span>
+            <span class="value secVal">
+              {{collectedArt | numFormat: 'numSpace'}}
+            </span>
+          </div>
+          <div>
+            <span class="corner">
+              Часы
+            </span>
+            <span class="value secVal">
+              {{collectedHrs}}
+            </span>
+          </div>
+          <div>
+            <span class="corner">
+              Продуктивность
+            </span>
+            <span class="value mainVal thirdVal">
+              {{collectedArt / collectedHrs | numFormat: 'toFixed2'}}
+            </span>
+          </div>
+        </div>
+    <div class="chart-button">
+      <button class="btn btn-block btn-success" (click)="changeLaborView('chart')" *ngIf="dateSelector === 'month' && laborChart == false">
+        <span class="material-icons">timeline</span>
+      </button>
+      <button class="btn-success btn btn-block" (click)="changeLaborView('list')" *ngIf="dateSelector === 'month' && laborChart == true">
+         <span class="material-icons">subject</span>
+      </button>
+    </div>
+  </div>
+</div>

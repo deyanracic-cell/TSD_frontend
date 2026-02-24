@@ -1,0 +1,72 @@
+<are-you-sure (event)="handleAreYouSureComponent($event)"></are-you-sure>
+
+<div class="container">
+  <app-back route="/menu"></app-back>
+
+  <div class="table-responsive">
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+    <table class="table table-bordered table-condensed table-dark">
+      <tr>
+        <th class="text-center">Заказ</th>
+        <th class="text-center">Дата</th>
+        <!--        <th class="text-center">Товары</th>-->
+        <!--        <th class="text-center">Сумма</th>-->
+      </tr>
+      <tr>
+        <td class="text-center">{{ this.order.number }}</td>
+        <td class="text-center">{{ this.order.timeSlot.start }}</td>
+        <!--        <td class="text-center"></td>-->
+        <!--        <td class="text-center">{{ this.order.waresCount }}</td>-->
+        <!--        <td class="text-center">{{ this.order.total }}</td>-->
+      </tr>
+    </table>
+  </div>
+
+  <table class="table-bordered table-condensed table-dark w-100">
+    <thead>
+    <tr class="text-center">
+      <th rowspan="2" class="text-center">Номенклатура</th>
+      <th class="text-center">Количество</th>
+      <th rowspan="2" class="text-center"></th>
+    </tr>
+    <tr>
+      <th class="text-center">Цена</th>
+    </tr>
+
+    </thead>
+
+    <tbody>
+    <ng-container *ngFor="let item of this.order.wares">
+      <tr>
+        <td rowspan="2">
+          <div style="display: flex; flex-direction: row; justify-content: space-between">
+            <small>{{ item.code }} - {{ item.name }}</small>
+          </div>
+        </td>
+        <td class="align-middle text-center">{{ item.quantity }}</td>
+        <td>
+          <button mat-button [disabled]="!canChangeItemCount(item)" (click)="plusItem(item)"
+                  [ngStyle]="{'background-color':'#00bc8c'}">+
+          </button>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="align-middle text-center">{{ item.price }}</td>
+        <td>
+          <button mat-button [disabled]="!canChangeItemCount(item)" (click)="minusItem(item)"
+                  [ngStyle]="{'background-color':'#e74c3c'}">-
+          </button>
+        </td>
+      </tr>
+    </ng-container>
+    </tbody>
+
+  </table>
+
+  <div class="d-flex justify-content-around mt-3">
+    <button class="btn btn-success" (click)="confirmOrderEditing()">Завершить редактирование</button>
+    <button class="btn btn-danger" (click)="cancelOrderEditing()">Отменить</button>
+  </div>
+
+</div>

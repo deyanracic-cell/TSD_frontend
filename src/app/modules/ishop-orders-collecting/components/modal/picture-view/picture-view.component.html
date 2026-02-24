@@ -1,0 +1,28 @@
+<div class="picture-view" *ngIf="data && data.ware">
+  <div class="picture-view__header">
+    <div class="picture-view__header-text">
+      <div class="picture-view__title">{{data.ware.code}} - {{data.ware.name}}</div>
+      <div class="picture-view__subtitle">
+        Заказ: {{data.number}} ({{data.ware.order}} / {{data.ware.quantity}} / {{data.ware.balance}} {{data.ware.measure}}),
+        место: {{data.side}}, цена: {{data.ware.price}} руб.
+      </div>
+    </div>
+
+    <div class="picture-view__header-actions">
+      <button mat-icon-button [mat-dialog-close]="true" *ngIf="data.ware.order">
+        <mat-icon>refresh</mat-icon>
+      </button>
+      <button mat-icon-button mat-dialog-close>
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="picture-view__body">
+    <img
+      class="picture-view__img"
+      [src]="store.getImageUrl(data)"
+      alt=""
+    >
+  </div>
+</div>

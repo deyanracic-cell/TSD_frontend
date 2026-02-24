@@ -1,0 +1,39 @@
+<div>
+  <div class="align-center">
+    <app-article-menu></app-article-menu>
+  </div>
+  <div class="input-field">
+    <app-article-input (insertedData)="barcodeIsEntered($event)"></app-article-input>
+  </div>
+  <ng-container class="tasks-list" *ngFor="let shelf of article_data, let i = index">
+    <div class="list-group">
+      <!--<ul class="list-group">-->
+        <div class="shelf-name" (click)="shelfClicked(i)" [ngClass]="{'green-color': i === shelfToDo}">
+          <span>{{shelf['shelf']}}</span>
+          <span [ngClass]="{'display-none': i === shelfNumb}" class="glyphicon glyphicon-chevron-down icons-view"></span>
+          <span class="glyphicon glyphicon-chevron-up icons-view" [ngClass]="{'display-none': i !== shelfNumb}"></span>
+        </div>
+          <!--<ul [ngClass]="{'slideInDown animated': shelfNumb === i}">-->
+          <table>
+            <tbody>
+              <ng-container *ngFor="let art of shelf['data'] let ind = index">
+                <tr (click)="clickOnArt(art)" class="art-name" [ngClass]="{'green-col': articleToDo === ind && i === shelfToDo,
+                'border-bottom-none': ind === shelf['data'].length - 1, 'border-shelf': ind !== shelf['data'].length - 1}" *ngIf="shelfNumb === i">
+                  <td class="name">
+                    <span>{{art['waresname']}}</span>
+                  </td>
+                  <td class="place">
+                     <span>{{art['place']}}</span>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+
+      <!--</ul>-->
+    </div>
+  </ng-container>
+<!--<div>-->
+  <!--<input type="file" accept="image/*" capture="camera">-->
+<!--</div>-->
+</div>

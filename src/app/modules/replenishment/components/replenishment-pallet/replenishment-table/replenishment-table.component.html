@@ -1,0 +1,90 @@
+<div *ngIf="arrWares">
+  <table class="cells table table-bordered">
+    <thead>
+    <tr>
+      <!--<th rowspan="2"></th>-->
+      <th rowspan="2"><mat-icon color="primary">shopping_cart</mat-icon></th>
+      <th colspan="5"><span style="color: yellow">Код товара</span> - Наименование</th>
+    </tr>
+    <tr>
+      <th>На пал</th>
+      <th class="custom-mat-background-orange">Взять</th>
+      <th>Поп-нил</th>
+      <th>Ед</th>
+      <th>Дата</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="custom-mat-background-primary"><td colspan="6" class="text-center" >Задания</td></tr>
+    <ng-container *ngFor="let ware of taskWares; let index = index;">
+      <ng-container>
+        <tr *ngIf="index === 0 || taskWares[index - 1].sale.positionBarcode !== taskWares[index].sale.positionBarcode" class="custom-mat-background-grey">
+          <td colspan="6" class="text-center">{{ware.sale.position || 'Не определено'}}</td>
+        </tr>
+        <tr [ngClass]="trClasses(ware)">
+          <td class="text-center" rowspan="2" (click)="openWareActions(ware)">{{ware.restCart|number:'1.0-3'}}</td>
+          <td colspan="5" (click)="openWareActions(ware)"><span style="color: yellow">{{ware.code}}</span> {{ware.name}}</td>
+        </tr>
+        <tr [ngClass]="trClasses(ware)">
+          <td (click)="openWareActions(ware)" class="text-center">{{(ware.restPallet - ware.restCart)|number:'1.0-0'}}</td>
+          <td (click)="openWareActions(ware)" class="text-center" [ngClass]="{'custom-mat-background-orange': ware.rest > 0}">{{ware.rest|number:'1.0-3'}}</td>
+          <td (click)="openWareActions(ware)" class="text-center">{{ware.replenish|number:'1.0-3'}}</td>
+          <td (click)="openWareActions(ware)" class="text-center">{{ware.unit.name}}</td>
+          <td class="text-center">
+            <span *ngIf="ware.dates.length === 1">{{ware.dates[0]['data'] | date:'dd.MM.yyyy'}}</span>
+            <span [matMenuTriggerFor]="menu" *ngIf="ware.dates.length > 1">
+              <mat-icon>add</mat-icon>
+            </span>
+          </td>
+        </tr>
+        <mat-menu #menu>
+          <mat-list *ngIf="ware.dates.length > 1">
+            <mat-list-item *ngFor="let date of ware.dates">{{date['data'] | date:'dd.MM.yyyy'}} - {{date['restPallet']}}</mat-list-item>
+          </mat-list>
+        </mat-menu>
+      </ng-container>
+    </ng-container>
+    <tr><td colspan="6"></td></tr>
+    <tr class="custom-mat-background-primary"><td colspan="6" class="text-center">Остальные</td></tr>
+    <ng-container *ngFor="let ware of otherWares; let index = index;">
+      <ng-container>
+        <tr *ngIf="index === 0 || otherWares[index - 1].sale.positionBarcode !== otherWares[index].sale.positionBarcode" class="custom-mat-background-grey">
+          <td colspan="6" class="text-center">{{ware.sale.position || 'Не определено'}}</td>
+        </tr>
+        <tr [ngClass]="trClasses(ware, 'other')">
+          <td rowspan="2" class="text-center">{{ware.restCart|number:'1.0-3'}}</td>
+          <td colspan="5">
+            <div class="flex">
+              <span><span style="color: yellow">{{ware.code}}</span> {{ware.name}}</span>
+              <span style="flex: 1 1 auto"></span>
+              <span>
+              <button mat-icon-button *ngIf="ware['action'] === 'FULLSHELF'" (click)="handleMessage('Полка полная', 'info')"><mat-icon color="warn">grid_off</mat-icon></button>
+              <button mat-icon-button  *ngIf="ware['action'] === 'EMPTYPALLET'" (click)="handleMessage('Нет товара', 'info')"><mat-icon color="warn">sentiment_very_dissatisfied</mat-icon></button>
+            </span>
+            </div>
+          </td>
+        </tr>
+        <tr [ngClass]="trClasses(ware, 'other')">
+          <td class="text-center">{{(ware.restPallet - ware.restCart)|number:'1.0-3'}}</td>
+          <td [ngClass]="{'custom-mat-background-orange': ware.rest > 0}" class="text-center">{{ware.rest|number:'1.0-3'}}</td>
+          <td class="text-center">{{ware.replenish|number:'1.0-3'}}</td>
+          <td class="text-center">{{ware.unit.name}}</td>
+          <td class="text-center">
+            <span *ngIf="ware.dates.length === 1">{{ware.dates[0]['data'] | date:'dd.MM.yyyy'}}</span>
+            <span [matMenuTriggerFor]="menu" *ngIf="ware.dates.length > 1">
+              <mat-icon>add</mat-icon>
+            </span>
+          </td>
+        </tr>
+        <mat-menu #menu>
+          <mat-list *ngIf="ware.dates.length > 1">
+            <mat-list-item *ngFor="let date of ware.dates">
+              {{date['data'] | date:'dd.MM.yyyy'}} {{date['rest'] || 0}} / {{date['restPallet']}}
+            </mat-list-item>
+          </mat-list>
+        </mat-menu>
+      </ng-container>
+    </ng-container>
+    </tbody>
+  </table>
+</div>

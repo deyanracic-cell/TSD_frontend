@@ -1,0 +1,9 @@
+<div class="modal-wrapper" style="position: relative;height: 100%;">
+  <button *ngIf="data.buttonClose" style="position: absolute; top: -10px; right: -10px;" mat-icon-button [mat-dialog-close]="false">
+    <mat-icon color="warn">close</mat-icon>
+  </button>
+  <div class="modal-inner" style="height: 100%;" [ngStyle]="{'padding-top': data.buttonClose ? '35px' : 0}">
+    <h3 *ngIf="data.title" mat-dialog-title>{{ data.title }}</h3>
+    <div #componentContainer></div>
+  </div>
+</div>

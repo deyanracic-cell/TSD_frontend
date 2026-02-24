@@ -1,0 +1,63 @@
+<app-request-block-screen></app-request-block-screen>
+<are-you-sure (event)="handleAreYouSureComponent($event)"></are-you-sure>
+<div *ngIf="!load" class="alcohol-acceptance">
+  <app-header-acceptance></app-header-acceptance>
+  <div class="find">
+    <find [onScan]="onScan.bind(this)" [_noMarginBottom]="true" [_placeholder]="taskMessage" (changeOn)="scanBarcode($event)"></find>
+  </div>
+  <div class="process" *ngIf="_storageService.product">
+    <div [ngClass]="{'success': _storageService.product.waresCode}"><span>ШК</span></div>
+    <div [ngClass]="{'success': _storageService.product.pallet_barcode}"><span>ПЛ</span></div>
+    <div [ngClass]="{'success': _storageService.product.current_datamatrix}"><span>ДМ</span></div>
+    <div [ngClass]="{'success': _storageService.product.current_mark}"><span>AM</span></div>
+    <!--<div *ngIf="!_storageService.product.first_scan && _storageService.product.data_matrix_required"><span>ДМ</span></div>-->
+  </div>
+
+  <!--Выбор даты розлива-->
+  <div *ngIf="_storageService.product" class="container datapicker">
+    <!--<app-input-date (_date)="dateIsInserted($event)" [inserted_date]="this._storageService.product.manufacture_date"></app-input-date>-->
+    <div (click)="openDataPicker()" class="btn btn-default" [ngClass]="{'danger': !_storageService.product.manufacture_date,
+    'success': _storageService.product.manufacture_date}" >
+    <div class="label success" *ngIf="_storageService.product.manufacture_date">Дата производства:</div>
+      <span *ngIf="_storageService.product.manufacture_date">{{_storageService.product.manufacture_date | humanDate: 'standart'}}</span>
+      <span *ngIf="!_storageService.product.manufacture_date">Дата производства</span>
+    </div>
+    <!--<app-input-date (_date)="dateIsInserted($event)" [inserted_date]="this._storageService.product.manufacture_date"></app-input-date>-->
+  </div>
+  <div class="good-information" *ngIf="_storageService.product">
+
+    <!--Информация по алкоголю-->
+    <div class="good-information-block">
+      <div class="label">
+        <span *ngIf="!_storageService.product.compoundAlcohol">Алкоголь:</span>
+        <span *ngIf="_storageService.product.compoundAlcohol">Составной алкоголь:</span>
+      </div>
+      <div class="value" *ngIf="_storageService.product">{{_storageService.product.waresName}}</div>
+    </div>
+
+    <!--Информация по составному алкоголю-->
+    <div *ngIf="_storageService.product.compoundAlcohol" class="good-information-block">
+      <ng-container *ngFor="let compoundAlc of _storageService.product.compound, let ind = index">
+        <div [ngClass]="{'success': compoundAlc['data_matrix_scanned'] && compoundAlc['mark_scanned'],
+        'warning': compoundAlc['data_matrix_scanned'] || compoundAlc['mark_scanned']}">
+          <div class="label">{{ind + 1}} алкоголь</div>
+          <div class="value">{{compoundAlc['name']}}</div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!--Информация по принятому алкоголю-->
+    <ng-container *ngIf="_storageService.product">
+      <div class="good-information-block action" (click)="showPalletsInfo()" *ngIf="!_storageService.product.compoundAlcohol">
+        <div class="label">Всего принято:</div>
+        <div class="value">{{_storageService.product.scanned_amount || 0}} <span>/ {{_storageService.product.expected_count}}</span></div>
+      </div>
+    </ng-container>
+  </div>
+  <div class="delete">
+    <button class="btn btn-danger" (click)="goToDelete()"><i class="material-icons">delete</i></button>
+  </div>
+  <div class="confirm">
+    <button class="btn btn-success" (click)="returnBack()"><i class="material-icons">list</i></button>
+  </div>
+</div>

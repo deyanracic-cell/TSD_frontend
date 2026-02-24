@@ -1,0 +1,110 @@
+<div class="container">
+
+  <div class="page-header text-center no_margin">
+    <h4>
+      <small>Отметьте паллеты для разделения по направлениям</small>
+    </h4>
+  </div>
+
+  <div>
+    <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+  </div>
+
+  <div class="margin-top-10 text-center" *ngIf="haveSplitPallets$|async">
+    <h4><small style="color: red">У Вас есть разделенные паллеты!</small></h4>
+    <p>Активируйте PD паллеты, сканируя Паллет-источник - Паллет-приемник</p>
+  </div>
+
+  <div class="grid" style="grid-template-columns: 2fr 1fr; grid-gap: 5px">
+    <ng-container *ngIf="mixPalletSplitPermission">
+      <button mat-raised-button [disabled]="checkedPallets ? null : true" (click)="splitPallets()" color="accent">Разделить по направлениям</button>
+      <button mat-raised-button [disabled]="cancelPallets ? null : true" (click)="cancelSplitPallets()" color="warn">Отменить</button>
+    </ng-container>
+    <button mat-raised-button (click)="pickDirection()" [disabled]="(directions$|async).length ? null : true">{{(directionName$|async) || 'Направление'}}</button>
+    <button mat-raised-button color="primary" (click)="getPallets()">Обновить</button>
+  </div>
+
+  <div *ngIf="pallets$|async as pallets" class="margin-top-10">
+    <!--<table class="table table-bordered table-condensed mix-pallet-table">
+      <thead>
+      <tr>
+        <th>Паллет</th>
+        <th>Место</th>
+        <th></th>
+        <th></th>
+      </tr>
+      </thead>
+      <tbody>
+      <ng-container *ngFor="let pallet of pallets">
+        <tr>
+          <td>{{pallet.palletBarcode}}</td>
+          <td>{{pallet.placeName}}</td>
+          <td>{{pallet.directionCount}}</td>
+          <td><mat-checkbox></mat-checkbox></td>
+        </tr>
+        <ng-container *ngIf="pallet.directions">
+          <ng-container *ngFor="let direction of pallet.directions">
+            <tr class="mix-pallet-table-direction">
+              <td colspan="2">{{direction.name}}</td>
+              <td>{{direction.waresCount}}</td>
+              <td></td>
+            </tr>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+      </tbody>
+    </table>-->
+    <app-spinner [loading]="palletsLoading$|async">
+      <div class="grid mix-pallet-table">
+        <div class="mix-pallet-cell mix-pallet-head">Паллет</div>
+        <div class="mix-pallet-cell mix-pallet-head">Место</div>
+        <div class="mix-pallet-cell mix-pallet-head"></div>
+        <div class="mix-pallet-cell mix-pallet-head mix-pallet-no-border"></div>
+        <ng-container *ngFor="let pallet of pallets">
+          <div class="mix-pallet-cell" [ngClass]="{'mix-pallet-cell-split': pallet.splited}" (click)="getPalletWares(pallet)">{{pallet.palletBarcode|pfree}}</div>
+          <div class="mix-pallet-cell" [ngClass]="{'mix-pallet-cell-split': pallet.splited}" (click)="getPalletWares(pallet)">{{pallet.placeName}}</div>
+          <div class="mix-pallet-cell" [ngClass]="{'mix-pallet-cell-split': pallet.splited}" (click)="getPalletWares(pallet)">{{pallet.directionCount}}</div>
+          <div class="mix-pallet-cell mix-pallet-no-border"><mat-checkbox #checkbox [ngModel]="checkedPalletsBarcode[pallet.palletBarcode]" (ngModelChange)="palletChecked($event, pallet)"></mat-checkbox></div>
+<!--          <div class="mix-pallet-cell"><mat-checkbox [formControl]="checkedFormGroup.get(pallet.palletBarcode)"></mat-checkbox></div>-->
+          <ng-container *ngIf="pallet.directionsStatus === directionStatus.LOADING">
+            <div style="grid-column: span 4">
+              <app-spinner [loading]="true" [diameter]="50"></app-spinner>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="pallet.directions && pallet.directionsStatus === directionStatus.LOADED && palletsDirections[pallet.palletBarcode]">
+            <ng-container *ngFor="let direction of pallet.directions">
+              <div style="margin-left: 1em; grid-column: span 2" class="mix-pallet-no-border mix-pallet-cell-direction" (click)="expandWares(pallet, direction)">{{direction.name}}</div>
+              <div class="mix-pallet-no-border mix-pallet-cell-direction">{{direction.waresCount}}</div>
+              <div class="mix-pallet-no-border"></div>
+              <ng-container *ngIf="palletsDirections[pallet.palletBarcode][direction.code]">
+                <ng-container *ngFor="let ware of direction.wares">
+                  <div style="margin-left: 2em; grid-column: span 2" class="mix-pallet-no-border mix-pallet-cell-direction">
+                    <span style="color: yellow">{{ware.code}}</span> - {{ware.name}}
+                  </div>
+<!--                  <div class="mix-pallet-cell-direction">{{ware.name}}</div>-->
+                  <div class="mix-pallet-no-border mix-pallet-cell-direction">{{ware.count}}</div>
+                  <div class="mix-pallet-no-border"></div>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </div>
+    </app-spinner>
+  </div>
+
+</div>
+
+<ng-template #pickDirectionTemplate let-data="data">
+  <h4 mat-dialog-title>Направления</h4>
+  <div mat-dialog-content>
+    <mat-nav-list *ngIf="directions$|async as directions">
+      <mat-list-item>
+        <button mat-raised-button matLine [mat-dialog-close]="null">Все</button>
+      </mat-list-item>
+      <mat-list-item *ngFor="let direction of directions">
+        <button mat-raised-button matLine [mat-dialog-close]="direction">{{direction.name}}</button>
+      </mat-list-item>
+    </mat-nav-list>
+  </div>
+</ng-template>

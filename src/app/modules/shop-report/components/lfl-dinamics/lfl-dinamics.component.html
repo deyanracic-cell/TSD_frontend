@@ -1,0 +1,10 @@
+<app-request-block-screen></app-request-block-screen>
+<div *ngIf="load === false">
+  <div class="head_text">
+    <span class="name">{{shopsDataRev[0]['name']}}</span> <br>
+    <span class="period">({{periodSt}} - {{periodEnd}})</span>
+  </div>
+  <div class="height-chart max-width">
+       <app-nvd3 [options]="options" [data]="data"></app-nvd3>
+  </div>
+</div>

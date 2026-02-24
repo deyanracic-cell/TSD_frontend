@@ -1,0 +1,15 @@
+<mat-card *ngIf="data">
+  <mat-card-header>
+    <mat-card-title>{{data['name']}}</mat-card-title>
+    <mat-card-subtitle>{{data['replenish'] + (data['calcAmount'] || 0)}} / {{data['rest'] + data['replenish']}}</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <p>Товар пополнен не полностью. Укажите причину</p>
+  </mat-card-content>
+  <mat-nav-list>
+    <a class="custom-mat-background-warn" mat-list-item (click)="dialogClose('EMPTYPALLET')">Нет товара на паллете</a>
+    <a class="custom-mat-background-yellow" mat-list-item (click)="dialogClose('FULLSHELF')">Полка полна</a>
+    <a class="custom-mat-background-accent" mat-list-item (click)="dialogClose(null)">Еще в работе</a>
+    <a mat-list-item (click)="dialogClose(false)">Отмена</a>
+  </mat-nav-list>
+</mat-card>

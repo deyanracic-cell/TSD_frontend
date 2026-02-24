@@ -1,0 +1,8 @@
+.material-icons {
+    color: white;
+}
+.fixed-button {
+  position: fixed;
+  right: 20px;
+  bottom: 30px;
+}

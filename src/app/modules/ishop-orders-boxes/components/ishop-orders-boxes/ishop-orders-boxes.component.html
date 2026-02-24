@@ -1,0 +1,80 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container" style="margin: 20px auto">
+
+  <ng-container *ngIf="completeOrders && completeOrders.length; else elseBlock;">
+
+    <i class="fas fa-arrow-alt-left text-primary" style="font-size: 34px" (click)="back()"></i>
+
+    <h4 class="text-center">Отобранные заказы</h4>
+
+    <div>
+      <ng-container *ngFor="let order of completeOrders">
+        <mat-card class="mb-1" [ngStyle]="{ 'background-color': getStatusColor(order.status) }">
+
+          <mat-card-header>
+            <mat-card-title>Заказ № {{ order.number }}</mat-card-title>
+          </mat-card-header>
+
+          <mat-dialog-actions class="flex justify-around">
+            <button mat-raised-button [disabled]="order.editing" [ngStyle]="{ 'color': order.status !== 'DELIVERY_WAIT' && order.status !== 'ISSUE_WAIT' ? '#b3b3b3' : '' }" color="primary" (click)="openIssueOrderDialog(order)"> {{ getButtonTitle(order) }}</button>
+          </mat-dialog-actions>
+
+        </mat-card>
+      </ng-container>
+
+      <!-- Пагинатор -->
+      <div class="text-center">
+        <mat-paginator
+          #paginator
+          (page)="handlePageChange($event)"
+          class="text-center"
+          [length]="pageCount"
+          [pageSize]="pageSize"
+          showFirstLastButtons
+          hidePageSize>
+        </mat-paginator>
+      </div>
+
+    </div>
+  </ng-container>
+
+  <ng-template #elseBlock>
+    <h4 class="subheading-1">Собранных заказов нет</h4>
+  </ng-template>
+
+</div>
+
+<!-- Диалог подтверждения выдачи заказа с возможностью создания чека.  -->
+<ng-template #barcodeDialogTemplate let-data>
+
+  <h3 mat-dialog-title>Заказ №{{data.order?.number}}</h3>
+
+  <mat-dialog-content>
+
+    <div *ngIf="isEmptyCheque(data.order) && !isKomtetOrder(data.order)">
+      <h4 class="flex justify-around text-warning">Мягкй чек отсутствует.</h4>
+      <div class="flex justify-around mb-2">
+        <button mat-button class="bg-primary" (click)="makeCheque(data.order)">Сформировать чек</button>
+      </div>
+    </div>
+
+    <div *ngIf="isKomtetOrder(data.order)">
+      <h4 class="flex justify-around text-primary">Заказ выгружен в систему КОМТЕТ (id: {{ getKomtetOrderId(data.order )}}), печать чека не требуется.</h4>
+    </div>
+
+    <div *ngIf="!isEmptyCheque(data.order) && !isKomtetOrder(data.order)">
+      <div class="flex justify-around">
+        <ngx-barcode [bc-format]="'CODE128'" [bc-value]="getOrderChequeId(data.order)" [bc-width]="1.5"></ngx-barcode>
+      </div>
+      <p class="flex justify-around small">Номер чека: {{ getOrderChequeId(data.order) }}</p>
+    </div>
+
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="flex justify-around">
+    <button mat-button [mat-dialog-close]="false">Отмена</button>
+    <button mat-raised-button color="accent" [mat-dialog-close]="true">Выдать</button>
+  </mat-dialog-actions>
+
+</ng-template>

@@ -1,0 +1,28 @@
+<div class="modal-wrapper">
+  <div class="modal-inner">
+    <h3 mat-dialog-title>{{data.title || 'Выберите дату'}}</h3>
+    <input
+        [(ngModel)]="date"
+        [matDatepicker]="picker"
+        type="hidden"
+      >
+    <div mat-dialog-content>
+        <mat-form-field>
+          <input
+            type="text"
+            style="margin-left: 20px;max-width: 80px;"
+            [value]="dateString"
+            placeholder="ДД.ММ.ГГГГ"
+            maxlength="10"
+            matInput
+            (input)="inputDate($event)">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker touchUi="true" #picker></mat-datepicker>
+        </mat-form-field>
+    </div>
+    <div mat-dialog-actions >
+      <button [disabled]="!data.check(date)" mat-button [mat-dialog-close]="date">Ок</button>
+      <button mat-button [mat-dialog-close]="false">Отмена</button>
+    </div>
+  </div>
+</div>

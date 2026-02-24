@@ -1,0 +1,29 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container text-center">
+    <div class="alert alert-danger" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+    <h1>
+        <small>{{ header }}</small>
+        <br>
+        <!--<small *ngIf="showBar">{{ currentValue }} из {{ maxValue }}</small>-->
+    </h1>
+
+    <find [onScan]="handleList.bind(this)" (changeOn)="handleInput($event)" [hidden]="!showBtn"></find>
+
+    <!--<div class="container">-->
+        <!--<app-request-block-screen></app-request-block-screen>-->
+        <!--<md-progress-spinner *ngIf="showBar"
+                             color="accent"
+                             class="container"
+                             mode="indeterminate"></md-progress-spinner>-->
+    <!--</div>-->
+
+    <button class="btn btn-primary"
+            color="accent"
+            *ngIf="showBtn"
+            (click)="createOrder()" >
+        Начать выполнение отборки
+    </button>
+
+</div>

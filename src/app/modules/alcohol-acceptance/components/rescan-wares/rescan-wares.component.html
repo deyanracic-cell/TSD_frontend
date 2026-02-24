@@ -1,0 +1,34 @@
+<div class="container-modal">
+  <div class="row" style="margin: 10px 0">
+    <find #findComponent [onScan]="onScan" (changeOn)="changeOn($event)"></find>
+  </div>
+  <div class="row scroll-block-wrapper">
+      <mat-list class="scroll-block">
+        <b style="padding: 0 15px; color: red;">Товары для перепроверки</b>
+        <mat-nav-list>
+          <mat-list-item
+            [ngStyle]="{'background': ware.rescan ? '#43a047': 'inherit'}"
+            style="font-size: 14px;display: block;" 
+            *ngFor="let ware of activeBox.deployedWares"
+          >
+            <span mat-line class="text-ellipsis">{{ ware.num }}) [{{ ware.code }}]  {{ ware.name }}</span>
+            
+            <span
+              mat-line
+              *ngFor="let cware of ware.compound"
+              [ngStyle]="{'background': cware.rescan ? '#43a047': 'inherit'}"
+              style="font-size: 12px;margin-left: 10px;" 
+            >
+            [{{ cware.code }}]  {{ cware.name }}
+            <mat-divider></mat-divider>
+            </span>
+            
+            <mat-divider></mat-divider>
+          </mat-list-item>
+        </mat-nav-list>
+      </mat-list>
+    </div>
+    <div *ngIf="forceRescanWaresInBox" class="flex max-width justify-around" style="margin-top: auto; margin-bottom: 10px;min-height: 35px;">
+      <button mat-raised-button (click)="cancelRescan()" color="warn">Отменить</button>
+    </div>
+</div>

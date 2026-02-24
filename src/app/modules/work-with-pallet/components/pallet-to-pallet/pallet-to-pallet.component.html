@@ -1,0 +1,65 @@
+<app-query-progress-bar></app-query-progress-bar>
+
+<app-calc-common (changeOn)="handleCalcInput($event)"></app-calc-common>
+
+<div class="container text-center">
+  <div class="alert alert-danger" *ngIf="errorMsg">{{ errorMsg }}</div>
+  <div class="alert alert-success" *ngIf="successMsg">{{ successMsg }}</div>
+
+  <h1>
+    <small>Перемещение товара с паллеты на паллету</small>
+  </h1>
+
+  <div class="container">
+    <mat-slide-toggle class="pull-right" [(ngModel)]="slideToggleModel">Поточный режим</mat-slide-toggle>
+  </div>
+
+  <br>
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+
+  <table class="cells table-bordered table-condensed text-center">
+    <thead>
+      <th>Код</th>
+      <th>Наименование</th>
+      <th><i class="material-icons">date_range</i></th>
+      <th>Перемещение</th>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of waresSetForView; let idx = index" class="text-center" [ngClass]="item.class">
+        <td>{{ item.waresCode }}</td>
+        <td class="text-left">{{ item.waresName }}</td>
+        <td *ngIf="!item.repeated">{{ item.bestbeforedate | dateToString }}</td>
+        <td *ngIf="item.repeated" class="custom-td-css">
+          <button mat-icon-button [matMenuTriggerFor]="menu" [disableRipple]="true">
+            <mat-icon [ngClass]="item.class">add</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <mat-list>
+              <mat-list-item *ngFor="let element of item.elements;">
+                {{ element.bestbeforedate | dateToString }} / {{ element.quantity }}
+              </mat-list-item>
+            </mat-list>
+          </mat-menu>
+        </td>
+        <td>
+          <ng-container *ngIf="!item.repeated"> {{ item.quantity }} </ng-container>
+          <ng-container *ngIf="item.repeated"> {{ item.totalCount }} </ng-container>
+          <span class="glyphicon glyphicon-arrow-right"></span>
+          {{ item.picking }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br><br><br>
+
+  <div class="navbar-fixed-bottom">
+    <button class="btn btn-lg btn-primary pull-left"
+            style="margin: 5px"
+            (click)="handleClickToReturn()">
+      <span class="glyphicon glyphicon-arrow-left"></span>
+    </button>
+  </div>
+
+</div>

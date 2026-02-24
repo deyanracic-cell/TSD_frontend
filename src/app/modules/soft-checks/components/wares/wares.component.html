@@ -1,0 +1,43 @@
+<div class="container">
+  <h3 class="header">
+    {{ cartService.lastWares['name'] }}
+  </h3>
+  <h4 class="margin-left">
+    ШК: {{ cartService.lastWares['barcode'] }}
+    <span class="label label-default pull-right">
+      1 {{ cartService.lastWares['unit'] }} = {{ (cartService.lastWares['price']).toLocaleString('ru-RU') }} руб.
+    </span>
+  </h4>
+
+  <!-- <h4 class="margin-left">
+    Цена за {{ cartService.lastWares['waresamount'] / 1000 }} {{ cartService.lastWares['unit'] }} = {{ (cartService.lastWares['price']).toLocaleString('ru-RU') }} руб.
+  </h4> -->
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+
+  <div class="row text-center">
+    <div class="col-md-12 col-xs-12 margin-left">
+      <h1>
+        <small>
+          В чеке <span class="label label-info">{{ cartService.lastWares['amount'] / 1000 }}</span> {{ cartService.lastWares['unit'] }}
+          товара стоимостью <span class="label label-info">{{ (cartService.lastWares['amount'] / 1000 * cartService.lastWares['price']).toLocaleString('ru-RU', {maximumFractionDigits: 2}) }}</span> руб.
+        </small>
+      </h1>
+    </div>
+  </div>
+
+  <br>
+
+  <div class="btn-goup">
+
+    <button class="btn btn-lg btn-primary pull-right margin-left" (click)="goTo('wares-list')">
+      <i class="material-icons">assignment</i>
+    </button>
+
+    <button class="btn btn-lg btn-default pull-right" (click)="back()">
+      <i class="material-icons">block</i>
+    </button>
+
+  </div>
+
+</div>

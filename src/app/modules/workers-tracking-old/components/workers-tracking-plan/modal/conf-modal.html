@@ -1,0 +1,16 @@
+<div *ngIf="_showWindow" class="modal fade show in" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Подтверждение операции</h4>
+            </div>
+            <div class="modal-body">
+                <p>Вы уверены, что  <b>{{ _data.FullName }}</b> отсутствует сегодня?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" (click)="setTime()">Да</button>
+                <button class="btn btn-warning" type="button" (click)="cancel()">Отмена</button>
+            </div>
+        </div>
+    </div>
+</div>

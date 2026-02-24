@@ -1,0 +1,11 @@
+.head_text {
+  text-align: center;
+  margin-top: 10px;
+}
+.head_text .period {
+  margin-top: 10px;
+  font-size: 15px;
+}
+.head_text .name {
+  font-size: 17px;
+}

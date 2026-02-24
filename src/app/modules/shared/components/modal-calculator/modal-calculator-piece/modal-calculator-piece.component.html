@@ -1,0 +1,15 @@
+<div class="flex flex-column max-height" *ngIf="calculator">
+  <app-modal-calculator-title [title]="data['code'] + ' ' + data['name']"></app-modal-calculator-title>
+  <div>
+    <app-modal-calculator-input [appearance]="'outline'" [calculatorInput]="calculator.value" style="width: 80%"></app-modal-calculator-input>
+  </div>
+  <div style="flex-basis: 100%">
+    <app-modal-calculator-keyboard
+      (calcInputValue)="calcInputValue($event)"
+      (calculateValue)="calculateInput()"
+      (clearInputValue)="clearInput()"></app-modal-calculator-keyboard>
+  </div>
+  <div>
+    <app-modal-calculator-actions (closeCalculator)="closeCalculator()" [disabled]="!calculator.value.formControl.valid"></app-modal-calculator-actions>
+  </div>
+</div>

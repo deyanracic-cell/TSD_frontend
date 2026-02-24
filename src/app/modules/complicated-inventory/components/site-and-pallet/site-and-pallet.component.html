@@ -1,0 +1,20 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container">
+
+  <br><br>
+
+  <h1 class="header text-center">
+    <!--<small>{{ commandText }}</small>-->
+    <small>{{ commandText }}</small>
+    <br>
+    <!--<small>{{ barcode }} <span *ngIf="showAdditionalBarcode">{{ localService.site.siteBarcode }}</span></small>-->
+  </h1>
+
+  <br>
+
+  <find [onScan]="onScan.bind(this)" [_placeholder]="findText" (changeOn)="handleFind($event)" class="margin_auto"></find>
+
+  <br>
+
+</div>

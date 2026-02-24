@@ -1,0 +1,46 @@
+<app-request-block-screen></app-request-block-screen>
+<div *ngIf="!load" class="pallets-list">
+  <div class="task" *ngIf="!_storageService.product || !_storageService.product.waresName">
+    <span>Выбирете паллет для справки</span>
+  </div>
+  <div class="name task" *ngIf="_storageService.product && _storageService.product.waresName">
+    <span>{{_storageService.product.waresName}}</span>
+  </div>
+  <div>
+    <find [onScan]="onScan.bind(this)" (changeOn)="manageScan($event)" [_placeholder]="placeholderName"></find>
+  </div>
+  <div class="goods-block">
+    <ng-container *ngFor="let pallet of palletsData">
+      <div class="good-card">
+        <div (click)="showWares(pallet['palletBarcode'])" class="bar">
+             <!--[ngClass]="{'border-success': checkWhereOurGoodIs(pallet), 'border-thin': !checkWhereOurGoodIs(pallet)}">-->
+          <div class="pallet-barcode">{{pallet['palletBarcode']}}</div>
+          <div class="pallet-count" >
+            <div *ngIf="pallet['countOfChosenGood']" class="success">
+              {{pallet['countOfChosenGood']}}</div>|
+            <div>{{pallet['palletAmount']}}</div>
+          </div>
+
+        </div>
+        <div *ngIf="waresToShow === pallet['palletBarcode']" class="info">
+          <ng-container *ngFor="let wares of pallet['wares']">
+            <div class="good">
+              <div class="name" [ngClass]="{'success': _storageService.product.waresName === wares['name']}">
+                {{wares['name']}}
+              </div>
+              <div class="count" [ngClass]="{'success': _storageService.product.waresName === wares['name']}"
+                   *ngIf=" _storageService.product">{{wares['count']}}</div>
+              <div class="count" *ngIf=" !_storageService.product">{{wares['count']}}</div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+  <div class="return">
+    <button class="btn btn-success" (click)="returnBack()"><i class="material-icons">reply</i></button>
+  </div>
+  <div class="confirm">
+    <button class="btn btn-success" (click)="returnBackToTask()"><i class="material-icons">list</i></button>
+  </div>
+</div>

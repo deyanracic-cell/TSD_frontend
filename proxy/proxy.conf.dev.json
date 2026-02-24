@@ -1,0 +1,27 @@
+{
+  "/service1c": {
+    "target": "http://or-server.samberi.com/test_hms31/hs/service1c",
+    "secure": false
+  },
+  "/api/buyer-info": {
+    "target": "http://s5-hms-mobile.samberi.com",
+    "secure": false
+  },
+  "/api": {
+    "target": "http://127.0.0.1:80",
+    "auth": "none",
+    "secure": false
+  },
+  "/aorder": {
+    "target": " http://s4-az01/KURS/API/",
+    "secure": false
+  },
+  "/KURS": {
+    "target": "http://10.21.3.30:8090/",
+    "secure": false
+  },
+  "/cua": {
+    "target": "http://rn-hms-mobile:8090",
+    "secure": false
+  }
+}

@@ -1,0 +1,114 @@
+
+<div *ngIf="_showWindow" class="modal fade show in" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                 <div  class="flex">
+                      <div class="col-xs-10">
+                         <h4 class="modal-title"> Изменить вместимость </h4>
+                      </div>
+                      <div class="col-xs-2">
+                         <button  style="position: relative; float: right;" class="btn btn-default" type="button"  (click)="cancel()">
+                               <span class="glyphicon glyphicon-remove"></span>
+                         </button>
+                      </div>
+                 </div>
+            </div>
+            <div class="modal-body">
+                 <div class="flex">
+                    <div class="col-xs-2">
+                    </div>
+                    <div class="col-xs-8">
+                        <input type="text" class="form-control" id="exampleInputAmount" placeholder="{{ _amount }}" disabled="disabled">
+                    </div>
+                    <div class="col-xs-2">
+                      <button class="btn btn-default" type="button" style="background-color:  #00a379" (click)="setWaresInfo()">
+                        <span class="glyphicon glyphicon-ok"></span>
+                      </button>
+                    </div>
+                </div>
+                <hr>
+                 <!-- клавиатура -->
+              <div class="flex keyboard-block flex-wrap justify-end">
+                <div class="w3"
+                     *ngFor="let x of [7,8,9,4,5,6,1,2,3]">
+                  <button type="button"
+                          class="btn btn-default mat-form-field margin-top-10"
+                          (click)="addToAmount(x)">
+                    <h4>{{x}}</h4>
+                  </button>
+                </div>
+                <div class="w3">
+                  <button type="button"
+                          class="btn btn-default mat-form-field margin-top-10"
+                          *ngIf="this.view"
+                          (click)="addToAmount('.')">
+                    <h4>{{'.'}}</h4>
+                  </button>
+                </div>
+                <div class="w3">
+                  <button type="button"
+                          class="btn btn-default mat-form-field margin-top-10"
+                          (click)="addToAmount(0)">
+                    <h4>{{0}}</h4>
+                  </button>
+                </div>
+                <div class="w3">
+                  <button type="button"
+                          class="btn btn-warning mat-form-field margin-top-10"
+                          (click)="clearAmount()"
+                          style="height: 85%">
+                    <span class="glyphicon glyphicon-trash"></span>
+                  </button>
+                </div>
+              </div>
+<!--                <div  class="container-fluid text-center keyboard">-->
+
+<!--                    <div class="row">-->
+<!--                        <button type='submit'-->
+<!--                                class='btn  btn-default btn-sm'-->
+<!--                                *ngFor="let x of [7,8,9]"-->
+<!--                                (click)="addToAmount(x)">-->
+<!--                            <h4>{{ x }}</h4>-->
+<!--                        </button>-->
+<!--                    </div>-->
+<!--                    <div class="row">-->
+<!--                        <button type='submit'-->
+<!--                                class='btn  btn-default btn-sm'-->
+<!--                                *ngFor="let x of [4,5,6]"-->
+<!--                                (click)="addToAmount(x)">-->
+<!--                            <h4>{{ x }}</h4>-->
+<!--                        </button>-->
+<!--                    </div>-->
+<!--                    <div class="row">-->
+<!--                        <button type='submit'-->
+<!--                                class='btn  btn-default btn-sm'-->
+<!--                                *ngFor="let x of [1,2,3]"-->
+<!--                                (click)="addToAmount(x)">-->
+<!--                            <h4>{{x}}</h4>-->
+<!--                        </button>-->
+<!--                    </div>-->
+<!--                    <div class="row"-->
+<!--                         style="font-size: 0">-->
+<!--                         <button type='submit'-->
+<!--                                class='btn btn-sm btn-warning'-->
+<!--                                (click)="clearAmount()">-->
+<!--                            <span class="glyphicon glyphicon-trash"></span>-->
+<!--                         </button>-->
+<!--                         <button type='submit'-->
+<!--                                class='btn btn-sm btn-default'-->
+<!--                                (click)="addToAmount(0)">-->
+<!--                            <h4>0</h4>-->
+<!--                         </button>-->
+<!--                         <button type='submit'-->
+<!--                                style="background-color: #00a379"-->
+<!--                                class='btn btn-sm btn-default'-->
+<!--                                (click)="setWaresInfo()">-->
+<!--                            <span class="glyphicon glyphicon-ok"></span>-->
+<!--                         </button>-->
+<!--                    </div>-->
+<!--                </div>-->
+            </div>
+          </div>
+    </div>
+</div>

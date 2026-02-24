@@ -1,0 +1,24 @@
+<div *ngIf="_showWindow" class="modal fade show in" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1>Выберите цех для перемещения<br /></h1>
+      </div>
+      <div *ngIf="outWorkshop && outWorkshop.length != 0; else mes" class="modal-body">
+        <div class="button-control">
+          <button *ngFor="let workshop of outWorkshop" class="btn btn-block btn-success" (click)="onSelectShop(workshop.id)">
+            {{ workshop.name }}
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+          <button class="btn btn-block btn-success" (click)="onCancelClick()">Отмена</button>
+      </div>
+    </div>
+  </div>
+  <ng-template #mes>
+    <div class="page-header text-center" style="color: red">
+      <h3>Нету цехов потребителей</h3>
+    </div>
+  </ng-template>
+</div>

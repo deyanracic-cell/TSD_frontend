@@ -1,0 +1,32 @@
+.vertical-button {
+  padding: 0; }
+  .vertical-button h3 {
+    text-align: center;
+    margin: auto;
+    vertical-align: middle; }
+
+.horizontal-button {
+  padding: 17px 16px; }
+  .horizontal-button span {
+    text-align: center;
+    margin: auto;
+    vertical-align: middle; }
+
+.keyboard button h4 {
+  vertical-align: middle;
+  margin: auto;
+  text-align: center; }
+.keyboard button span {
+  vertical-align: middle;
+  margin: auto;
+  text-align: center; }
+.keyboard .clear-button {
+  padding: 16px 27px 18px 23px; }
+
+.material-icons {
+  color: white; }
+
+.confirm-buttons button {
+  padding: 17px 22px; }
+
+/*# sourceMappingURL=cashbox.component.css.map */

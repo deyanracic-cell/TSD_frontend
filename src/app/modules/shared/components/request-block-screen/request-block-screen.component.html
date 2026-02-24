@@ -1,0 +1,12 @@
+<div class="main" *ngIf="showScreen || localService.showScreen">
+  <br>
+  <!--<div class="text-center" *ngIf="localService.counter >= 0 && localService.counter < localService.maxCounter">{{ localService.counter }} / {{ localService.maxCounter }}</div>-->
+  <div class="text-center" *ngIf="localService.counter >= 0 && localService.counter < localService.maxCounter">
+      {{ (localService.counter * 100 / localService.maxCounter).toFixed(0)}}%
+  </div>
+  <div class="center text-center">
+    <mat-progress-spinner class="center" color="accent" mode="indeterminate">
+    </mat-progress-spinner>
+    <div *ngIf="localService.showMessage" style="margin: 10px auto">Подождите еще немного...</div>
+  </div>
+</div>

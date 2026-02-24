@@ -1,0 +1,73 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="popolnenie container" *ngIf="!load">
+  <div class="max-width flex-column">
+    <ng-container *ngFor="let pallet of _data_storage.user.formattedTasks">
+      <!--<div class="btn btn-default max-width popolnenie_pallet" (click)="openPalletInfo(pallet)">{{pallet['object']['palletBarcode']}}</div>-->
+      <!--<table *ngIf="pallet['open_info']">-->
+        <!--<thead>-->
+          <!--<tr>-->
+            <!--<th>Товары:</th>-->
+            <!--<th>Кол-во:</th>-->
+            <!--<th>Дата пр-ва:</th>-->
+            <!--<th>Кол-во:</th>-->
+          <!--</tr>-->
+        <!--</thead>-->
+        <!--<tbody>-->
+          <!--<ng-container *ngFor="let ware of pallet['wares']">-->
+            <!--<tr>-->
+              <!--<td>{{ware['name']}}</td>-->
+              <!--<td>{{ware['quantity']}}</td>-->
+              <!--<td>{{ware['data']}}</td>-->
+              <!--<td>?</td>-->
+            <!--</tr>-->
+          <!--</ng-container>-->
+        <!--</tbody>-->
+      <!--</table>-->
+
+      <mat-accordion>
+        <div class="flex">
+          <div class="max-width">
+            <mat-expansion-panel>
+              <mat-expansion-panel-header>
+                <div class="flex max-width justify-between">
+                  <div class="flex tick_box"><div class="margin-auto">
+                    <mat-checkbox (click)="checkboxClicked($event)" [(ngModel)]="pallet['object']['select']" (change)="addSelectedPallet(pallet)"></mat-checkbox>
+                  </div></div>
+                  <div class="margin-auto">{{pallet['object']['palletBarcode']}}</div>
+                  <div class="margin-auto">{{pallet['object']['position']}}</div>
+                  <div class="margin-auto">{{pallet['object']['total_wares_count']}}/{{pallet['object']['active_wares_count']}}</div>
+                  <div class="margin-auto">{{pallet['object']['status']}}</div>
+                </div>
+              </mat-expansion-panel-header>
+              <mat-list  *ngFor="let ware of pallet['wares'], let ind = index">
+                <div class="flex max-width">
+                  <div class="value">Товары:</div>
+                  <div class="value">Кол-во:</div>
+                  <div class="value">Дата пр-ва:</div>
+                  <div class="value">Остаток:</div>
+                </div>
+                <mat-list-item class="flex">
+                  <div class="flex max-width">
+                    <div class="value"><span>{{ware['name']}}</span></div>
+                    <div class="value"><span>{{ware['quantity']}}</span></div>
+                    <div class="value">
+                      <ng-container *ngFor="let date of ware['date']">
+                        <span>{{date['date'] || 'Нет'}}</span>
+                      </ng-container>
+                    </div>
+                    <div class="value">
+                      <ng-container *ngFor="let rest of ware['date']">
+                        <span>{{rest['rest'] || 'Нет'}}</span>
+                      </ng-container>
+                    </div>
+                  </div>
+                </mat-list-item>
+                <mat-divider *ngIf="pallet['wares'].length > 1 && (ind + 1) < pallet['wares'].length"></mat-divider>
+              </mat-list>
+            </mat-expansion-panel>
+          </div>
+        </div>
+      </mat-accordion>
+    </ng-container>
+  </div>
+</div>

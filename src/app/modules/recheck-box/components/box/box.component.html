@@ -1,0 +1,62 @@
+<div class="container">
+
+  <div class="row" style="margin: 10px 0">
+    <find #findComponent [onScan]="onScan" (changeOn)="changeOn($event)"></find>
+  </div>
+
+  <ng-container *ngIf="box">
+    <div class="text-center margin-top-10">
+      <small>Коробка {{ box?.barcode }}</small>
+    </div>
+    <mat-nav-list *ngIf="box?.wares.length" class="row scroll-block-wrapper">
+      <mat-accordion>
+        <ng-container *ngFor="let ware of box.wares; let last = last">
+
+          <mat-list-item *ngIf="!ware.compound.length" class="box-wares-list-item">
+            <span class="text-ellipsis">[{{ ware.waresCode }}] - {{ ware.waresName }}</span>
+            <span style="flex: 1 1 auto"></span>
+            <span>{{ getBoxCount(ware) }}</span>
+          </mat-list-item>
+
+          <mat-expansion-panel
+            class="box-wares-list-item" 
+            *ngIf="ware.compound.length" 
+            (opened)="panelOpenState = true"
+            (closed)="panelOpenState = false"
+          >
+            <mat-expansion-panel-header>
+              <mat-panel-title style="overflow: hidden;">
+                <span class="text-ellipsis">[{{ ware.waresCode }}] - {{ ware.waresName }}</span>
+                <span style="flex: 1 1 auto"></span>
+                <span>{{ getBoxCount(ware) }}</span>
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+
+            <div style="margin-left: 10px;display: flex;flex-direction: row;" *ngFor="let cware of ware.compound">
+              <span class="text-ellipsis">[{{cware.code}}] - {{ cware.name }}</span>
+              <span style="flex: 1 1 auto"></span>
+              <span>{{ cware.count }}</span>
+            </div>
+
+          </mat-expansion-panel>
+
+        </ng-container>
+      </mat-accordion>
+
+    </mat-nav-list>
+
+    <div class="text-center margin-top-10" *ngIf="!box?.wares.length">
+      <span>В коробке нет товаров</span>
+    </div>
+
+    <div class="button-control">
+      <button mat-raised-button (click)="clearBox()" color="accent">Убрать</button>
+      <!-- <button *ngIf="box?.wares.length" mat-raised-button (click)="deleteBox()" color="warn">Расформировать</button> -->
+      <button [disabled]="!box.wares.length" mat-raised-button (click)="rescanBox()" color="warn">Пересканировать</button>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="!box">
+    <h4 style="text-align:center;">Отсканируйте коробку</h4>
+  </ng-container>
+  
+</div>

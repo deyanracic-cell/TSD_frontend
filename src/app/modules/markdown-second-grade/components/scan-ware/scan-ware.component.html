@@ -1,0 +1,76 @@
+<div class="container main-block">
+    <button *ngIf="this.wareData"
+            class="btn btn-block btn-success button-list-confirmation"
+            (click)="finishTask()"
+    >
+        Сформировать документ уценка
+    </button>
+  <button
+    class="btn btn-block btn-danger button-list-confirmation"
+    (click)="cancelTask()"
+  >
+    Отменить
+  </button>
+  <div class="find-block">
+    <p>МП:</p>
+    <p>Отсканируйте ШК товара</p>
+    <find [onScan]="onScan.bind(this)" (changeOn)="scan($event)"></find>
+  </div>
+  <div class="d-flex justify-content-between align-items-center">
+    <i class="fas fa-arrow-alt-left text-primary" style="font-size: 34px" (click)="redirectBack()"></i>
+
+<!--    <mat-slide-toggle class="ms-auto" [checked]="isToggled" (change)="toggleChanged($event)">-->
+<!--      Не поточный-->
+<!--    </mat-slide-toggle>-->
+    <p>
+      Количество
+      {{this.wareQuantity}}
+    </p>
+  </div>
+
+  <table class="cells table-dark table-bordered table-condensed text-center table-warehouse-demand ware-table">
+    <tbody>
+    <ng-container>
+      <tr class="text-left row-background">
+      </tr>
+      <tr class="row-background">
+        <td>№</td>
+        <td>Код номенклатуры</td>
+        <td>Наименование</td>
+        <td>Код номенклатуры второго сорта</td>
+        <td>Наименование</td>
+        <td>Количество</td>
+        <td>Ед. изм.</td>
+        <td>
+          <p class="glyphicon glyphicon-trash image-button"></p>
+        </td>
+        <td>
+          <p class="glyphicon glyphicon-pencil image-button"></p>
+        </td>
+      </tr>
+      <ng-container *ngFor="let raw of this.wareData; let i = index">
+        <tr class="text-center row-background">
+          <td>{{ i + 1 }}</td>
+          <td>{{raw.codegood}}</td>
+          <td>{{raw.name}}</td>
+          <td>{{raw.coderepl}}</td>
+          <td>{{raw.namerepl}}</td>
+          <td>{{raw.quantity}}</td>
+          <td>{{raw.units}}</td>
+          <td>
+            <button class="btn btn-block count-button number-withe glyphicon glyphicon-trash image-button" style="background-color: #515151; color: white"
+                    (click)="this.deleteWare(raw)">
+            </button>
+          </td>
+          <td>
+            <button class="btn btn-block count-button number-withe glyphicon glyphicon-pencil image-button" style="background-color: #515151; color: white"
+            (click)="this.updateWare(raw)">
+            </button>
+          </td>
+        </tr>
+      </ng-container>
+    </ng-container>
+    </tbody>
+  </table>
+  <calculator-for-weight (changeOn)="changeOnCalc($event)"></calculator-for-weight>
+</div>

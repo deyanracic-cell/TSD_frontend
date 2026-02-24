@@ -1,0 +1,97 @@
+$primary-color-border: mat-color($candy-app-primary, 900);
+$secondary-color-border: mat-color($candy-app-accent, 900);
+$secondary-ic-shadow: #616161;
+$primary-ic-shadow:#424242;
+$secondary-text-color: mat-color($candy-app-accent, 50);
+$primary-text-color: mat-color($candy-app-primary, 50);
+$padding_for_shelf: 3%;
+$secondary-color: mat-color($candy-app-accent, 500);
+$primary-color: mat-color($candy-app-primary);
+$padding_for_art: 5% 2% 5% 5%;
+$shelf_height: 10vh;
+$border_shelf: 1px solid #616161;
+$green_color: mat-color($candy-app-accent, A700);
+$block-font-size: 18px;
+.material-icons-base {
+  padding-right: 5%;
+  text-align: right;
+}
+
+.list-group {
+  padding-bottom: 0;
+  margin-bottom: 0;
+
+  .shelf-name {
+    @include block(100%, $shelf_height, $primary-color, $primary-ic-shadow, $primary-text-color, $block-font-size);
+    span {
+      display: table-cell;
+      vertical-align: middle;
+      padding-left: $padding_for_shelf;
+    }
+    .icons-view {
+      @extend .material-icons-base;
+    }
+    .display-none {
+      display: none;
+    }
+  }
+  .art-name {
+    padding: 2% 0;
+    span {
+      padding: $padding_for_art;
+      display: inline-block;
+    }
+  }
+  .green-color {
+    @include block(100%, $shelf_height, $secondary-color, $secondary-ic-shadow, $secondary-text-color, $block-font-size);
+    .icons-view {
+      @extend .material-icons-base;
+    }
+    .display-none {
+      display: none;
+    }
+  }
+}
+.green-col {
+  color: $secondary-color;
+}
+
+.input-field {
+  margin: 2% 0;
+  .mat-form-field-wrapper {
+    padding-bottom: 0 !important;
+  }
+  .mat-focused .mat-form-field-label.mat-float, .mat-form-field-label.mat-empty, .mat-form-field-label.mat-float:not(.mat-empty) {
+    padding-left: 3%;
+  }
+  .mat-form-field-infix {
+    padding: 0.2em 0;
+  }
+  .mat-form-field-underline {
+    top: 100%;
+  }
+  .materialInputContainer.mat-form-field.ng-pristine.ng-valid.ng-touched.mat-focused {
+    .mat-form-field-flex {
+      border-bottom: none;
+    }
+  }
+  .materialInputContainer.mat-form-field.ng-pristine.ng-valid.mat-focused {
+  .mat-form-field-flex {
+      border-bottom: none;
+    }
+  }
+}
+tr {
+  .place {
+    width: 30%;
+  }
+}
+table {
+  width: 100%;
+}
+.border-bottom-none {
+  border-bottom: none;
+}
+.border-shelf {
+  border-bottom: $border_shelf
+}

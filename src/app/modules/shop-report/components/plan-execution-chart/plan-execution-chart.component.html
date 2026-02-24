@@ -1,0 +1,15 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="chart_val" *ngIf="!load">
+  <div class="chart_head" *ngIf="_shopReportDataService._planChartToTime && _shopReportDataService._dateSelector !== 'day'">
+    <span>Отношение товарооборота на данный момент к плану на {{_shopReportDataService._curTime}}</span>
+  </div>
+  <div class="chart_head" *ngIf="!_shopReportDataService._planChartToTime && _shopReportDataService._dateSelector !== 'day'">
+    <span>Отношение товарооборота на данный момент к плану на сегодня</span>
+  </div>
+  <div class="chart_head" *ngIf="_shopReportDataService._dateSelector === 'day'">
+    <span>Отношение действительного товарооборота за {{dateChosenNorm}} к плану на {{dateChosenNorm}}</span>
+  </div>
+  <div class="height-chart max-width">
+       <app-nvd3 [options]="options" [data]="data"></app-nvd3>
+  </div>
+</div>

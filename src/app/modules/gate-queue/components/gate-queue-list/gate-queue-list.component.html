@@ -1,0 +1,32 @@
+<app-gate-queue-modal (changeOn)="handleWarnBtn($event)"></app-gate-queue-modal>
+<are-you-sure (event)="handleAreYouSure($event)"></are-you-sure>
+
+<div class="container text-center">
+  <div class="alert alert-success" *ngIf="successMsg">{{ successMsg }}</div>
+  <div class="alert alert-danger" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+  <button class="btn btn-block btn-default text-center" (click)="getGateStatus()">
+    <span class="glyphicon glyphicon-refresh"></span>
+    Обновить
+  </button>
+
+  <div class="row" *ngFor="let item of gateQueueList" style="padding: 10px 5px">
+    <div class="col-sm-4 col-xs-4" *ngIf="item['NAMEZONE'] != 'В-0'">
+      <button type="button"
+              class="btn btn-block"
+              [ngClass]="item['STATUS'] | gatesStatus"
+              (click)="gateSwitcher(item)">
+        {{ item['NAMEZONE'] }}
+      </button>
+    </div>
+    <div class="col-sm-8 col-xs-8" *ngIf="item['NAMEZONE'] != 'В-0'">
+      <button type="button"
+              class="btn btn-block"
+              [ngClass]="item['STATUS'] | gateQueueStatus"
+              (click)="queueSwitcher(item)">
+        {{ item['QUEUE_NUM'] }}
+      </button>
+    </div>
+  </div>
+
+</div>

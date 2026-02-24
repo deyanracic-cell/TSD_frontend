@@ -1,0 +1,22 @@
+mat-grid-tile button {
+  height: 80px;
+}
+
+mat-form-field.mat-form-field-wrapper {
+  padding-bottom: 0 !important;
+}
+
+h2 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0px;
+}
+
+.input-font-size {
+  font-size: 10px;
+}
+
+.last-template {
+  grid-template-columns: 3fr 1fr;
+}

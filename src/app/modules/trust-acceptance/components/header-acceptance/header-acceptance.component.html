@@ -1,0 +1,16 @@
+<div class="task-card" *ngIf="_storageService.task">
+  <div *ngIf="_storageService.task.picked_partner">{{_storageService.task.picked_partner.name}}</div>
+  <div  *ngIf="_storageService.task" class="warning"
+        [ngClass]="{'success': _storageService.palletBarcode}">
+    Активный паллет:
+    <span *ngIf="_storageService.palletBarcode">
+      {{_storageService.palletBarcode}}
+    </span>
+  </div>
+  <div *ngIf="_storageService.task">
+    <div class="numb">{{_storageService.task.num}}</div>
+    <div class="status">{{taskStatus[_storageService.task['status']]}}</div>
+  </div>
+
+
+</div>

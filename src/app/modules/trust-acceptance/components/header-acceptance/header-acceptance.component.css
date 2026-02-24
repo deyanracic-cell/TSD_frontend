@@ -1,0 +1,24 @@
+.task-card {
+  margin: 16px;
+  font-family: 'Roboto', 'Helvetica', 'Helvetica New';
+  padding: 5px;
+  border: 1px solid #9E9E9E;
+  border-radius: 5px;
+  line-height: 2em; }
+  .task-card .block {
+    height: 1.5em;
+    opacity: 0.8;
+    margin-top: 10px;
+    font-size: 0.9em; }
+  .task-card .numb {
+    float: left; }
+  .task-card .status {
+    float: right; }
+  .task-card div {
+    height: 2em; }
+  .task-card .warning {
+    color: #e74c3c; }
+  .task-card .success {
+    color: #00bc8c; }
+
+/*# sourceMappingURL=header-acceptance.component.css.map */

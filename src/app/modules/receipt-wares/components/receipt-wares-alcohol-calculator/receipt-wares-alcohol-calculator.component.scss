@@ -1,0 +1,141 @@
+.image-button {
+  /* color: rgb(233, 132, 132); */
+  display: flex;
+  justify-content: center;
+}
+
+.main-div {
+  margin: 7px;
+  margin-top: 18px;
+}
+
+.ware-table {
+  margin-top: 10px;
+  /* border-spacing: 1px 2px; */
+  border-collapse: separate;
+}
+
+.date-container {
+  display: flex;
+  justify-content: center;
+}
+.number-withe {
+  color: #f8f9fa;
+}
+
+.date {
+  width: 100px;
+  height: 40px;
+}
+
+.ware-code {
+  text-align: center;
+  font-size: 14px;
+}
+
+%center-block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.reseipt-count-text {
+  @extend %center-block;
+  font-size: 22px;
+  height: 64px;
+  background-color: rgb(209, 140, 12);
+}
+
+.select-count-block{
+  text-align: center;
+  background-color: #4e555b;
+}
+
+.td-button {
+  @extend %center-block;
+  height: 35px;
+}
+
+.count-button {
+  @extend .td-button;
+  background-color: #4e555b;
+}
+
+.delete-button {
+  @extend .td-button;
+  width: 100%;
+  background-color: rgb(211, 59, 59);
+}
+
+.main-block {
+  margin-top: 20px;
+}
+
+.dates {
+  display: flex;
+  flex-direction: column;
+}
+
+.weight-block {
+  display: flex;
+}
+
+.plus-button {
+  margin-left: 20px;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 300px;
+}
+
+.modal-button {
+  gap: 10px;
+  display: flex;
+  text-align: center;
+  padding: 10px;
+  justify-content: center;
+}
+
+.icon-container {
+  display: flex;
+  align-items: center;
+}
+
+.custom-icon {
+  margin-right: 10px; /* Регилировка местоположения иконки очистки поля ввода */
+  cursor: pointer;
+}
+
+.custom-icon:active::before {
+  content: "";
+  position: absolute;
+  top: 5%;
+  left: -9%;
+  width: 50%;
+  height: 90%;
+  border: 1px solid rgb(255, 255, 255);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.auto-size-text {
+  font-size: calc(12px + 1vw); /* Адаптивный размер */
+  line-height: 1.2;
+  margin: 0;
+  padding: 5px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}

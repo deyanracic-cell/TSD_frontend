@@ -1,0 +1,58 @@
+.segment-head {
+  width: 100%;
+  height: 5%;
+  text-align: center;
+  font-size: 18px;
+  padding: 10px; }
+
+.segment-table {
+  text-align: center;
+  width: 100%;
+  height: 90%;
+  font-size: 14px;
+  display: block; }
+  .segment-table ul {
+    list-style-type: none;
+    padding-left: 0; }
+    .segment-table ul li {
+      margin-top: 5px; }
+
+.container {
+  width: 100%;
+  padding: 5px; }
+
+.segment-table button {
+  box-sizing: border-box;
+  white-space: normal; }
+
+.segmentname {
+  text-align: left; }
+
+.search {
+  position: relative; }
+  .search .input-params {
+    width: 100%;
+    padding: 10px 15px 10px 35px;
+    border-radius: 4px; }
+  .search .search-icon {
+    position: absolute;
+    top: 9px;
+    left: 6px;
+    color: #999999; }
+
+.segments-list {
+  text-align: left;
+  padding: 10px 15px;
+  border-radius: 4px; }
+
+.btnTop {
+  position: fixed;
+  right: 20px;
+  top: 20px;
+  visibility: visible; }
+
+.btnTop:hover {
+  background-color: #555;
+  /* Add a dark-grey background on hover */ }
+
+/*# sourceMappingURL=segment-selector.component.css.map */

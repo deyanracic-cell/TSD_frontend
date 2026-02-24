@@ -1,0 +1,48 @@
+<app-query-progress-bar></app-query-progress-bar>
+
+<div class="container text-center">
+
+  <div *ngIf="_errorMsg">
+    <div class="alert alert-warning" role="alert" *ngIf="visible === false">{{ _errorMsg }}</div>
+    <div class="alert alert-danger" role="alert" *ngIf="visible === true">{{ _errorMsg }}</div>
+  </div>
+
+    <div class="page-header text-center">
+        <h1>
+            <small>{{ _header }}</small>
+            <br/>
+            <small *ngIf="_mp">МП: {{ _mp.name }}</small>
+        </h1>
+    </div>
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+    <button *ngIf="_waresService.noWares === false" class="btn btn-block btn-primary"
+            (click)="pricelistWasNotFound()">
+        {{ _textBtn }}
+    </button>
+
+    <div *ngIf="this.wares" class="container">
+      <div class="text-center">
+        <br/>
+        <h4>{{ wares['waresname'] }}</h4>
+      </div>
+      <hr/>
+        <h1 class="text-primary">
+          {{wares['waressumma'] }} руб
+        </h1>
+      <hr/>
+      <h4>{{ wares['waresamount'] }} {{wares['measure_code']}} &#215; {{ wares['price'] }} руб</h4>
+      <u class="pull-left"> {{ wares['warescode'] }}</u>
+      <u class="pull-right"> {{ wares['barcode'] }}</u>
+    </div>
+
+    <div class="navbar-fixed-bottom text-left"
+         style="margin: 5px">
+      <button class="btn btn-lg btn-default"
+              (click)="moveToListComponent()">
+        <span class="glyphicon glyphicon-list-alt"></span>
+      </button>
+    </div>
+
+</div>

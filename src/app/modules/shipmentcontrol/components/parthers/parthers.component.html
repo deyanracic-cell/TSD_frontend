@@ -1,0 +1,7 @@
+<div class="container">
+  <div class="row">
+    <mat-list>
+      <mat-list-item *ngFor="let parther of parthers$ | async"> {{parther.name || 'NoName'}} </mat-list-item>
+    </mat-list>
+  </div>
+</div>

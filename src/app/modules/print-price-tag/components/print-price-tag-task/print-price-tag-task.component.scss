@@ -1,0 +1,86 @@
+.head-grid {
+  display: grid;
+  grid-template-columns: 50px 3fr 2fr 70px;
+}
+.slide-toggle{
+  margin-bottom: 10px;
+}
+
+.head-grid > div {
+  display: flex;
+  justify-content: center;
+}
+
+.row-grid {
+  display: grid;
+  grid-template-columns: 50px repeat(6, 1fr);
+  grid-template-areas:
+    "checkbox code-name code-name code-name code-name code-name code-name"
+    "price price price price balance balance balance"
+    "format format format format format format format"
+}
+
+.format-grid {
+  display: grid;
+  width: 100%;
+  text-align: center;
+  grid-template-columns: 1fr 70px;
+}
+
+.name-style {
+  border: 1px solid;
+  text-align: center;
+}
+
+.quantity-style {
+  border: 1px solid;
+  text-align: left;
+}
+
+.checkbox-toggle {
+  grid-area: checkbox;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.code-name {
+  grid-area: code-name;
+}
+
+.price {
+  grid-area: price;
+}
+
+.rest {
+  grid-area: balance;
+}
+
+.format {
+  grid-area: format;
+  display: flex;
+  flex-direction: column;
+}
+
+.bg-warning-custom {
+  background-color: #ffc107;
+}
+
+.bg-success-custom {
+  background-color: #28a745;
+}
+
+.bg-danger-custom {
+  background-color: #dc3545;
+}
+
+.send-button-bar{
+  display: flex;
+  flex-direction: row;
+
+}
+
+
+
+
+

@@ -1,0 +1,40 @@
+<app-calc-common (changeOn)="handleCalcInput($event)" (cancelOn)="handleCalcCancel()"></app-calc-common>
+
+<div *ngIf="!scannedPallet && !scannedSite">
+  <div class="text-center">Отсканируйте</div>
+  <ul>
+    <li>ШК товара – пополнить</li>
+    <li>ШК места – отфильтровать и пополнить</li>
+    <li>ШК паллета – переместить на паллет</li>
+  </ul>
+</div>
+
+<div *ngIf="scannedPallet">
+  <h1 class="text-center"><small>Перемещение на паллет</small></h1>
+</div>
+
+<div *ngIf="scannedSite">
+  <h1 class="text-center"><small>Перемещение на МП</small></h1>
+</div>
+
+<find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+
+<app-replenishment-item
+  [calcAmount]="calcAmount"
+  [scannedPallet]="scannedPallet"
+  [scannedSite]="scannedSite"
+  [scannedWare]="scannedWare"
+  (nullify)="setNulls($event)"></app-replenishment-item>
+
+<div class="text-center" *ngIf="scannedSite && !scannedWare" style="margin: 10px auto">
+  <button mat-raised-button color="accent" (click)="replenishAll()">Пополнить все</button>
+</div>
+
+<div class="text-center" *ngIf="scannedPallet && !scannedWare" style="margin: 10px auto">
+  <button mat-raised-button color="accent" (click)="moveToPalletAll()">Переместить все</button>
+</div>
+
+<app-replenishment-table
+  [arrWares]="wares"
+  [openWareActions]="openWareActions.bind(this)"
+  [handleMessage]="handleMessage.bind(this)"></app-replenishment-table>

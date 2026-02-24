@@ -1,0 +1,8 @@
+<div
+  [matTooltip]="title"
+  matTooltipPosition="below"
+  #tooltip="matTooltip"
+  (click)="tooltip.toggle()"
+>
+  <h2 mat-dialog-title>{{title}}</h2>
+</div>

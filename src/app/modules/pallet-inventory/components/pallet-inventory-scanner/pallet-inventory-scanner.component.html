@@ -1,0 +1,11 @@
+<app-query-progress-bar></app-query-progress-bar>
+
+<div class="container text-center">
+
+  <h1>
+    <small>Отсканируйте ШК паллеты</small>
+  </h1>
+
+  <find (changeOn)="handleInput($event)" [onScan]="onScan.bind(this)"></find>
+
+</div>

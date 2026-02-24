@@ -1,0 +1,13 @@
+.find-block {
+  margin-top: 10px;
+}
+
+.list-group-item {
+  margin-top: 5px;
+  cursor: pointer;
+}
+.main-text{
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}

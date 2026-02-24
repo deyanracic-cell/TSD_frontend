@@ -1,0 +1,39 @@
+.warning {
+    color: #f39c12;
+}
+
+$success-color: #008966;
+.time-button {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  left: 0;
+  width: 100%;
+}
+
+.container {
+}
+.name-and-time {
+  padding-top: 5px;
+  h1 {
+    font-size: 36px;
+    text-align: left;
+    line-height: 1em;
+    //float: left;
+    display: inline-block;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  button {
+    float: right;
+  }
+}
+.dropdown {
+  td:first-child {
+    text-align: left !important;
+    font-size: 0.8em
+  }
+}
+.opened-segment {
+  background-color: $success-color !important;
+}

@@ -1,0 +1,87 @@
+<app-calc-common (changeOn)="handleCalc($event)"></app-calc-common>
+
+<app-query-progress-bar></app-query-progress-bar>
+
+<div class="container text-center">
+
+  <div class="page-header text-center no_margin">
+    <h4>
+      <small>{{ msg }}</small>
+    </h4>
+  </div>
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+  <div *ngIf="isPallet" class="flex justify-around margin-top-10">
+    <button class="btn btn-warning" (click)="createTask('palletRemoving')">Снять</button>
+    <button class="btn btn-warning" (click)="createTask('palletLifting')">Поднять</button>
+  </div>
+
+  <div class="text-left margin-top-10" *ngIf="_palletInfoVisible">
+    <div class="text-center">
+      <button class="btn btn-block btn-lg btn-info"
+              (click)="getInfoAboutPallet()">
+        {{ _pallet.barcode }}
+        <br>({{ _pallet.selectedMp.code }})
+      </button>
+    </div>
+
+    <br/>
+
+    <div *ngIf="_palletInfoViewState" class="max-width margin-top-10">
+      <table class="cells table-bordered max-width">
+        <thead>
+        <tr>
+          <th class="text-center">Код</th>
+          <th class="text-center">Название</th>
+          <th class="text-center"><i class="material-icons">date_range</i></th>
+          <th class="text-center">Кол-во</th>
+          <th class="text-center">
+            <span class="glyphicon glyphicon-download-alt" tooltip="Задание на пополнение"></span>
+          </th>
+        </tr>
+        </thead>
+        <tbody>
+
+          <tr *ngFor="let w of getCombinedPallet(); let item = index" class="text-center">
+            <td>{{ w.waresCode }}</td>
+            <td class="text-left">{{ w.waresName }}</td>
+            <!-- отображение дат по условиям-->
+            <td *ngIf="!w.repeated">{{ w.bestbeforedate | dateToString }}</td>
+            <td *ngIf="w.repeated" class="custom-td-css">
+              <button mat-icon-button [matMenuTriggerFor]="menu" [disableRipple]="true">
+                <mat-icon>add</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <mat-list>
+                  <mat-list-item *ngFor="let element of w.elements;">
+                    {{ element.bestbeforedate | dateToString }} / {{ element.quantity }}
+                  </mat-list-item>
+                </mat-list>
+              </mat-menu>
+            </td>
+            <!-- отбражение количества по условиям -->
+            <td *ngIf="!w.repeated">{{ w.quantity }}</td>
+            <td *ngIf="w.repeated">{{ w.totalCount }}</td>
+
+
+            <td>{{ w.refillTask.quantity }}</td>
+          </tr>
+
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <button class="btn btn-lg btn-primary  margin-top-10"
+          *ngIf="_palletInfoVisible"
+          [ngClass]="{disabled: btnDisabled}"
+          (click)="switchMvAllWFromPToP()"
+          id="btn" >
+    <span class="glyphicon glyphicon-download-alt" *ngIf="!_moveAllTo" ></span>
+    <span class="glyphicon glyphicon-ok" *ngIf="_moveAllTo" ></span>
+    Переместить всё
+  </button>
+
+</div>

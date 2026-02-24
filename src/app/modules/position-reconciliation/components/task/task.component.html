@@ -1,0 +1,92 @@
+<div class="container">
+  <div class="row" style="margin: 10px 0">
+    <find #findComponent [onScan]="onScan" (changeOn)="changeOn($event)"></find>
+  </div>
+  <p style="font-size: 12px;margin: 0; text-align: right;">{{ getStatusName() }}</p>
+  <div *ngIf="!isPreparation()" class="text-right">
+    <mat-slide-toggle [checked]="boxFilter" (change)="switchBoxFilter($event)" labelPosition="before">Фильтровать</mat-slide-toggle>
+  </div>
+  <div *ngIf="isPreparation()" class="row" style="margin: 0">
+    <p>Текущий паллет: {{ palletBarcode }}</p>
+  </div>
+  <div *ngIf="isPreparation()" class="row" style="margin: 0">
+    <span>Всего коробок: {{ boxes.length }}</span>
+    <mat-form-field class="">
+      <div style="display:flex;">
+        <span *ngIf="maxCountBoxInLayer > 0"  style="width: 40px; padding-bottom: 1px;"> {{ countBoxesInLayer }} / </span>
+        <input style="font-size: 15px" type="number" matInput placeholder="Кол-во коробок в слое на НОВОЙ паллете" [(ngModel)]="maxCountBoxInLayer">
+      </div>
+    </mat-form-field>
+  </div>
+  <div *ngIf="task.verification.error" style="text-align: center; border: solid 1px red;" class="row">
+    <span>{{ task.verification.result }}</span>
+  </div>
+  <div style="text-align: center;" class="row">
+    <p style="font-size: 20px;">{{ task?.boxes[0]?.waresName }}</p>
+  </div>
+  <div class="row scroll-block-wrapper">
+    <table *ngIf="task?.boxes.length" style="width: 100%" mat-table [dataSource]="boxes">
+      <ng-container matColumnDef="statusBox">
+        <th mat-header-cell *matHeaderCellDef>  </th>
+        <td mat-cell *matCellDef="let box">
+          <span
+            *ngIf="getStatusBox(box) !== 0; else elseTemplate"
+            class="glyphicon"
+            [ngClass]="{
+              'glyphicon-ok': box.isVerify,
+              'glyphicon-remove': !box.isVerify
+            }">
+          </span>
+          <ng-template #elseTemplate *ngIf="!box.isSelected;">
+            <span>Снято с проверки</span>
+          </ng-template>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="boxBarcode">
+        <th mat-header-cell *matHeaderCellDef>ШК </th>
+        <td mat-cell *matCellDef="let box"> {{ getBoxBarcode(box) }}</td>
+      </ng-container>
+      <ng-container matColumnDef="palletBarcode">
+        <th mat-header-cell *matHeaderCellDef>Паллет: </th>
+        <td mat-cell *matCellDef="let box"> {{ getPalletBarcode(box) }}</td>
+      </ng-container>
+      <ng-container matColumnDef="statusText">
+        <th mat-header-cell *matHeaderCellDef> </th>
+        <td mat-cell *matCellDef="let box"> 
+          <span *ngIf="getStatusBox(box) === 1;">Оставить</span>
+          <span *ngIf="getStatusBox(box) === 2;">Изъять</span>
+          <span *ngIf="getStatusBox(box) === 4;">Проверяется...</span>          
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="layer">
+        <th mat-header-cell *matHeaderCellDef>Слой: </th>
+        <td mat-cell *matCellDef="let box"> {{box.layer}}</td>
+        </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr 
+        mat-row
+        *matRowDef="let box; columns: displayedColumns;"
+        [ngStyle]="{
+          'background-color': getStatusBox(box) === 1 ? '#338c33' : getStatusBox(box) === 2 ? '#ec3333' : 'inherit'
+        }"
+      >
+      </tr>
+    </table>
+  </div>
+
+  <div class="button-control">
+    <div class="btm-block-left">
+      <button 
+        [disabled]="!task.boxes.length || (!isPreparation() && !task.isProcecced() && !flagUpdate)" 
+        (click)="handleTask()" 
+        class="btn btn-success"
+       >
+        {{ getButtonName() }}
+      </button>
+
+      <button *ngIf="task.verification.error" (click)="cancelTask()" class="btn btn-warning">
+        Отменить задание
+      </button>
+    </div>
+  </div>
+</div>

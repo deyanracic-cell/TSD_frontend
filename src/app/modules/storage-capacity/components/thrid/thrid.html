@@ -1,0 +1,155 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container third" *ngIf="!rbs.status && !load">
+    <button class="btn btn-success btn-sm top-btn" style="width:100%; text-align:center; background-color: inherit; margin-top:10px;"
+    (click) = "goBack()">
+        <i class="material-icons" style="float: left">keyboard_arrow_left</i>
+      <span class="text-in-top-btn">{{ _storageCapacityService.selectedFamily.waresName}}</span>
+    </button>
+    <h3>
+        Ассортиментные уровни:
+    </h3>
+    <div class="navbar-inner" >
+        <div class="container" style="margin: 30px 8px 0px 0px;" >
+            <ul class="nav nav-pills pull-center ul-block" style="margin-left: 10px;">
+                <div class="container-fluid col-xs-2 col-sm-2 col-md-2 col-lg-2 btn-div"  *ngFor="let x of _storageCapacityService.assortLevels">
+                    <li *ngIf="_level == x.level">
+                        <button class="btn-success btn material-but text_main" style="width: 100%">
+                            {{ x.plan }}
+                        </button>
+                    </li>
+                    <li *ngIf="_level != x.level">
+                        <button class="btn btn-default material-but text_main" style="width: 100%">
+                            {{ x.plan }}
+                        </button>
+                    </li>
+                </div>
+            </ul>
+        </div>
+    </div>
+
+    <div class= 'container-fluid row assort' style="margin: 0px; padding: 10px; text-align:center">
+        <ng-container>
+            <div class="thrid_el container-fluid col-xs-3 col-sm-3 col-md-3 col-lg-3" style="margin-top: 10px;" (click)="goToFamilyDetailComponent(1)">
+                <div class="thrid1"> </div>
+                <div>
+                    <button class="btn btn-default material-but text_main" style="width: 100%;">
+                        <b>{{_1ThirdCount}}<span *ngIf="notActiveCounter['1']"
+                                                   class="warning"
+                        >/{{notActiveCounter['1']}}</span><span
+                          class="green-color" *ngIf="_storageCapacityService.seasonAssortimentByThirds[1]">/{{_storageCapacityService.seasonAssortimentByThirds[1].length}}</span></b>
+                    </button>
+                    <p>  <span> {{ _storageCapacityService._thirdInf['third1_from'] }}</span> ...  {{ _storageCapacityService._thirdInf['third1_to'] }}</p>
+                </div>
+            </div>
+        </ng-container>
+       <ng-container>
+            <div class="thrid_el container-fluid col-xs-3 col-sm-3 col-md-3 col-lg-3" style="margin-top: 10px;" (click)="goToFamilyDetailComponent(2)">
+                <div class="thrid2"> </div>
+                <div>
+                    <button class="btn btn-default material-but text_main" style="width: 100%;">
+                        <b>{{_2ThirdCount}}<span *ngIf="notActiveCounter['2']" class="warning">/{{notActiveCounter['2']}}</span><span class="green-color" *ngIf="_storageCapacityService.seasonAssortimentByThirds[2]">/{{_storageCapacityService.seasonAssortimentByThirds[2].length}}</span></b>
+                    </button>
+                    <p class="card-title">{{  _storageCapacityService._thirdInf['third2_from'] }} ... {{  _storageCapacityService._thirdInf['third2_to'] }}</p>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container>
+            <div class="thrid_el container-fluid col-xs-3 col-sm-3 col-md-3 col-lg-3" style="margin-top: 10px;" (click)="goToFamilyDetailComponent(3)">
+                <div class="thrid3"> </div>
+                <div>
+                    <button class="btn btn-default material-but text_main"  style="width: 100%;">
+                        <b>{{_3ThirdCount}}<span *ngIf="notActiveCounter['3']" class="warning">/{{notActiveCounter['3']}}</span><span class="green-color" *ngIf="_storageCapacityService.seasonAssortimentByThirds[3]">/{{_storageCapacityService.seasonAssortimentByThirds[3].length}}</span></b>
+                    </button>
+                    <p class="card-title">   {{  _storageCapacityService._thirdInf['third3_from'] }}  ... <span> {{  _storageCapacityService._thirdInf['third3_to'] }}</span></p>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container>
+            <div class="thrid_el container-fluid col-xs-3 col-sm-3 col-md-3 col-lg-3" style="margin-top: 10px;" (click)="goToFamilyDetailComponent(0)">
+                <div class="thrid0"> </div>
+                <div>
+                    <button class="btn btn-default material-but text_main"  style="width: 100%;">
+                        <b>{{_0ThirdCount}}<span *ngIf="notActiveCounter['0']" class="warning">/{{notActiveCounter['0']}}</span><span class="green-color" *ngIf="_storageCapacityService.seasonAssortimentByThirds[0]">/{{_storageCapacityService.seasonAssortimentByThirds[0].length}}</span></b>
+                    </button>
+                </div>
+            </div>
+        </ng-container>
+    </div>
+  <div class="amnt-active">
+    <div class="total-left">
+      <div class="label">
+        <span>Всего остаток:</span>
+      </div>
+      <div class="value">
+        <span>{{_storageCapacityService.famyliDetail.length}}</span>
+      </div>
+    </div>
+    <div class="total-left">
+      <div class="label">
+        <span>Активных:</span>
+      </div>
+      <div class="value">
+        <span>{{activeLeft}}</span>
+      </div>
+    </div>
+    <div class="total-left">
+      <div class="label">
+        <span>Неактивных:</span>
+      </div>
+      <div class="value">
+        <span class="warning">{{notActiveLeft}}</span>
+      </div>
+    </div>
+    <div class="total-left">
+      <div class="label">
+        <span>Сезонный ассортимент:</span>
+      </div>
+      <div class="value">
+        <span class="green-color">{{seasonAssortiment}}</span>
+      </div>
+    </div>
+    <!--<div class="total-left">-->
+      <!--<div class="btn btn-default">-->
+        <!--<div class="label">-->
+          <!--<span>Активные без остатков:</span>-->
+        <!--</div>-->
+        <!--<div class="value">-->
+          <!--<span class="value">{{activeNoBalance['totalCount']}}</span>-->
+        <!--</div>-->
+      <!--</div>-->
+    <!--</div>-->
+
+    <!--<mat-accordion>-->
+      <!--<mat-expansion-panel>-->
+        <!--<mat-expansion-panel-header>-->
+          <!--<mat-panel-description>-->
+            <!--Активные без остатков:-->
+          <!--</mat-panel-description>-->
+          <!--<mat-panel-description>-->
+            <!--{{activeNoBalance['totalCount']}}-->
+          <!--</mat-panel-description>-->
+        <!--</mat-expansion-panel-header>-->
+        <!--<ng-container *ngFor="let wares of activeNoBalance['wares']">-->
+          <!--<mat-panel-description>{{wares['waresId']}}</mat-panel-description>-->
+          <!--<mat-panel-description>{{wares['waresName']}}</mat-panel-description>-->
+          <!--<mat-divider></mat-divider>-->
+        <!--</ng-container>-->
+      <!--</mat-expansion-panel>-->
+    <!--</mat-accordion>-->
+
+  </div>
+  <ul class="list-group">
+    <li class="list-group-item" [ngClass]="{'active': _storageCapacityService.activeNoBalance['opened']}" (click)="openActiveNoBalance()">
+      <div class="label" [ngClass]="{'white': _storageCapacityService.activeNoBalance['opened']}">Активные без остатков:</div>
+      <div class="value red-color">{{_storageCapacityService.activeNoBalance['totalCount']}}</div>
+    </li>
+    <ng-container *ngIf="_storageCapacityService.activeNoBalance['opened']">
+      <ng-container *ngFor="let ware of _storageCapacityService.activeNoBalance['wares']">
+        <li class="list-group-item">
+          <div class="code"><span>{{ware['waresId']}}</span></div>
+          <div class="name"><span>{{ware['waresName']}}</span></div>
+        </li>
+      </ng-container>
+    </ng-container>
+  </ul>
+</div>

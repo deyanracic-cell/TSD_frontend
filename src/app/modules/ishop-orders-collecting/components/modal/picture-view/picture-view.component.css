@@ -1,0 +1,50 @@
+.picture-view__img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: 60vh;
+  object-fit: contain;
+}
+
+.picture-view {
+  padding: 16px;
+}
+
+.picture-view__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.picture-view__header-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.picture-view__title {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.picture-view__subtitle {
+  margin-top: 10px;
+  opacity: 0.85;
+  font-size: 16px;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.picture-view__header-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.picture-view__body {
+  margin-top: 12px;
+}
+

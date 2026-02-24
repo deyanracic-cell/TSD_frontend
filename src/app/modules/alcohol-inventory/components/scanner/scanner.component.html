@@ -1,0 +1,50 @@
+<app-request-block-screen></app-request-block-screen>
+<error-bottle (changeOn)="changeOnErrorBottle($event)"></error-bottle>
+
+<div class="container">
+    <div class="alert alert-danger text-center" role="alert" *ngIf="_errorMsg">
+        {{ _errorMsg }}
+    </div>
+    <div class="alert alert-success text-center" role="alert" *ngIf="_successMsg">
+        {{ _successMsg }}
+    </div>
+    <div class="alert text-center"
+         role="alert"
+         [ngClass]="_currentAlertClass"
+         *ngIf="_serverMsg">
+        {{ _serverMsg }}
+    </div>
+
+    <div class="text-center">
+        <h1>
+          <small>Задание: {{ _tasknumber }}</small>
+          <br>
+          <small>{{ _msg }}</small>
+        </h1>
+    </div>
+
+    <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+    <div class="container text-center">
+        <button class="btn btn-lg btn-block"
+                [ngClass] = "_currentBtnClass"
+                style="padding-bottom: 25px"
+                disabled>
+            <h3>{{ _currentWares.markcount }}</h3>
+        </button>
+    </div>
+
+    <div class="text-center">
+        <br/>
+        <h4>{{ _currentWares.name }}</h4>
+    </div>
+
+    <div class="navbar-fixed-bottom"
+         style="margin: 5px">
+        <button class="btn btn-lg btn-default"
+                (click)="goToListComponent()">
+            <span class="glyphicon glyphicon-arrow-left"></span>
+            <span class="glyphicon glyphicon-list-alt"></span>
+        </button>
+    </div>
+</div>

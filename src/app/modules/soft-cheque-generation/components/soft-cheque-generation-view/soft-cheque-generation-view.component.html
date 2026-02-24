@@ -1,0 +1,113 @@
+<div class="flex flex-column" style="height: 100vh; margin: auto 5px" *ngIf="interface">
+  <div class="margin-top-10 text-center">
+    <h1><small>{{interface.name}}</small></h1>
+  </div>
+
+  <div class="margin-top-10" style="overflow: auto">
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; grid-gap: 5px" *ngIf="view === 'card'">
+      <div *ngFor="let iWare of interfaceWares">
+
+        <mat-card>
+          <mat-card-content style="height: 100%">
+            <div class="flex flex-column" style="height: 100%">
+              <div><span>{{iWare.ware.name}}</span></div>
+              <div class="grid" style="grid-template-columns: 1fr 1fr; margin-top: auto">
+                <div>
+                  <span>Цена: {{iWare.ware.price}} руб</span><br>
+                  <span>Порция: {{iWare.unit.ratio}} {{iWare.unit.name}}</span>
+                </div>
+                <div style="width: 100%; align-items: center" class="flex justify-around">
+                  <button mat-mini-fab color="primary" (click)="removeWare(iWare)"><mat-icon>remove</mat-icon></button>
+                  <mat-chip-list><mat-chip color="accent">{{pickedWares[iWare.ware.id] ? pickedWares[iWare.ware.id].quantity : 0}}</mat-chip></mat-chip-list>
+                  <button mat-mini-fab color="primary" (click)="addWare(iWare)"><mat-icon>add</mat-icon></button>
+                </div>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!--<div class="grid" style="grid-template-columns: 1fr 1fr; border: 1px solid white; height: 100%">
+          <div style="grid-column: 1 / 4; height: 100%"><span>{{iWare.ware.name}}</span></div>
+          <div>
+            <span>Цена: {{iWare.ware.price}} руб</span><br>
+            <span>Порция: {{iWare.unit.ratio}} {{iWare.unit.name}}</span>
+          </div>
+          <div style="width: 100%; align-items: center" class="flex justify-around">
+            <button mat-mini-fab color="primary" (click)="removeWare(iWare)"><mat-icon>remove</mat-icon></button>
+            <mat-chip-list><mat-chip color="accent">{{pickedWares[iWare.ware.id] ? pickedWares[iWare.ware.id].quantity : 0}}</mat-chip></mat-chip-list>
+            <button mat-mini-fab color="primary" (click)="addWare(iWare)"><mat-icon>add</mat-icon></button>
+          </div>
+        </div>-->
+
+        <!--<mat-card>
+          <mat-card-header (click)="addWare(iWare)">
+            <mat-card-title>{{iWare.ware.name}}</mat-card-title>
+            <mat-card-subtitle>
+              <span>Цена: {{iWare.ware.price}} руб</span><br>
+              <span>Порция: {{iWare.unit.ratio}} {{iWare.unit.name}}</span>
+            </mat-card-subtitle>
+          </mat-card-header>
+          <img mat-card-image *ngIf="iWare.pictureUrl" src="{{iWare.pictureUrl}}" (click)="addWare(iWare)">
+          <div *ngIf="!iWare.pictureUrl" (click)="addWare(iWare)" style="width: 100%; height: 100%; align-items: center" class="flex flex-column justify-around"><mat-icon style="font-size: 48px;">local_pizza</mat-icon></div>
+          <mat-card-actions>
+            <div style="width: 100%; align-items: center" class="flex justify-around">
+              <button mat-mini-fab color="primary" (click)="removeWare(iWare)"><mat-icon>remove</mat-icon></button>
+              <mat-chip-list><mat-chip color="accent">{{pickedWares[iWare.ware.id] ? pickedWares[iWare.ware.id].quantity : 0}}</mat-chip></mat-chip-list>
+              <button mat-mini-fab color="primary" (click)="addWare(iWare)"><mat-icon>add</mat-icon></button>
+            </div>
+          </mat-card-actions>
+        </mat-card>-->
+      </div>
+
+    </div>
+
+    <div class="margin-top-10" *ngIf="view === 'list'" style="border: 4px double white; padding: 10px 0">
+      <mat-list class="margin-top-20" *ngIf="chequeWares.length">
+        <h2 matSubheader>Товары в чеке:</h2>
+        <ng-container *ngFor="let chequeWare of chequeWares; let l = last">
+          <mat-list-item>
+            <span>{{chequeWare.ware.ware.name}}</span>
+            <span style="margin-left: auto; white-space: nowrap;">
+              <button mat-icon-button (click)="removeWare(chequeWare.ware)"><mat-icon>remove</mat-icon></button>
+              <span>{{chequeWare.quantity}} * {{chequeWare.ware.unit.ratio}} {{chequeWare.ware.unit.name}}</span>
+              <button mat-icon-button (click)="addWare(chequeWare.ware)"><mat-icon>add</mat-icon></button>
+              <span>{{(chequeWare.quantity * chequeWare.ware.unit.ratio * chequeWare.ware.ware.price)|number:'1.2-2'}} руб</span>
+            </span>
+          </mat-list-item>
+          <mat-divider *ngIf="!l"></mat-divider>
+        </ng-container>
+      </mat-list>
+      <div class="text-center" *ngIf="!chequeWares.length">
+        <span>Товары в чеке отсутсвуют</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: auto; margin-bottom: 10px; padding-top: 10px">
+
+    <div class="flex justify-around margin-top-10" *ngIf="pagesCount > 1">
+      <button mat-fab color="primary" (click)="changePage(-1)" [disabled]="page === 1"><mat-icon>navigate_before</mat-icon></button>
+      <!--<div>
+        <mat-form-field appearance="outline">
+          <input matInput [(ngModel)]="elementsOnPageInput" (change)="elementsOnPageInput = elementsOnPageInput || 1; elementsOnPage = elementsOnPageInput; getInterfaceWares();">
+        </mat-form-field>
+      </div>-->
+      <button mat-fab color="primary" (click)="changePage(1)" [disabled]="page === pagesCount"><mat-icon>navigate_next</mat-icon></button>
+    </div>
+
+    <div class="text-center">
+      <h3>Итого: {{chequePrice|number:'1.2-2'}} руб</h3>
+    </div>
+
+    <div class="flex justify-around margin-top-10">
+      <button mat-mini-fab color="primary" (click)="toMain()"><mat-icon>list</mat-icon></button>
+      <button mat-mini-fab color="accent" (click)="createCheque()" [disabled]="!chequeReady()"><mat-icon>print</mat-icon></button>
+      <button mat-mini-fab color="warn" (click)="clearCheque()" [disabled]="!chequeWares.length"><mat-icon>delete</mat-icon></button>
+      <div>
+        <button mat-mini-fab class="custom-mat-background-grey" (click)="view = 'card'" *ngIf="view !== 'card'"><mat-icon>grid_on</mat-icon></button>
+        <button mat-mini-fab class="custom-mat-background-grey" (click)="view = 'list'" *ngIf="view !== 'list'"><mat-icon>receipt</mat-icon></button>
+      </div>
+      <button mat-mini-fab color="primary" (click)="editInterface()"><mat-icon>edit</mat-icon></button>
+    </div>
+  </div>
+</div>

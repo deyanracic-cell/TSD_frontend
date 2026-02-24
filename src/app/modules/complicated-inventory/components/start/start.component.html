@@ -1,0 +1,42 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="containter text-center">
+
+  <br><br><br>
+
+  <button class="btn btn-lg btn-block btn-primary" (click)="handleStartBtnClick('INVENTORY')">
+    Начать пересчет
+    <span class="badge">{{ allTasks['inventories'].length }}</span>
+  </button>
+
+  <br><br><br>
+
+  <button class="btn btn-lg btn-block btn-primary" (click)="handleStartBtnClick('INVENTORYCONTROL')">
+    Начать контрольный пересчет
+    <span class="badge">{{ allTasks['controlInventories'].length }}</span>
+  </button>
+
+  <br><br><br>
+
+  <button class="btn btn-lg btn-block btn-primary" (click)="handleStartBtnClick('INVENTORYSPVS')">
+     Начать пересчет с СПВС
+    <span class="badge">{{ allTasks['controlSPVS'].length }}</span>
+  </button>
+
+  <br><br><br>
+
+  <button class="btn btn-lg btn-block btn-primary" (click)="handleStartBtnClick('INVENTORYALCO')">
+     Начать пересчет алкоголя
+    <span class="badge">{{ allTasks['inventoryAlco'].length }}</span>
+  </button>
+
+  <br><br><br>
+
+  <button class="btn btn-lg btn-block btn-primary" (click)="handleStartBtnClick('INVENTORYOFMARKEDGOODS')">
+     Начать пересчет маркировки ЧЗ
+    <span class="badge">{{ allTasks['inventoryOfMarkedGoods'].length }}</span>
+  </button>
+
+
+
+</div>

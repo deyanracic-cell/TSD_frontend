@@ -1,0 +1,17 @@
+<app-request-block-screen xmlns="http://www.w3.org/1999/html"></app-request-block-screen>
+
+<div class="container">
+  <h3 class="text-center">Выберете опцию</h3>
+  <div class="hight-button-block">
+    <button class="btn btn-block btn-success" (click)="startDialogForRedirect('menu-receipt')">
+      Выбрать подтверждение заказа
+    </button>
+    <button class="btn btn-block btn-success" (click)="redirectToArrival('arrivalsupplier')">
+      Отметить время приезда поставщика
+    </button>
+    <button class="btn btn-block btn-success" [disabled]="store.errorTasks.length == 0"
+            [ngClass]="{'bg-danger':  store.errorTasks.length > 0}" (click)="redirectToErrors()">
+      Ошибки приемки
+    </button>
+  </div>
+</div>

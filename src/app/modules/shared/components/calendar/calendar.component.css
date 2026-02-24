@@ -1,0 +1,21 @@
+.icon-container {
+  display: flex;
+  align-items: center;
+}
+
+.custom-icon {
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.custom-icon:active::before {
+  content: "";
+  position: absolute;
+  top: 5%;
+  left: -9%;
+  width: 50%;
+  height: 90%;
+  border: 1px solid rgb(255, 255, 255);
+  border-radius: 50%;
+  z-index: -1;
+}

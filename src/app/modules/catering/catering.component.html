@@ -1,0 +1,49 @@
+<app-request-block-screen></app-request-block-screen>
+<app-calc-common (changeOn)="changeOnCalc($event)"></app-calc-common>
+
+<div class="container mt-2">
+
+  <i class="fas fa-arrow-alt-left text-primary" style="font-size: 34px" (click)="back()"></i>
+
+  <h4 class="text-info mt-2 text-center">
+    Задание №{{store.documentNumber}}
+  </h4>
+
+  <find [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)"></find>
+
+  <div class="d-flex flex-row justify-content-end mb-2">
+      <mat-slide-toggle [checked]="store.scanMode === 'flow'" (change)="store.changeScanMode()" labelPosition="before" color="primary">
+        {{store.scanModeName}}
+      </mat-slide-toggle>
+  </div>
+
+  <table class="table table-dark table-bordered table-condensed text-center small" *ngIf="store.wares.length > 0">
+    <thead>
+      <tr>
+        <th class="text-center">#</th>
+        <th class="text-center">Код</th>
+        <th class="text-center">Номенклатура</th>
+        <th class="text-center">Кол.</th>
+        <th class="text-center"></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <ng-container *ngFor="let ware of store.wares; index as i">
+        <tr class="row-background">
+          <td class="align-middle">{{i+1}}</td>
+          <td class="align-middle text-left">{{ware.code}}</td>
+          <td class="align-middle text-left">{{ware.name}}</td>
+          <td class="align-middle">{{ware.quantity}}</td>
+          <td class="align-middle" style="min-width: 30px;"><i class="fa fa-trash" aria-hidden="true" (click)="delWare(ware.code, ware.name)"></i></td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+
+
+  <div class="text-center">
+    <button type="button" class="btn btn-success" (click)="close()">Завершить задание</button>
+  </div>
+
+</div>

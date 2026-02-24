@@ -1,0 +1,23 @@
+.table-discrepancies {
+  margin-top: 30px;
+  border-collapse: separate;
+
+  font-size: 18px;
+
+}
+
+.cell-discrepancies {
+  font-size: 14px;
+}
+
+.cell-discrepancies-quantity {
+  width: 20%;
+}
+
+.reason-select {
+  background-color: #333;
+  color: white;
+  width: 100%;
+  font-size: 14px;
+  height: 100%;
+}

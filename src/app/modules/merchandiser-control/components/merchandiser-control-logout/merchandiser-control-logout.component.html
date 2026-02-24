@@ -1,0 +1,15 @@
+<div class="container">
+
+  <div class="page-header text-center">
+    <h1>Выход из системы <br/>
+      <small>Отсканируйте код</small>
+    </h1>
+  </div>
+
+  <div class="text-center">
+    <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+  </div>
+  <div class="text-center">
+    <button type="button" class="btn btn-success" routerLink="/menu">В меню</button>
+  </div>
+</div>

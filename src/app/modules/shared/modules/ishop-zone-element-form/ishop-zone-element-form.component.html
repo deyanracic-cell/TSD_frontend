@@ -1,0 +1,22 @@
+<div>
+  <h4>{{header}}</h4>
+  <form [formGroup]="formGroup" (ngSubmit)="submit($event)">
+    <mat-form-field appearance="outline">
+      <mat-label>Наименование</mat-label>
+      <input matInput formControlName="name">
+      <mat-error *ngIf="formGroup.get('name').hasError('required')">
+        Поле обязательное
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Код</mat-label>
+      <input matInput formControlName="code">
+      <mat-error *ngIf="formGroup.get('code').hasError('required')">
+        Поле обязательное
+      </mat-error>
+    </mat-form-field>
+    <div class="flex justify-around">
+      <button type="submit" mat-raised-button color="accent">{{buttonLabel}}</button>
+    </div>
+  </form>
+</div>

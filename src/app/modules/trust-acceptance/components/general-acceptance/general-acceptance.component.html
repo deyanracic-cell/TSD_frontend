@@ -1,0 +1,65 @@
+<app-request-block-screen></app-request-block-screen>
+<are-you-sure (event)="handleAreYouSureComponent($event)"></are-you-sure>
+
+<app-calc-common (changeOn)="handleCalcInput($event)"></app-calc-common>
+
+<app-header-acceptance></app-header-acceptance>
+<div class="container" *ngIf="!load">
+  <div class="btn btn-block" [ngClass]="switcher | switcherPipe" (click)="switch_switcher()" id='btn'>
+    <div *ngIf="!switcher">Не поточный режим</div>
+    <div *ngIf="switcher">Поточный режим</div>
+  </div>
+  <div class="find">
+    <find [onScan]="onScan.bind(this)" (changeOn)="scanBarcode($event)"></find>
+  </div>
+
+  <!--<div class="form-group">-->
+      <!--<label for="date_of_manufacturing">Выберите дату производства: </label>-->
+      <!--<select *ngIf="_storageService.waresCodes && dates_available" class="form-control"-->
+              <!--name="date_of_manufacturing" id="date_of_manufacturing" required-->
+              <!--[(ngModel)]="_storageService.waresCodes['date']">-->
+        <!--<option *ngFor="let date of dates_available" [value]="date['system_date']">{{date['human_date']}}</option>-->
+      <!--</select>-->
+  <!--</div>-->
+
+  <mat-form-field *ngIf="_storageService.product" >
+    <mat-select placeholder="Выберите дату производства:" required [(ngModel)]="_storageService.product.manufacture_date"
+                panelClass="material_input" (selectionChange)="countAmountTOAdd()">
+      <mat-option *ngFor="let date of dates_available" [value]="date['system_date']">{{date['human_date']}}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div>
+      <div class="label">
+        <span>Название:</span>
+      </div>
+      <div class="value" *ngIf="_storageService.product">{{_storageService.product.waresName}}</div>
+  </div>
+
+  <div class="counters" *ngIf="_storageService.product">
+    <div class="btn-group btn-group-lg">
+      <div id="plan" class="btn btn-warning btn-lg">
+        <span>План:</span>
+        <div>{{_storageService.product.expected_count}}</div>
+      </div>
+      <div id="total" class="btn btn-primary btn-lg">
+        <span>Всего:</span>
+        <div>{{_storageService.product.scanned_amount}}</div>
+      </div>
+      <div id="now" class="btn btn-success btn-lg">
+        <span>Сейчас:</span>
+        <div>{{scan_counter}}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-buts">
+    <button class="btn btn-danger delete" (click)="delete()"><i class="material-icons">delete</i></button>
+    <button class="btn btn-primary add" (click)="countAmountTOAdd(_storageService.product)"><i class="material-icons">add</i></button>
+    <button class="btn btn-success confirm" (click)="returnBack()"><i class="material-icons">list</i></button>
+  </div>
+
+
+
+
+</div>

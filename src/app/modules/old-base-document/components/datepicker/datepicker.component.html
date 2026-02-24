@@ -1,0 +1,25 @@
+<mat-form-field>
+    <input matInput [matDatepicker]="picker"
+           placeholder="Дата изготовления"
+           (dateInput)="pickDate($event)"
+           disabled>
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker touchUi #picker disabled="false"></mat-datepicker>
+</mat-form-field>
+
+<div class="d-flex justify-content-between">
+  <div>
+    <button mat-raised-button
+              class="bg-success"
+              [disabled]="!date"
+              (click)="close()">
+          Отправить
+      </button>
+    </div>
+
+    <button mat-raised-button
+            class="bg-danger"
+            (click)="cancel()">
+        Отмена
+    </button>
+</div>

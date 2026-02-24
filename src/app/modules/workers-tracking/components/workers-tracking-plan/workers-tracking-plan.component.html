@@ -1,0 +1,144 @@
+<app-plan-modal (changeOn)="changeOn($event)"></app-plan-modal>
+<app-conf-modal (changeOn)="changeOn($event)"></app-conf-modal>
+
+<div class="container text-center">
+  <div class="alert alert-danger" *ngIf="_errorMsg">
+    {{ _errorMsg }}
+  </div>
+  <div>
+    <app-workers-tracking-top-navbar active="plan"></app-workers-tracking-top-navbar>
+  </div>
+
+  <button class="btn btn-success btn-sm bg-transparent text-center mb-2" (click)="openDirectionsList()"
+          style="width:100%">
+    <b>{{ _directionsService.streamName }}</b>
+  </button>
+
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <ul class="nav nav-tabs">
+          <li [ngClass]="{active: active === 1}"><a (click)="toggle(1)">Работают</a></li>
+          <li [ngClass]="{active: active === 2}"><a (click)="toggle(2)">Выходной</a></li>
+          <li [ngClass]="{active: active === 3}"><a (click)="toggle(3)">Недоступны</a></li>
+        </ul>
+      </div>
+    </div>
+
+
+    <div class="row">
+      <div class="col-12">
+        <table class="table table-bordered custom-table text-white" >
+          <thead>
+          <tr *ngIf="active === 1 && _tableData && _tableData.length">
+            <th colspan="3" class="text-center" style="color: #dbe815;">Штатный персонал</th>
+          </tr>
+          <tr *ngIf="active === 1">
+            <th></th>
+            <th style="width: 49%;" class="text-center">ФИО</th>
+            <th class="text-center">Время работы</th>
+          </tr>
+          <tr *ngIf="active === 2 || active === 3">
+            <th class="text-center">ФИО</th>
+            <th class="text-center">Время работы</th>
+          </tr>
+          </thead>
+          <tbody *ngFor="let x of _tableData">
+          <!-- Работают -->
+          <tr *ngIf="active === 1 && x.PresenceView == 'Я'">
+            <td (click)="openConfWindow(x)">
+              <button class="btn" type="button" style="color: #ffffff;">
+                <span class="glyphicon glyphicon-minus-sign icon-minus-sign"></span>
+              </button>
+            </td>
+            <td (click)="openPlanWindow(x)" class="text-left">
+              <b matTooltip="{{ x.FullName }}" style="color: #00bc8c"> {{ x.Name }} </b>
+              <br>
+              <small>{{ x.Position }}</small>
+            </td>
+            <td (click)="openPlanWindow(x)">
+              с {{ x.TimeStart | prescence }} по {{ x.TimeEnd | prescence }}
+            </td>
+          </tr>
+          <!-- Выходной -->
+          <tr *ngIf="active === 2 && x.PresenceView == 'В'" (click)="openPlanWindow(x)">
+            <td class="text-left" (click)="openPlanWindow(x)">
+              <b matTooltip="{{ x.FullName }}" style="color: #00bc8c"> {{ x.Name }} </b>
+              <br>
+              <small>{{ x.Position }}</small>
+            </td>
+          </tr>
+          <!-- Недоступны -->
+          <tr *ngIf="active === 3 && (x.PresenceView == 'О' || x.PresenceView == 'НН' || x.PresenceView == 'Б')">
+            <td class="text-left" (click)="openPlanWindow(x)">
+              <b matTooltip="{{ x.FullName }}" style="color: #00bc8c"> {{ x.Name }} </b>
+              <br>
+              <small>{{ x.Position }}</small>
+            </td>
+            <td> {{ x.PresenceView }} </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        <table class="table table-bordered custom-table text-white" *ngIf="active === 1 && this._tableDataOutsourcing && this._tableDataOutsourcing.length">
+          <thead>
+          <tr>
+            <th colspan="3" class="text-center" style="color: #dbe815;">Внешняя биржа смен</th>
+          </tr>
+          <tr>
+            <th class="text-center">ФИО</th>
+            <th class="text-center">Время работы</th>
+          </tr>
+          </thead>
+          <tbody *ngFor="let x of _tableDataOutsourcing">
+          <!-- Работают -->
+          <tr *ngIf="active === 1">
+            <td class="text-left">
+              <b style="color: #00bc8c"> {{ x.Name }} </b>
+              <br>
+              <small>{{ x.Position }}</small>
+            </td>
+            <td>
+              с {{ x.TimeStart | prescence }} по {{ x.TimeEnd | prescence }}
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        <table class="table table-bordered custom-table text-white" *ngIf="active === 1 && this._tableDataPartTime && this._tableDataPartTime.length">
+          <thead>
+          <tr>
+            <th colspan="3" class="text-center" style="color: #dbe815;">Внутренная биржа смен</th>
+          </tr>
+          <tr>
+            <th class="text-center">ФИО</th>
+            <th style="width: 34%;" class="text-center">Время работы</th>
+          </tr>
+          </thead>
+          <tbody *ngFor="let x of _tableDataPartTime">
+          <!-- Работают -->
+          <tr *ngIf="active === 1">
+            <td class="text-left">
+              <b style="color: #00bc8c"> {{ x.Name }} </b>
+              <br>
+              <small>{{ x.Position }}</small>
+            </td>
+            <td>
+              с {{ x.TimeStart | prescence }} по {{ x.TimeEnd | prescence }}
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

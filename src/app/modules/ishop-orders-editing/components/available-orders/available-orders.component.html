@@ -1,0 +1,43 @@
+<app-request-block-screen></app-request-block-screen>
+<div class="container">
+
+  <ng-container *ngIf="orders; else elseBlock;">
+
+    <app-back route="/menu"></app-back>
+
+    <h4 class="text-center">Заказы готовые для редактирования</h4>
+
+    <div>
+      <ng-container *ngFor="let order of orders">
+        <mat-card class="mb-1">
+          <mat-card-header>
+            <mat-card-title>Заказ № {{ order.number }}</mat-card-title>
+          </mat-card-header>
+
+          <mat-dialog-actions class="flex justify-around">
+            <button mat-raised-button [disabled]="order.editing" [ngStyle]="{ 'color': order.editing ? '#b3b3b3' : '' }"
+                    color="primary" (click)="selectOrder(order)"> Редактировать
+            </button>
+          </mat-dialog-actions>
+        </mat-card>
+      </ng-container>
+
+      <div class="text-center">
+        <mat-paginator
+          (page)="handlePageChange($event)"
+          class="text-center"
+          [length]="pageCount"
+          [pageSize]="pageSize"
+          showFirstLastButtons
+          hidePageSize>
+        </mat-paginator>
+      </div>
+
+    </div>
+  </ng-container>
+
+  <ng-template #elseBlock>
+    <h4 class="subheading-1">Собранных заказов нет</h4>
+  </ng-template>
+
+</div>

@@ -1,0 +1,14 @@
+<div class="container">
+
+  <div>
+    <find [onScan]="onScan.bind(this)" (changeOn)="handleFind($event)"></find>
+  </div>
+
+  <mat-list *ngIf="ware">
+    <ng-container *ngFor="let w of objectView(ware['data']); let l = last">
+      <mat-list-item>{{w.name}} : {{w.value}}</mat-list-item>
+      <mat-divider *ngIf="!l"></mat-divider>
+    </ng-container>
+  </mat-list>
+
+</div>

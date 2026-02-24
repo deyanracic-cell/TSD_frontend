@@ -1,0 +1,34 @@
+<div class="max-height flex flex-column" *ngIf="calculator">
+  <app-modal-calculator-title [title]="data['code'] + ' ' + data['name']"></app-modal-calculator-title>
+  <div>
+    <div class="grid" style="grid-template-columns: repeat(2, 1fr); grid-gap: 5px" *ngIf="showAll">
+      <div *ngFor="let field of calculator.modes; let l = last" (click)="switchMode(field)" [ngClass]="{'flex': l}">
+        <app-modal-calculator-input [appearance]="field === mode ? 'outline' : 'fill'" [calculatorInput]="calculator[field]"></app-modal-calculator-input>
+        <div style="margin-left: 5px;">
+          <mat-slide-toggle *ngIf="l" [(ngModel)]="showAll"></mat-slide-toggle>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!showAll" class="flex" style="margin-bottom: 55px">
+      <div class="max-width" (click)="switchMode('value')">
+        <app-modal-calculator-input [appearance]="'outline'" [calculatorInput]="calculator['value']"></app-modal-calculator-input>
+      </div>
+      <div style="margin-left: 5px;">
+        <mat-slide-toggle [(ngModel)]="showAll"></mat-slide-toggle>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex-basis: 100%" class="margin-top-10">
+    <app-modal-calculator-keyboard
+      (calcInputValue)="calcInputValue($event)"
+      (calculateValue)="calculateInput()"
+      (clearInputValue)="clearInput()"
+      [float]="true"></app-modal-calculator-keyboard>
+  </div>
+  <div>
+    <app-modal-calculator-actions (closeCalculator)="closeCalculator()" [disabled]="!calculator.value.formControl.valid"></app-modal-calculator-actions>
+  </div>
+
+</div>

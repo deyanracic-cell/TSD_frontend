@@ -1,0 +1,46 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="container">
+
+  <div class="page-header text-center">
+    <h1>Вход с измененными прокси</h1>
+    <div class="alert alert-danger" role="alert" *ngIf="_errorMsg">
+      {{ _errorMsg }}
+    </div>
+  </div>
+
+  <div class="container" style="margin: 20px auto;">
+    <mat-card>
+      <mat-card-subtitle>Настройки прокси</mat-card-subtitle>
+      <mat-form-field>
+        <mat-select placeholder="Выберите прокси" [(value)]="selected" (valueChange)="setProxy()">
+          <mat-option *ngFor="let proxy of availibleProxy" [value]="proxy.value">
+            {{ proxy.desc }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <br/>
+
+      <ng-container *ngIf="selected === 'custom'">
+        <mat-form-field style="width: 100%">
+          <input matInput placeholder="Прокси 1с" [(ngModel)]="service1c">
+        </mat-form-field>
+        <br/>
+        <mat-form-field style="width: 100%">
+          <input matInput placeholder="Прокси Api" [(ngModel)]="serviceApi">
+        </mat-form-field>
+        <br/>
+        <button mat-button (click)="setCustomProxy()">Применить</button>
+        <br/>
+        <br/>
+      </ng-container>
+
+      <p *ngIf="curService1c.length > 0">Текущий прокси 1c: {{ curService1c }}</p>
+      <p *ngIf="curServiceApi.length > 0">Текущий прокси Api: {{ curServiceApi }}</p>
+
+    </mat-card>
+  </div>
+</div>
+
+<app-login></app-login>

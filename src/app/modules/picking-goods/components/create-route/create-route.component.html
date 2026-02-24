@@ -1,0 +1,25 @@
+<app-request-block-screen></app-request-block-screen>
+
+<div class="contaitner text-center">
+    <div class="alert alert-danger" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+    <div>
+        <br>
+        <h1>
+            <small>Идет построение маршрута</small>
+        </h1>
+        <br>
+        <!--<md-progress-spinner mode="indeterminate"
+                             class="container"
+                             color="accent"> </md-progress-spinner>-->
+    </div>
+
+    <br>
+
+    <!--<button class="btn btn-primary"
+            color="accent"
+            (click)="completeTask()"
+            *ngIf="!showBar">
+        Вернуться в меню
+    </button>-->
+</div>

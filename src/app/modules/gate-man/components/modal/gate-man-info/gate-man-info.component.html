@@ -1,0 +1,22 @@
+<div *ngIf="_showWindow" class="modal fade show in" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+              Информация по поставщику
+            </div>
+
+            <div class="modal-body">
+              {{ bodyMsg }}
+            </div>
+
+            <div class="modal-footer btn-center">
+              <button class="btn btn-success"
+                      (click)="close()">
+                <span class="glyphicon glyphicon-ok"></span>
+              </button>
+            </div>
+
+        </div>
+    </div>
+</div>

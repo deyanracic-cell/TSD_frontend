@@ -1,0 +1,4 @@
+<div class="container text-center alert_message" (click)="cleanAlerts()">
+    <div class="alert alert-danger" *ngIf="sysMsgService.systemErrorMessage">{{ sysMsgService.systemErrorMessage }}</div>
+    <div class="alert alert-success" *ngIf="sysMsgService.systemSuccessMessage">{{ sysMsgService.systemSuccessMessage }}</div>
+</div>

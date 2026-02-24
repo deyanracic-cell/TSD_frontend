@@ -1,0 +1,20 @@
+.table-analog-list {
+  max-height: 500px;
+  overflow-y: auto;
+  max-width: 95%;
+}
+
+.table-analog-list td {
+  word-wrap: break-word;
+}
+
+.table-analog-list td img {
+  display: block;
+  width: 100%;
+  min-width: 32px;
+  max-width: 128px;
+  height: auto;
+  max-height: 96px;
+  object-fit: contain;
+  margin: 0 auto 2px;
+}

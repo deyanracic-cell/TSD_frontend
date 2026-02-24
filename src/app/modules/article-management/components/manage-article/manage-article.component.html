@@ -1,0 +1,64 @@
+<div class="manage-art" *ngIf="!load">
+  <div class="art-name-block">
+    <!--<span class="art-name-text">{{_art_man_data._artData['waresname']}}</span>-->
+    <span class="art-name-text">{{_art_man_data._artData['waresname']}}</span>
+  </div>
+  <div class="positionChecker">
+    <!--<md-checkbox class="inputmat" [(ngModel)]="checkPos">Нет позиции</md-checkbox>-->
+    <md-checkbox class="inputmat" [checked]="checkPos" (change)="checkerClick('position')" disabled="{{unChangeble}}">Нет позиции</md-checkbox>
+  </div>
+  <div class="managePosition" [ngClass]="{'disabled-block': checkPos }">
+    <!--<div class="date-picker">-->
+      <!--<mat-form-field class="insert">-->
+        <!--<input matInput [mdDatepicker]="myDatepicker" placeholder="Дата производства" [(ngModel)]="dateProd">-->
+        <!--<button [mdDatepickerToggle]="myDatepicker"></button>-->
+      <!--</mat-form-field>-->
+        <!--<md-datepicker #myDatepicker [disabled]="checkPos" ></md-datepicker>-->
+    <!--</div>-->
+    <div class="date-picker">
+      <label for="dateInput">Дата производства</label>
+              <input id="dateInput" type="date" (change)="changeDateFormat('day')" [(ngModel)]="dateProd"
+                     data-date=""/>
+
+            </div>
+    <div class="btns">
+      <button mat-raised-button color="primary" (click)="positionsClicked('more')" *ngIf="amount !== 'more'"><span class="position">&#8805; 2555</span></button>
+      <button mat-raised-button color="accent"  (click)="positionsClicked('more')" *ngIf="amount === 'more'"><span class="position">&#8805; 2555</span></button>
+      <button mat-raised-button color="primary" (click)="positionsClicked('less')" *ngIf="amount !== 'less'"><span class="position">< 2555</span></button>
+      <button mat-raised-button color="accent" (click)="positionsClicked('less')" *ngIf="amount === 'less'"><span class="position">< 2555</span></button>
+    </div>
+  </div>
+  <div class="artChecker">
+     <!--<md-checkbox class="inputmat" [(ngModel)]="checkArt">Нет ценника</md-checkbox>-->
+     <md-checkbox class="inputmat" [checked]="checkArt" (change)="checkerClick('article')" disabled="{{unChangeble}}">Нет ценника</md-checkbox>
+  </div>
+  <div class="manageArticles" [ngClass]="{'disabled-block': checkArt}">
+    <div class="art-input">
+      <app-article-input (insertedData)="artIsEntered($event)"></app-article-input>
+    </div>
+    <div class="prise">
+      <button mat-raised-button color="primary" class="prise-but">
+        <!--<span>Цена: {{_art_man_data._artData['price']}} руб</span>-->
+        <span>{{_art_man_data._artData['price']}} руб</span>
+      </button>
+    </div>
+  </div>
+    <div class="photo">
+        <button mat-raised-button color="primary" class="add-photo-but" (click)="makePicture()">
+          <!--<span>Цена: {{_art_man_data._artData['price']}} руб</span>-->
+          <span class="material-icons add-photo"></span>
+        </button>
+    </div>
+  <div class="botton-btns">
+    <div class="backward-btn">
+      <button mat-raised-button color="primary" (click)="returnToList()">
+        <span class="fa fa-arrow-left" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ok-button">
+      <button mat-raised-button color="primary" (click)="applyChanges()">
+        <span class="material-icons">done</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<h3 class="text-center">
+  Выберите принтер или просканируйте его штрихкод:
+</h3>
+
+<div class="row">
+  <find class="col" [onScan]="onScan.bind(this)" (changeOn)="changeOn($event)" hidden></find>
+</div>
+
+<div class="dialog-height">
+  <div class="mb-2" *ngFor="let printer of printers; let i = index">
+    <mat-checkbox [checked]="selected === i" (change)="change($event, i)">
+      {{printer.name}}
+    </mat-checkbox>
+  </div>
+</div>
+
+<div class="row mt-2">
+  <div class="col-6">
+    <button mat-raised-button
+            class="w-100 bg-danger"
+            (click)="dialogRef.close()">
+      Отмена
+    </button>
+  </div>
+  <div class="col-6">
+    <button mat-raised-button
+            class="w-100 bg-success"
+            (click)="accept()"
+            [disabled]="selected === -1">
+      Принять
+    </button>
+  </div>
+</div>
